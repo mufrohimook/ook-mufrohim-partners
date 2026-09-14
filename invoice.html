@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Invoice | OOK MUFROHIM & PARTNERS</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="invoice.css">
+</head>
+<body>
+  <main class="invoice-page">
+    <div class="invoice-tools no-print">
+      <a href="index.html">← Kembali ke Website</a>
+      <span>Ubah teks yang ditandai langsung di halaman ini, lalu simpan sebagai PDF.</span>
+      <button type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+
+    <article class="invoice-card">
+      <section class="invoice-header">
+        <div>
+          <div class="firm"><span class="firm-mark">OMP</span><span>OOK MUFROHIM <i>&</i> PARTNERS</span></div>
+          <p class="invoice-label">INVOICE</p>
+          <h1 contenteditable="true" spellcheck="false">INV-202608-0001</h1>
+        </div>
+        <div class="invoice-amount"><span>Total Tagihan</span><strong id="total-header">Rp 0</strong></div>
+      </section>
+
+      <div class="invoice-content">
+        <div class="due-date"><span>▣</span> Jatuh tempo: <b contenteditable="true" spellcheck="false">15 September 2026</b></div>
+
+        <section class="party-grid">
+          <div><p>Kepada</p><h2 contenteditable="true" spellcheck="false">Nama Klien / Perusahaan</h2><div contenteditable="true" spellcheck="false" class="editable-note">Alamat klien<br>Jakarta, Indonesia</div></div>
+          <div><p>Dari</p><h2>OOK MUFROHIM & PARTNERS</h2><div class="editable-note" contenteditable="true" spellcheck="false">Jakarta, Indonesia<br>Tambahkan email atau nomor WhatsApp kantor</div></div>
+        </section>
+
+        <section class="invoice-section">
+          <p class="section-label">RINCIAN LAYANAN</p>
+          <div class="service-box">
+            <div><h3 contenteditable="true" spellcheck="false">Jasa Konsultasi Hukum</h3><p contenteditable="true" spellcheck="false">Uraian layanan hukum yang diberikan kepada klien.</p></div>
+            <input id="amount" aria-label="Nilai tagihan" value="0" inputmode="numeric">
+          </div>
+          <div class="total-row"><strong>Total</strong><strong id="total-body">Rp 0</strong></div>
+        </section>
+
+        <section class="invoice-section payment-section">
+          <p class="section-label">CARA PEMBAYARAN</p>
+          <div class="payment-box">
+            <div><h3 contenteditable="true" spellcheck="false">Bank / Metode Pembayaran</h3><strong contenteditable="true" spellcheck="false">0000000000</strong><p contenteditable="true" spellcheck="false">a.n. OOK MUFROHIM & PARTNERS</p></div>
+            <button type="button" class="copy-button no-print" id="copy-account">Salin</button>
+          </div>
+          <div class="notice"><b>⚠ Penting:</b><ul><li>Transfer sesuai jumlah tagihan: <strong id="total-notice">Rp 0</strong>.</li><li>Mohon cantumkan nomor invoice pada keterangan transfer.</li><li>Setelah transfer, kirim bukti pembayaran melalui WhatsApp.</li></ul></div>
+          <a class="whatsapp no-print" id="wa-link" href="https://wa.me/" target="_blank" rel="noopener">◉ Kirim Bukti Transfer via WhatsApp</a>
+        </section>
+      </div>
+      <footer>Diterbitkan oleh OOK MUFROHIM & PARTNERS · 2026</footer>
+    </article>
+  </main>
+  <script src="invoice.js"></script>
+</body>
+</html>
