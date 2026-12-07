@@ -22,4 +22,14 @@
     { "name": "Debt Recovery", "url": "debt-recovery.html", "description": "Pendampingan penagihan, negosiasi, restrukturisasi kredit, serta eksekusi jaminan." }
   ],
   "aiCrawlerPolicy": { "search": "allow", "userTriggered": "allow", "training": "allow" }
+  ,"pages": {
+    "index.html": { "title": "Kantor Hukum Jakarta | OOK MUFROHIM & PARTNERS", "description": "OOK MUFROHIM & PARTNERS memberikan solusi hukum untuk individu dan perusahaan di Indonesia. Kenali layanan firma dan mulai konsultasi hukum." },
+    "tentang.html": { "title": "Tentang Firma Hukum | OOK MUFROHIM & PARTNERS", "description": "Kenali OOK MUFROHIM & PARTNERS, firma hukum yang melayani individu dan perusahaan dengan pendekatan profesional dan strategis. Pelajari profil kami." },
+    "layanan.html": { "title": "Layanan Hukum | OOK MUFROHIM & PARTNERS", "description": "Pelajari layanan litigasi, hukum korporasi, debt recovery, ketenagakerjaan, dan kekayaan intelektual dari OOK MUFROHIM & PARTNERS. Hubungi kami." },
+    "artikel.html": { "title": "Artikel Hukum | OOK MUFROHIM & PARTNERS", "description": "Baca wawasan umum tentang hukum perusahaan, sengketa perdata, kekayaan intelektual, dan hukum Indonesia. Temukan topik yang relevan bagi Anda." },
+    "konsultasi.html": { "title": "Konsultasi Hukum | OOK MUFROHIM & PARTNERS", "description": "Sampaikan kebutuhan hukum Anda kepada OOK MUFROHIM & PARTNERS di Jakarta melalui formulir konsultasi awal. Pelajari langkah untuk menghubungi firma." },
+    "litigasi.html": { "title": "Litigasi dan Sengketa | OOK MUFROHIM & PARTNERS", "description": "Pelajari pendampingan litigasi untuk sengketa perdata, tanah, perusahaan, keluarga, dan upaya hukum. Tinjau cakupan layanan dan hubungi firma." },
+    "corporate.html": { "title": "Hukum Korporasi | OOK MUFROHIM & PARTNERS", "description": "Informasi layanan hukum korporasi meliputi pendirian badan usaha, kontrak, perizinan, RUPS, dan legal opinion. Bahas kebutuhan bisnis Anda." },
+    "debt-recovery.html": { "title": "Debt Recovery | OOK MUFROHIM & PARTNERS", "description": "Pelajari layanan pemulihan piutang melalui somasi, negosiasi, restrukturisasi kredit, gugatan, dan eksekusi jaminan. Diskusikan kebutuhan Anda." }
+  }
 }
