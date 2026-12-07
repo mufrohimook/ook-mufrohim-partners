@@ -24,3 +24,5 @@
 - [ ] Uji ChatGPT, Claude, Gemini, Perplexity, dan Copilot untuk kueri merek, layanan, dan lokal; ulangi bulanan.
 - [ ] Pantau log/WAF agar bot pencarian resmi tidak tertahan; robots.txt bukan kontrol keamanan.
 - [ ] Audit performa dan Core Web Vitals lewat PageSpeed Insights/Search Console.
+- [ ] Putuskan domain utama di Vercel dan hilangkan/ubah rewrite `/` ke `/management.html`; sekarang canonical beranda memakai `/index.html` agar tidak menunjuk dashboard. Jangan tambahkan redirect sebelum pilihan domain terkonfirmasi.
+- [ ] Halaman Artikel berisi daftar/template contoh; ganti dengan artikel nyata yang ditinjau advokat sebelum mendorong visibilitas pencarian.
