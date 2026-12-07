@@ -47,3 +47,35 @@ Tidak membuat og-image raster tanpa alat yang dapat menghasilkan aset beridentit
 - `node scripts/seo-apply.mjs` (dua kali): `Applied SEO head metadata to 8 configured pages.`
 - `git diff --stat`: 9 files changed, 146 insertions(+), 8 deletions(-) sebelum laporan sesi ini diperbarui.
 - Tidak ada perubahan tampilan; pemeriksaan diff menunjukkan hanya atribut `lang` dan isi `<head>` berubah pada delapan halaman. Tidak dilakukan screenshot/browser visual compare.
+
+## Sesi JSON-LD, tautan, semantik (2026-12-07)
+
+Data JSON-LD lama: tiga blok berisi hanya `Blog`/`ContactPage`/`LegalService`, nama firm dan URL placeholder `example.com`; tidak ada telepon atau email. Di halaman Tentang, nama Ook Mufrohim dan jabatan Managing Partner telah tersedia di konten/config dan dipakai untuk Person. Blok lama dihapus, dikelola dalam marker `seo:jsonld` oleh skrip. Artikel individual tidak ada, sehingga Article tidak dibuat.
+
+Output pemeriksaan yang dijalankan:
+
+```text
+Applied SEO head metadata to 8 configured pages.
+Applied SEO head metadata to 8 configured pages.
+repeat hash equal: True
+index.html: 2 blocks
+tentang.html: 5 blocks
+layanan.html: 3 blocks
+artikel.html: 3 blocks
+konsultasi.html: 3 blocks
+litigasi.html: 4 blocks
+corporate.html: 4 blocks
+debt-recovery.html: 4 blocks
+artikel.html h1=1 images_missing_alt=0 main_id=True
+corporate.html h1=1 images_missing_alt=0 main_id=True
+debt-recovery.html h1=1 images_missing_alt=0 main_id=True
+index.html h1=1 images_missing_alt=0 main_id=True
+konsultasi.html h1=1 images_missing_alt=0 main_id=True
+layanan.html h1=1 images_missing_alt=0 main_id=True
+litigasi.html h1=1 images_missing_alt=0 main_id=True
+tentang.html h1=1 images_missing_alt=0 main_id=True
+```
+
+`example.com` search returned no matches in the eight public HTML files. `href="index.html"` likewise returned no matches there; the `index.html` filename remains in the sitemap/config and out-of-scope internal pages, intentionally. No broken local HTML links were identified in the eight public pages during this focused pass. ImageMagick and Pillow were unavailable, and no raster OG image exists; no image was fabricated or referenced. There are no content images needing alt text. Main landmarks are present; `main` receives `id="main"` when absent. Existing skip links are preserved. The consultation form labels and names were already associated; the name field uses browser-default text type and autocomplete. No form flow or sensitive fields were changed. Heading audit found one H1 per page, but article-list H3 headings follow the H1 without an H2; left unchanged to avoid possible visual changes.
+
+Only head/schema markers, public root links, and missing main IDs were modified; no CSS/design/copy changes or deploy occurred.

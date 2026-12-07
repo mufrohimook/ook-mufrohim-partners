@@ -4,6 +4,7 @@
 - [ ] Konfirmasi alamat kantor lengkap, telepon, WhatsApp, email, tahun berdiri, logo resmi/OG image, dan tautan media sosial.
 - [ ] Lengkapi kredensial dan profil advokat (organisasi profesi/alumni) hanya setelah diverifikasi pemilik.
 - [ ] Setelah config diperbarui, jalankan `node scripts/seo-apply.mjs` lalu `node scripts/sitemap.mjs`.
+- [ ] Buat/berikan aset Open Graph final 1200×630 (`assets/og-default.png`) dengan identitas visual yang disetujui; saat ini tidak ada alat raster yang tersedia (ImageMagick/Pillow tidak ditemukan), sehingga metadata tidak merujuk gambar yang belum ada.
 
 ## Setelah deploy
 - [ ] Verifikasi domain dan kirim sitemap di Google Search Console dan Bing Webmaster Tools.
@@ -16,6 +17,8 @@
 - [ ] Advokat menulis/meninjau FAQ area praktik dan artikel dengan dasar hukum diverifikasi, tanggal publikasi/pembaruan dan penulis.
 - [ ] Pemilik menyediakan kebijakan privasi dan menyetujui redaksi disclaimer; jangan menambah placeholder di situs publik.
 - [ ] Verifikasi promosi terhadap Kode Etik Advokat Indonesia dan UU Advokat yang berlaku sebelum publikasi.
+- [ ] Halaman `artikel.html` saat ini berupa daftar/template tanpa artikel individual, tanggal publikasi, atau penulis yang nyata; schema Article belum dibuat.
+- [ ] Tinjau ulang hierarki heading pada daftar artikel: ada heading H3 setelah H1 tanpa H2. Tidak diganti karena perubahan elemen dapat mengubah tampilan default.
 
 ## GEO dan pemantauan
 - [ ] Uji ChatGPT, Claude, Gemini, Perplexity, dan Copilot untuk kueri merek, layanan, dan lokal; ulangi bulanan.
