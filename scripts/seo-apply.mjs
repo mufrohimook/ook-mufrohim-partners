@@ -11,7 +11,7 @@ const siteBase = config.siteUrl.replace(/\/$/, '');
 
 function urlFor(file) {
   const base = config.siteUrl.replace(/\/$/, '');
-  return file === 'index.html' ? `${base}/` : `${base}/${file}`;
+  return `${base}/${file}`;
 }
 
 function buildBlock(file, page) {
@@ -51,8 +51,8 @@ function jsonLdFor(file, page) {
   const siteId = `${siteBase}/#website`;
   const graph = [{
     '@context': 'https://schema.org', '@type': ['LegalService', 'Organization'], '@id': orgId,
-    name: config.name, url: `${siteBase}/`, description: config.description,
-    areaServed: config.address?.addressLocality || 'Indonesia',
+    name: config.name, url: `${siteBase}/index.html`, description: config.description,
+    areaServed: 'Indonesia',
     knowsAbout: (config.practiceAreas || []).map(area => area.name),
     ...(config.logoPath && { logo: `${siteBase}/${config.logoPath.replace(/^\//, '')}` }),
     ...(config.telephone && { telephone: config.telephone }), ...(config.email && { email: config.email }),
@@ -66,15 +66,15 @@ function jsonLdFor(file, page) {
     ...(config.openingHours && { openingHours: config.openingHours }),
     ...(config.foundingYear && { foundingDate: `${config.foundingYear}` }),
     ...(config.sameAs?.length && { sameAs: config.sameAs })
-  }, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': siteId, name: config.name, url: `${siteBase}/`, inLanguage: 'id', publisher: { '@id': orgId } }];
+  }, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': siteId, name: config.name, url: `${siteBase}/index.html`, inLanguage: 'id', publisher: { '@id': orgId } }];
   if (file !== 'index.html') {
-    const crumbs = [{ name: 'Beranda', item: `${siteBase}/` }];
+    const crumbs = [{ name: 'Beranda', item: `${siteBase}/index.html` }];
     if (['litigasi.html', 'corporate.html', 'debt-recovery.html'].includes(file)) crumbs.push({ name: 'Layanan', item: `${siteBase}/layanan.html` });
     crumbs.push({ name: page.title.split(' | ')[0], item: urlFor(file) });
     graph.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: item.item })) });
   }
   const practice = (config.practiceAreas || []).find(area => area.url === file);
-  if (practice) graph.push({ '@context': 'https://schema.org', '@type': 'Service', name: practice.name, description: practice.description, provider: { '@id': orgId }, areaServed: config.address?.addressLocality || 'Indonesia' });
+  if (practice) graph.push({ '@context': 'https://schema.org', '@type': 'Service', name: practice.name, description: practice.description, provider: { '@id': orgId }, areaServed: 'Indonesia' });
   if (file === 'tentang.html') {
     graph.push({ '@context': 'https://schema.org', '@type': 'AboutPage', name: page.title, url: urlFor(file), about: { '@id': orgId } });
     for (const person of config.attorneys || []) if (person.name) graph.push({ '@context': 'https://schema.org', '@type': 'Person', name: person.name, ...(person.jobTitle && { jobTitle: person.jobTitle }), ...(person.memberOf && { memberOf: person.memberOf }), ...(person.alumniOf && { alumniOf: person.alumniOf }), ...(person.sameAs?.length && { sameAs: person.sameAs }), ...(person.url && { url: person.url }), worksFor: { '@id': orgId } });
@@ -100,7 +100,11 @@ for (const [file, page] of Object.entries(config.pages ?? {})) {
     const cleanAttrs = attrs.replace(/\s+lang\s*=\s*(["']).*?\1/i, '');
     return `<html${cleanAttrs} lang="${escapeHtml(config.language || 'id')}">`;
   }).replace(/<main\b(?![^>]*\bid\s*=)([^>]*)>/i, '<main id="main"$1>')
-    .replace(/href=(['"])index\.html\1/gi, 'href="/"');
+    .replace(/href=(['"])index\.html\1/gi, 'href="/index.html"')
+    .replace(/href=(['"])\/(?!index\.html)\1/gi, 'href="/index.html"')
+    .replace(/href="\/index\.html""/gi, 'href="/index.html"')
+    .replace(/<script src="script\.js"><\/script>/g, '<script src="script.js" defer></script>')
+    .replace('<input id="name" name="name" required autocomplete="name">', '<input id="name" name="name" type="text" required autocomplete="name">');
   if (updated !== original) await writeFile(fullPath, updated);
 }
 console.log(`Applied SEO head metadata to ${Object.keys(config.pages ?? {}).length} configured pages.`);
