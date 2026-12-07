@@ -1,0 +1,25 @@
+{
+  "siteUrl": "https://www.ookmufrohim.com",
+  "name": "OOK MUFROHIM & PARTNERS",
+  "alternateName": "",
+  "legalName": "",
+  "description": "Solusi hukum cepat, strategis, dan profesional untuk individu, perusahaan, investor, serta institusi di seluruh Indonesia.",
+  "locale": "id_ID",
+  "language": "id",
+  "logoPath": "favicon.svg",
+  "ogImagePath": "",
+  "telephone": "",
+  "whatsapp": "",
+  "email": "",
+  "address": { "streetAddress": "", "addressLocality": "Jakarta", "addressRegion": "", "postalCode": "", "addressCountry": "ID" },
+  "openingHours": "Mo-Fr 09:00-18:00",
+  "foundingYear": "",
+  "sameAs": [],
+  "attorneys": [{ "name": "Ook Mufrohim", "jobTitle": "Managing Partner", "memberOf": "", "alumniOf": "", "sameAs": [], "url": "" }],
+  "practiceAreas": [
+    { "name": "Litigation (Litigasi)", "url": "litigasi.html", "description": "Penanganan sengketa perdata, tanah, perusahaan, keluarga, sampai upaya hukum lanjutan." },
+    { "name": "Corporate & Business Law", "url": "corporate.html", "description": "Solusi hukum bagi pendirian dan pengelolaan usaha, kontrak, perizinan, dan transaksi bisnis." },
+    { "name": "Debt Recovery", "url": "debt-recovery.html", "description": "Pendampingan penagihan, negosiasi, restrukturisasi kredit, serta eksekusi jaminan." }
+  ],
+  "aiCrawlerPolicy": { "search": "allow", "userTriggered": "allow", "training": "allow" }
+}
