@@ -7,6 +7,7 @@ const config = JSON.parse(await readFile(path.join(root, 'seo.config.json'), 'ut
 const start = '<!-- seo:head:start -->';
 const end = '<!-- seo:head:end -->';
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const siteBase = config.siteUrl.replace(/\/$/, '');
 
 function urlFor(file) {
   const base = config.siteUrl.replace(/\/$/, '');
@@ -45,6 +46,42 @@ function buildBlock(file, page) {
   return `${start}\n${tags.join('\n')}\n${end}`;
 }
 
+function jsonLdFor(file, page) {
+  const orgId = `${siteBase}/#organization`;
+  const siteId = `${siteBase}/#website`;
+  const graph = [{
+    '@context': 'https://schema.org', '@type': ['LegalService', 'Organization'], '@id': orgId,
+    name: config.name, url: `${siteBase}/`, description: config.description,
+    areaServed: config.address?.addressLocality || 'Indonesia',
+    knowsAbout: (config.practiceAreas || []).map(area => area.name),
+    ...(config.logoPath && { logo: `${siteBase}/${config.logoPath.replace(/^\//, '')}` }),
+    ...(config.telephone && { telephone: config.telephone }), ...(config.email && { email: config.email }),
+    ...((config.address?.streetAddress || config.address?.addressLocality || config.address?.addressCountry) && {
+      address: { '@type': 'PostalAddress', ...(config.address.streetAddress && { streetAddress: config.address.streetAddress }),
+        ...(config.address.addressLocality && { addressLocality: config.address.addressLocality }),
+        ...(config.address.addressRegion && { addressRegion: config.address.addressRegion }),
+        ...(config.address.postalCode && { postalCode: config.address.postalCode }),
+        ...(config.address.addressCountry && { addressCountry: config.address.addressCountry }) }
+    }),
+    ...(config.openingHours && { openingHours: config.openingHours }),
+    ...(config.foundingYear && { foundingDate: `${config.foundingYear}` }),
+    ...(config.sameAs?.length && { sameAs: config.sameAs })
+  }, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': siteId, name: config.name, url: `${siteBase}/`, inLanguage: 'id', publisher: { '@id': orgId } }];
+  if (file !== 'index.html') {
+    const crumbs = [{ name: 'Beranda', item: `${siteBase}/` }];
+    if (['litigasi.html', 'corporate.html', 'debt-recovery.html'].includes(file)) crumbs.push({ name: 'Layanan', item: `${siteBase}/layanan.html` });
+    crumbs.push({ name: page.title.split(' | ')[0], item: urlFor(file) });
+    graph.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: item.item })) });
+  }
+  const practice = (config.practiceAreas || []).find(area => area.url === file);
+  if (practice) graph.push({ '@context': 'https://schema.org', '@type': 'Service', name: practice.name, description: practice.description, provider: { '@id': orgId }, areaServed: config.address?.addressLocality || 'Indonesia' });
+  if (file === 'tentang.html') {
+    graph.push({ '@context': 'https://schema.org', '@type': 'AboutPage', name: page.title, url: urlFor(file), about: { '@id': orgId } });
+    for (const person of config.attorneys || []) if (person.name) graph.push({ '@context': 'https://schema.org', '@type': 'Person', name: person.name, ...(person.jobTitle && { jobTitle: person.jobTitle }), ...(person.memberOf && { memberOf: person.memberOf }), ...(person.alumniOf && { alumniOf: person.alumniOf }), ...(person.sameAs?.length && { sameAs: person.sameAs }), ...(person.url && { url: person.url }), worksFor: { '@id': orgId } });
+  }
+  return graph.map(value => `<script type="application/ld+json">${JSON.stringify(value)}</script>`).join('\n');
+}
+
 for (const [file, page] of Object.entries(config.pages ?? {})) {
   const fullPath = path.join(root, file);
   await access(fullPath);
@@ -56,11 +93,14 @@ for (const [file, page] of Object.entries(config.pages ?? {})) {
     clean = clean.replace(/<title\b[^>]*>[\s\S]*?<\/title\s*>/gi, '');
     clean = clean.replace(/<meta\b[^>]*(?:name\s*=\s*["'](?:description|robots|twitter:[^"']+)["']|property\s*=\s*["']og:[^"']+["'])[^>]*>/gi, '');
     clean = clean.replace(/<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/gi, '');
-    return `<head${attrs}>${clean.trim()}\n${buildBlock(file, page)}\n</head>`;
+    clean = clean.replace(/<!-- seo:jsonld:start -->[\s\S]*?<!-- seo:jsonld:end -->\s*/g, '');
+    clean = clean.replace(/<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\s*>/gi, '');
+    return `<head${attrs}>${clean.trim()}\n${buildBlock(file, page)}\n<!-- seo:jsonld:start -->\n${jsonLdFor(file, page)}\n<!-- seo:jsonld:end -->\n</head>`;
   }).replace(/<html\b([^>]*)>/i, (_tag, attrs) => {
     const cleanAttrs = attrs.replace(/\s+lang\s*=\s*(["']).*?\1/i, '');
     return `<html${cleanAttrs} lang="${escapeHtml(config.language || 'id')}">`;
-  });
+  }).replace(/<main\b(?![^>]*\bid\s*=)([^>]*)>/i, '<main id="main"$1>')
+    .replace(/href=(['"])index\.html\1/gi, 'href="/"');
   if (updated !== original) await writeFile(fullPath, updated);
 }
 console.log(`Applied SEO head metadata to ${Object.keys(config.pages ?? {}).length} configured pages.`);
