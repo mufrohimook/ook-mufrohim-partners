@@ -1,0 +1,5 @@
+{
+  "name": "ook-mufrohim-partners-site",
+  "private": true,
+  "scripts": { "seo:check": "node scripts/seo-check.mjs" }
+}
