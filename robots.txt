@@ -1,4 +1,33 @@
+# User-agent AI di bawah perlu diperiksa ulang terhadap dokumentasi resmi tiap penyedia.
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+# Pencarian / retrieval
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+
+# Akses yang dimulai atas permintaan pengguna
+User-agent: ChatGPT-User
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+
+# Pelatihan model
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.ookmufrohim.com/sitemap.xml
