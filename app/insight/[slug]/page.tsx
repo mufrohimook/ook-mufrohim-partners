@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/json-ld";
+import { MarkdownContent } from "@/components/markdown-content";
+import { CoverImage } from "@/components/cover-image";
+import { ReadingProgress } from "@/components/reading-progress";
+import { getPublishedInsight } from "@/lib/insights";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPublishedInsight(slug);
+  if (!post) return { title: "Insight tidak ditemukan", robots: { index: false, follow: false } };
+  const title = post.meta_title || `${post.title} | ${SITE_NAME}`;
+  const description = post.meta_description || post.summary;
+  const url = `${SITE_URL}/insight/${post.slug}`;
+  return { title, description, alternates: { canonical: url }, openGraph: { type: "article", title, description, url, siteName: SITE_NAME, locale: "id_ID", publishedTime: post.published_at || undefined, modifiedTime: post.updated_at, images: post.cover_image ? [post.cover_image] : undefined }, twitter: { card: post.cover_image ? "summary_large_image" : "summary", title, description, images: post.cover_image ? [post.cover_image] : undefined }, robots: { index: true, follow: true } };
+}
+
+export default async function InsightDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const post = await getPublishedInsight(slug);
+  if (!post) notFound();
+  const canonical = `${SITE_URL}/insight/${post.slug}`;
+  return <>
+    <BreadcrumbJsonLd items={[{ name: "Beranda", href: "/" }, { name: "Insight", href: "/insight" }, { name: post.title, href: `/insight/${post.slug}` }]} />
+    {post.author && post.published_at && <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: post.title, description: post.summary, datePublished: post.published_at, dateModified: post.updated_at, author: { "@type": "Person", name: post.author }, publisher: { "@id": `${SITE_URL}/#organization` }, mainEntityOfPage: canonical, about: post.category }} />}
+    <article>
+      <ReadingProgress />
+      <header className="page-hero"><div className="container"><p className="eyebrow">{post.category}</p><h1>{post.title}</h1><p>{post.summary}</p><p className="form-note">{post.author ? `Oleh ${post.author}` : "Penulis belum dicantumkan"}{post.published_at ? ` · ${new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(new Date(post.published_at))}` : ""}</p></div></header>
+      <section className="section"><div className="container" style={{ maxWidth: 900 }}><Link href="/insight" className="text-link"><ArrowLeft size={16} /> Kembali ke Insight</Link>{post.cover_image && <div className="article-cover"><CoverImage src={post.cover_image} alt={`Ilustrasi artikel: ${post.title}`} /></div>}<div style={{ marginTop: 28 }}><MarkdownContent source={post.content_markdown} /></div><p className="privacy-note">Informasi ini bersifat umum dan bukan nasihat hukum untuk perkara tertentu. Konsultasi awal tidak dengan sendirinya membentuk hubungan advokat-klien.</p></div></section>
+    </article>
+  </>;
+}

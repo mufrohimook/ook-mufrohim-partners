@@ -1,0 +1,14 @@
+api/
+legacy-drafts/
+admin.html
+admin.css
+admin.js
+insight-admin.html
+insight-admin.js
+management.html
+management.css
+management.js
+management-auth.js
+invoice.html
+invoice.css
+invoice.js

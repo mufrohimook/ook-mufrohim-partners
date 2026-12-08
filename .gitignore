@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+.next/
+out/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

@@ -1,0 +1,42 @@
+import type { Metadata, Viewport } from "next";
+import { DM_Sans, Lora } from "next/font/google";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { OrganizationJsonLd } from "@/components/json-ld";
+import { PageTransition } from "@/components/page-transition";
+import { ScrollTopButton } from "@/components/scroll-top-button";
+import { WhatsAppButton } from "@/components/whatsapp-button";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import "./globals.css";
+
+const lora = Lora({ subsets: ["latin"], display: "swap", variable: "--font-lora" });
+const dmSans = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-dm-sans" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "Kantor Hukum Jakarta | OOK MUFROHIM & PARTNERS",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: { type: "website", locale: "id_ID", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, url: SITE_URL },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION },
+  robots: { index: true, follow: true },
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#06182b" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="id">
+      <body className={`${lora.variable} ${dmSans.variable}`}>
+        <a className="skip-link" href="#main">Lewati ke konten</a>
+        <OrganizationJsonLd />
+        <SiteHeader />
+        <main id="main"><PageTransition>{children}</PageTransition></main>
+        <SiteFooter />
+        <ScrollTopButton />
+        {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && <WhatsAppButton number={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER} />}
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,107 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { MarkdownEditor } from "@/components/markdown-editor";
+import type { Insight, SiteStat } from "@/lib/types";
+import { slugFromTitle } from "@/lib/validation";
+
+type AdminData = { insights: Insight[]; stats: SiteStat[] };
+
+export function InsightEditor({ email }: { email: string }) {
+  const router = useRouter();
+  const [data, setData] = useState<AdminData>({ insights: [], stats: [] });
+  const [selected, setSelected] = useState<Insight | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [tab, setTab] = useState<"insights" | "stats">("insights");
+
+  async function refresh() {
+    const [insightResponse, statResponse] = await Promise.all([fetch("/api/admin/insights", { cache: "no-store" }), fetch("/api/admin/stats", { cache: "no-store" })]);
+    if (insightResponse.ok && statResponse.ok) setData({ insights: await insightResponse.json() as Insight[], stats: await statResponse.json() as SiteStat[] });
+  }
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetch("/api/admin/insights", { cache: "no-store" }),
+      fetch("/api/admin/stats", { cache: "no-store" }),
+    ]).then(async ([insightResponse, statResponse]) => {
+      if (!active || !insightResponse.ok || !statResponse.ok) return;
+      const [insights, stats] = await Promise.all([insightResponse.json(), statResponse.json()]) as [Insight[], SiteStat[]];
+      if (active) setData({ insights, stats });
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+
+  async function saveInsight(form: HTMLFormElement) {
+    setBusy(true); setMessage("");
+    const payload = Object.fromEntries(new FormData(form).entries());
+    const date = payload.published_at ? new Date(String(payload.published_at)).toISOString() : null;
+    const input = { ...payload, published_at: date, status: payload.status === "published" ? "published" : "draft", cover_image: payload.cover_image ? String(payload.cover_image) : null, meta_title: payload.meta_title ? String(payload.meta_title) : null, meta_description: payload.meta_description ? String(payload.meta_description) : null };
+    const response = await fetch(selected ? `/api/admin/insights/${selected.id}` : "/api/admin/insights", { method: selected ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });
+    const result = await response.json() as { message?: string };
+    setMessage(result.message || (response.ok ? "Insight disimpan." : "Insight belum dapat disimpan."));
+    setBusy(false);
+    if (response.ok) { form.reset(); setSelected(null); await refresh(); }
+  }
+
+  async function deleteInsight(id: string) {
+    if (!window.confirm("Hapus insight ini? Tindakan ini tidak dapat dibatalkan.")) return;
+    const response = await fetch(`/api/admin/insights/${id}`, { method: "DELETE" });
+    setMessage(response.ok ? "Insight dihapus." : "Insight belum dapat dihapus.");
+    await refresh();
+  }
+
+  async function saveStat(form: HTMLFormElement, id?: string) {
+    setBusy(true); setMessage("");
+    const formData = new FormData(form);
+    const payload = { label: formData.get("label"), value: formData.get("value"), sort_order: Number(formData.get("sort_order") || 0), is_public: formData.get("is_public") === "on" };
+    const response = await fetch(id ? `/api/admin/stats/${id}` : "/api/admin/stats", { method: id ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const result = await response.json() as { message?: string };
+    setMessage(result.message || (response.ok ? "Statistik disimpan." : "Statistik belum dapat disimpan."));
+    setBusy(false);
+    if (response.ok) await refresh();
+  }
+
+  async function updateStat(stat: SiteStat) {
+    const label = document.getElementById(`stat-label-${stat.id}`) as HTMLInputElement | null;
+    const value = document.getElementById(`stat-value-${stat.id}`) as HTMLInputElement | null;
+    const isPublic = document.getElementById(`stat-public-${stat.id}`) as HTMLInputElement | null;
+    if (!label || !value || !isPublic) return;
+    setBusy(true);
+    const response = await fetch(`/api/admin/stats/${stat.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ label: label.value, value: value.value, is_public: isPublic.checked, sort_order: stat.sort_order }) });
+    const result = await response.json() as { message?: string };
+    setMessage(result.message || (response.ok ? "Statistik disimpan." : "Simpan gagal."));
+    setBusy(false);
+    await refresh();
+  }
+
+  return <div className="admin-layout">
+    <aside className="admin-sidebar"><p className="eyebrow">OOK MUFROHIM</p><h1 style={{ font: "400 25px var(--serif)" }}>Insight Admin</h1><p>{email}</p><button className="button button--outline" onClick={() => { void fetch("/api/auth/logout", { method: "POST" }).then(() => router.replace("/admin/login")); }}>Keluar</button></aside>
+    <section className="admin-main"><div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}><div><p className="eyebrow">PENGELOLAAN KONTEN</p><h2 style={{ margin: 0, font: "400 34px var(--serif)" }}>Dashboard</h2></div><button className="button" onClick={() => { setSelected(null); setTab("insights"); }}>Insight baru</button></div>
+      <div className="filter-bar" style={{ marginTop: 24 }}><button className="button button--small" onClick={() => setTab("insights")}>Insight ({data.insights.length})</button><button className="button button--outline button--small" onClick={() => setTab("stats")}>Statistik ({data.stats.length})</button></div>
+      {message && <p className="status-message" role="status">{message}</p>}
+      {tab === "insights" ? <div className="detail-grid" style={{ gridTemplateColumns: "minmax(0,1fr) minmax(310px,.9fr)", gap: 24, marginTop: 20 }}>
+        <div style={{ overflowX: "auto" }}><table className="admin-table"><thead><tr><th>Judul</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>{data.insights.map((post) => <tr key={post.id}><td>{post.title}<br /><small>{post.slug}</small></td><td>{post.status}</td><td><button className="text-link" onClick={() => { setSelected(post); document.getElementById("insight-form")?.scrollIntoView({ behavior: "smooth" }); }}>Edit</button> <button className="text-link" onClick={() => void deleteInsight(post.id)}>Hapus</button></td></tr>)}</tbody></table></div>
+        <form key={selected?.id || "new"} id="insight-form" className="admin-card" style={{ width: "100%", padding: 22 }} onSubmit={(event) => { event.preventDefault(); void saveInsight(event.currentTarget); }}>
+          <h2 style={{ marginTop: 0, font: "400 27px var(--serif)" }}>{selected ? "Edit insight" : "Insight baru"}</h2>
+          <div className="form-grid">
+            <label className="form-field form-field--full">Judul<input className="input" name="title" required minLength={8} maxLength={180} defaultValue={selected?.title || ""} onChange={(event) => { if (!selected) { const slug = document.getElementById("post-slug") as HTMLInputElement | null; if (slug) slug.value = slugFromTitle(event.target.value); } }} /></label>
+            <label className="form-field form-field--full">Slug<input id="post-slug" className="input" name="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" defaultValue={selected?.slug || ""} /></label>
+            <label className="form-field form-field--full">Ringkasan<textarea className="textarea" name="summary" required minLength={20} maxLength={320} defaultValue={selected?.summary || ""} /></label>
+            <label className="form-field">Kategori<input className="input" name="category" required maxLength={80} defaultValue={selected?.category || "Hukum"} /></label>
+            <label className="form-field">Penulis<input className="input" name="author" required maxLength={120} defaultValue={selected?.author || ""} /></label>
+            <label className="form-field form-field--full">Gambar sampul<input className="input" type="file" accept="image/jpeg,image/png,image/webp" onChange={async (event) => { const file = event.target.files?.[0]; if (!file) return; if (file.size > 2 * 1024 * 1024) { setMessage("Ukuran gambar maksimal 2 MB."); return; } const form = new FormData(); form.set("file", file); const response = await fetch("/api/admin/upload", { method: "POST", body: form }); const result = await response.json() as { url?: string; message?: string }; if (response.ok && result.url) { const cover = document.getElementById("cover-url") as HTMLInputElement | null; if (cover) cover.value = result.url; } else setMessage(result.message || "Unggah gagal."); }} /><input id="cover-url" name="cover_image" type="hidden" defaultValue={selected?.cover_image || ""} /><span className="form-note">JPG, PNG, atau WebP; maksimal 2 MB.</span></label>
+            <label className="form-field">Status<select className="select" name="status" defaultValue={selected?.status || "draft"}><option value="draft">Draft</option><option value="published">Published</option></select></label>
+            <label className="form-field">Tanggal terbit<input className="input" type="datetime-local" name="published_at" defaultValue={selected?.published_at ? new Date(selected.published_at).toISOString().slice(0,16) : ""} /></label>
+            <label className="form-field form-field--full">Meta title<input className="input" name="meta_title" maxLength={70} defaultValue={selected?.meta_title || ""} /></label>
+            <label className="form-field form-field--full">Meta description<textarea className="textarea" name="meta_description" maxLength={160} defaultValue={selected?.meta_description || ""} /></label>
+            <div className="form-field form-field--full"><MarkdownEditor key={selected?.id || "new"} initialValue={selected?.content_markdown || ""} /></div>
+            <button className="button form-field--full" disabled={busy}>{busy ? "Menyimpan…" : "Simpan insight"}</button>
+          </div>
+        </form>
+      </div> : <section style={{ marginTop: 20 }}><p>Angka hanya tampil di website setelah ditinjau dan ditandai publik.</p><div className="detail-grid" style={{ gridTemplateColumns: "minmax(0,1fr) minmax(310px,.8fr)", gap: 24 }}><div style={{ overflowX: "auto" }}><table className="admin-table"><thead><tr><th>Label</th><th>Nilai</th><th>Publik</th><th /></tr></thead><tbody>{data.stats.map((stat) => <tr key={stat.id}><td><input className="input" defaultValue={stat.label} id={`stat-label-${stat.id}`} /></td><td><input className="input" defaultValue={stat.value} id={`stat-value-${stat.id}`} /></td><td><input type="checkbox" defaultChecked={stat.is_public} id={`stat-public-${stat.id}`} /></td><td><button className="text-link" onClick={() => void updateStat(stat)}>Simpan</button> <button className="text-link" onClick={async () => { if (!window.confirm("Hapus data statistik ini?")) return; await fetch(`/api/admin/stats/${stat.id}`, { method: "DELETE" }); await refresh(); }}>Hapus</button></td></tr>)}</tbody></table></div><form className="admin-card" style={{ width: "100%", padding: 22 }} onSubmit={(event) => { event.preventDefault(); void saveStat(event.currentTarget); }}><h2 style={{ marginTop: 0, font: "400 25px var(--serif)" }}>Tambah statistik</h2><label className="form-field">Label<input className="input" name="label" required maxLength={80} /></label><label className="form-field">Nilai<input className="input" name="value" required maxLength={30} /></label><label className="form-field">Urutan<input className="input" type="number" name="sort_order" min="0" defaultValue="0" /></label><label className="form-field" style={{ display: "flex", alignItems: "center" }}><input type="checkbox" name="is_public" /> Tampilkan di website</label><button className="button" disabled={busy}>Simpan statistik</button></form></div></section>}
+    </section>
+  </div>;
+}
