@@ -27,8 +27,8 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id">
-      <body className={`${lora.variable} ${dmSans.variable}`}>
+    <html lang="id" className={`${lora.variable} ${dmSans.variable}`}>
+      <body>
         <a className="skip-link" href="#main">Lewati ke konten</a>
         <OrganizationJsonLd />
         <SiteHeader />
