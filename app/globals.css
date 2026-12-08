@@ -36,7 +36,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font: 700 15px var(--serif); letter-spacing: .035em; white-space: nowrap; }
 .brand img { width: 45px; height: 45px; object-fit: contain; }
 .brand i { color: var(--lime); font-style: normal; margin-inline: 4px; }
-.brand small { display: block; margin-top: 2px; color: var(--lime-soft); font: 700 8px var(--sans); letter-spacing: .2em; }
+.brand small { display: block; margin-top: 3px; color: var(--lime-soft); font: italic 500 10px var(--serif); letter-spacing: .055em; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 38px); font-size: 13px; }
 .desktop-nav > a:not(.button) { color: #e7edf3; transition: color .18s ease; }
 .desktop-nav > a:not(.button):hover { color: var(--lime); }
@@ -138,6 +138,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-brand { max-width: 380px; }
 .footer-wordmark { font: 700 15px var(--serif); letter-spacing: .04em; }
 .footer-brand p, .footer-grid p { color: #c3cfda; font-size: 13px; }
+.footer-brand p em { color: var(--lime-soft); font: italic 400 20px/1.4 var(--serif); }
 .footer-grid h2 { margin: 0 0 12px; color: var(--lime); font: 400 19px var(--serif); }
 .footer-grid > div:not(:first-child) { display: grid; align-content: start; gap: 7px; }
 .footer-grid a:not(.footer-wordmark) { color: #e3eaf1; font-size: 13px; }
@@ -176,7 +177,7 @@ body:has(.admin-shell) .site-header, body:has(.admin-shell) .site-footer { displ
   .header-inner { min-height: 70px; }
   .brand { font-size: 12px; gap: 9px; }
   .brand img { width: 39px; height: 39px; }
-  .brand small { font-size: 7px; }
+  .brand small { font-size: 9px; }
   .desktop-nav { display: none; }
   .menu-toggle { display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid #ffffff44; color: white; background: transparent; }
   .mobile-nav { position: absolute; top: 100%; left: 0; right: 0; display: grid; gap: 2px; padding: 15px 18px 20px; background: var(--navy-950); border-top: 1px solid #ffffff22; overflow: hidden; }

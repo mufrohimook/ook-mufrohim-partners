@@ -30,7 +30,7 @@ export function SiteHeader() {
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="OOK MUFROHIM & PARTNERS — Beranda" onClick={() => setOpen(false)}>
           <Image src="/logo-neon.png" width={48} height={48} alt="" priority />
-          <span>OOK MUFROHIM <i>&</i> PARTNERS<small>COUNSEL YOU CAN TRUST</small></span>
+          <span>OOK MUFROHIM <i>&</i> PARTNERS<small>Counsel You Can Trust</small></span>
         </Link>
         <nav className="desktop-nav" aria-label="Navigasi utama">
           {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}

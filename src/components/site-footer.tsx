@@ -7,7 +7,7 @@ export function SiteFooter() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link href="/" className="footer-wordmark">{SITE_NAME}</Link>
-          <p>Counsel You Can Trust.</p>
+          <p><em>Counsel You Can Trust.</em></p>
         </div>
         <div><h2>Jelajahi</h2><Link href="/tentang">Tentang Kami</Link><Link href="/bidang-praktik">Bidang Praktik</Link><Link href="/insight">Insight Hukum</Link></div>
         <div><h2>Hubungi</h2><Link href="/kontak">Formulir konsultasi</Link><p>Jakarta, Indonesia</p><p>Senin–Jumat · 09.00–18.00 WIB</p></div>
