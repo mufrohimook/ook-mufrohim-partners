@@ -1,4 +1,5 @@
-api/
+/api/
+/supabase/.temp/
 legacy-drafts/
 admin.html
 admin.css
