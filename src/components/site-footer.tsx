@@ -12,7 +12,7 @@ export function SiteFooter() {
           <p><em>Counsel You Can Trust.</em></p>
         </div>
         <div><h2>Jelajahi</h2><Link href="/tentang">Tentang Kami</Link><Link href="/bidang-praktik">Bidang Praktik</Link><Link href="/#pengalaman">Pengalaman</Link><Link href="/insight">Insight Hukum</Link></div>
-        <div><h2>Hubungi</h2><Link href="/kontak">Formulir konsultasi</Link><p>Jakarta, Indonesia</p><p>Senin–Jumat · 09.00–18.00 WIB</p></div>
+        <div><h2>Hubungi</h2><Link href="/kontak">Formulir konsultasi</Link><p>Jl Gedondong No 22, Jagakarsa, Jakarta Selatan, DKI Jakarta</p><p>Pringsewu, Lampung</p><p>Senin–Jumat · 09.00–18.00 WIB</p><a href="mailto:mufrohimook@gmail.com">Email: mufrohimook@gmail.com</a><a href="https://wa.me/628592827391">WhatsApp: 0859 2827 391</a></div>
       </div>
       <div className="container footer-bottom"><span>© {new Date().getFullYear()} {SITE_NAME}</span><span>Informasi umum, bukan nasihat hukum.</span></div>
     </footer>

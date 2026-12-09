@@ -218,7 +218,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-brand-mark { display: block; width: min(220px, 100%); height: auto; margin-bottom: 15px; border-radius: 4px; object-fit: contain; }
 .footer-wordmark { color: var(--fg); font: 700 15px var(--serif); letter-spacing: .04em; }
 .footer-brand p, .footer-grid p { color: var(--muted); font-size: 13px; }
-.footer-brand p em { color: var(--brand-light); font: italic 400 20px/1.4 var(--serif); }
+.footer-brand p em { color: var(--brand-light); font: italic 400 14px/1.35 var(--serif); }
 .footer-grid h2 { margin: 0 0 12px; color: var(--brand-light); font: 500 19px var(--serif); }
 .footer-grid > div:not(:first-child) { display: grid; align-content: start; gap: 7px; }
 .footer-grid a:not(.footer-wordmark) { color: var(--muted); font-size: 13px; }

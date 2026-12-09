@@ -15,7 +15,11 @@ export const firmProfile = {
   description: "OOK MUFROHIM & PARTNERS adalah kantor hukum di Jakarta. Kami mendampingi individu, pelaku usaha, dan lembaga keuangan dalam sengketa perdata, perceraian, perbankan dan lelang, kepailitan dan PKPU, serta kontrak dan hukum korporasi.",
   about: "Kami bekerja dengan prinsip bahwa klien berhak memahami posisi hukumnya. Sebelum menyusun gugatan, jawaban, atau tanggapan atas somasi, kami menjelaskan pilihan langkah, risikonya, serta perkiraan biaya dan waktu berdasarkan informasi yang tersedia.",
   serviceScope: "Layanan kami mencakup non-litigasi, litigasi di pengadilan, mediasi dan negosiasi, serta penyusunan dan peninjauan kontrak dan dokumen hukum lainnya.",
-  email: "info@ookmufrohim.com",
+  email: "mufrohimook@gmail.com",
+  whatsapp: "0859 2827 391",
+  whatsappHref: "628592827391",
+  addressPrimary: "Jl Gedondong No 22, Jagakarsa, Jakarta Selatan, DKI Jakarta",
+  addressSecondary: "Pringsewu, Lampung",
   city: "Jakarta, Indonesia",
   hours: "Senin–Jumat · 09.00–18.00 WIB",
 } as const;

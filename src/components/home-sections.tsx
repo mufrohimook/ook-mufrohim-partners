@@ -25,7 +25,6 @@ export function HomeHero() {
       <div className="hero-image" aria-hidden="true"><Image src="/images/legal-gavel.jpg" alt="" fill sizes="100vw" priority placeholder="blur" blurDataURL={photoBlur} /></div>
       <ScalesOrnament />
       <div className="container hero-content">
-        <p className="hero-kicker">Kantor Hukum · Jakarta</p>
         <h1 id="home-heading"><span>Hak Anda dibela</span><span><em>dengan strategi yang terukur.</em></span></h1>
         <p className="hero-copy">Pendampingan litigasi perdata, sengketa perbankan dan lelang, kepailitan dan PKPU, serta hukum korporasi untuk individu, pelaku usaha, dan lembaga keuangan.</p>
         <div className="hero-actions"><Link className="button" href="/kontak">Jadwalkan konsultasi <ArrowRight size={16} aria-hidden="true" /></Link><Link className="button button--outline" href="#bidang-praktik">Lihat bidang praktik <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
@@ -47,7 +46,7 @@ export function HomeAbout() {
         <div className="split-layout">
           <Reveal className="about-copy">
             <p className="eyebrow">01 · TENTANG FIRMA</p>
-            <h2 className="section-title" id="about-heading">Kejelasan posisi hukum, sebelum menentukan langkah.</h2>
+            <h2 className="sr-only" id="about-heading">Tentang OOK MUFROHIM &amp; PARTNERS</h2>
             <p>{firmProfile.description}</p>
             <p>{firmProfile.about}</p>
             <p>{firmProfile.serviceScope}</p>
@@ -175,9 +174,11 @@ export function HomeContact() {
           <aside className="contact-card" id="kontak" aria-label="Informasi kontak firma">
             <span className="contact-card-icon"><ShieldCheck size={23} aria-hidden="true" /></span>
             <h3>Informasi firma</h3>
-            <p><MapPin size={16} aria-hidden="true" />{firmProfile.city}</p>
+            <p><MapPin size={16} aria-hidden="true" />{firmProfile.addressPrimary}</p>
+            <p><MapPin size={16} aria-hidden="true" />{firmProfile.addressSecondary}</p>
             <p><Clock3 size={16} aria-hidden="true" />{firmProfile.hours}</p>
             <p><Mail size={16} aria-hidden="true" /><a href={`mailto:${firmProfile.email}`}>{firmProfile.email}</a></p>
+            <p><span aria-hidden="true">◉</span><a href={`https://wa.me/${firmProfile.whatsappHref}`}>WhatsApp: {firmProfile.whatsapp}</a></p>
           </aside>
         </div>
       </div>
