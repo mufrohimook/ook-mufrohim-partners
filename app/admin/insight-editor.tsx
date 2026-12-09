@@ -8,6 +8,26 @@ import { slugFromTitle } from "@/lib/validation";
 
 type AdminData = { insights: Insight[]; stats: SiteStat[] };
 
+function insightFormIssues(form: HTMLFormElement, status: InsightStatus) {
+  const values = new FormData(form);
+  const text = (name: string) => {
+    const value = values.get(name);
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const issues: string[] = [];
+  if (text("title").length < 8) issues.push("Judul minimal 8 karakter");
+  if (text("slug").length < 3 || text("slug").length > 100 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(text("slug"))) issues.push("Slug harus 3–100 karakter, huruf kecil, dan tanda hubung");
+  if (text("summary").length < 20) issues.push("Ringkasan minimal 20 karakter");
+  if (text("category").length < 2) issues.push("Kategori minimal 2 karakter");
+  if (status === "published" && !text("author")) issues.push("Nama penulis wajib untuk artikel publik");
+  if (text("content_markdown").length < 40) issues.push("Isi artikel minimal 40 karakter");
+  const cover = text("cover_image");
+  if (cover) {
+    try { new URL(cover); if (cover.length > 2000) issues.push("URL gambar sampul terlalu panjang"); } catch { issues.push("Gambar sampul belum selesai diunggah"); }
+  }
+  return issues;
+}
+
 export function InsightEditor({ email }: { email: string }) {
   const router = useRouter();
   const [data, setData] = useState<AdminData>({ insights: [], stats: [] });
@@ -103,10 +123,15 @@ export function InsightEditor({ email }: { email: string }) {
       {message && <p className="status-message" role="status">{message}</p>}
       {tab === "insights" ? <div className="detail-grid" style={{ gridTemplateColumns: "minmax(0,1fr) minmax(310px,.9fr)", gap: 24, marginTop: 20 }}>
         <div style={{ overflowX: "auto" }}><table className="admin-table"><thead><tr><th>Judul</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>{data.insights.map((post) => <tr key={post.id}><td>{post.title}<br /><small>{post.slug}</small></td><td>{post.status}</td><td><button className="text-link" onClick={() => { setSelected(post); setInsightStatus(post.status); document.getElementById("insight-form")?.scrollIntoView({ behavior: "smooth" }); }}>Edit</button> {post.status === "published" && <a className="text-link" href={`/insight/${post.slug}`} target="_blank" rel="noreferrer">Lihat</a>} <button className="text-link" onClick={() => void deleteInsight(post.id)}>Hapus</button></td></tr>)}</tbody></table></div>
-      <form key={selected?.id || "new"} id="insight-form" className="admin-card" style={{ width: "100%", padding: 22 }} onSubmit={(event) => { event.preventDefault(); void saveInsight(event.currentTarget); }} onInvalidCapture={(event) => {
-        const field = event.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
-        const names: Record<string, string> = { title: "Judul (minimal 8 karakter)", slug: "Slug (huruf kecil dan tanda hubung)", summary: "Ringkasan (minimal 20 karakter)", author: "Nama penulis", content_markdown: "Isi artikel (minimal 40 karakter)" };
-        setMessage(`Belum bisa disimpan: periksa ${names[field.name] || "kolom yang ditandai browser"}.`);
+      <form key={selected?.id || "new"} id="insight-form" className="admin-card" style={{ width: "100%", padding: 22 }} noValidate onSubmit={(event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const issues = insightFormIssues(form, insightStatus);
+        if (issues.length) {
+          setMessage(`${insightStatus === "published" ? "Belum bisa diterbitkan" : "Belum bisa disimpan"}: ${issues.join("; ")}.`);
+          return;
+        }
+        void saveInsight(form);
       }}>
           <h2 style={{ marginTop: 0, font: "400 27px var(--serif)" }}>{selected ? "Edit insight" : "Insight baru"}</h2>
           <div className="form-grid">
