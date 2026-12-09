@@ -19,7 +19,7 @@ export function OrganizationJsonLd() {
       name: SITE_NAME,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
-      logo: `${SITE_URL}/logo-om-full.png`,
+      logo: `${SITE_URL}/omp-logo.png`,
       areaServed: { "@type": "Country", name: "Indonesia" },
       knowsAbout: practiceAreas.map((area) => area.name),
       address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },

@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <Image className="footer-brand-mark" src="/logo-om-full-light.png" width={1535} height={1024} alt="" />
+          <Image className="footer-brand-mark" src="/omp-logo.png" width={2172} height={600} alt="" />
           <Link href="/" className="footer-wordmark">{SITE_NAME}</Link>
           <p><em>Counsel You Can Trust.</em></p>
         </div>

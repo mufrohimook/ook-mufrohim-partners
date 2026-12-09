@@ -31,7 +31,7 @@ export function SiteHeader() {
     <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="OOK MUFROHIM & PARTNERS — Beranda" onClick={() => setOpen(false)}>
-          <span className="brand-mark"><Image src="/logo-om-mark-light.png" width={980} height={610} alt="" priority /></span>
+          <span className="brand-mark"><Image src="/omp-logo.png" width={2172} height={600} alt="" priority /></span>
           <span>OOK MUFROHIM <i>&</i> PARTNERS<small>Counsel You Can Trust</small></span>
         </Link>
         <nav className="desktop-nav" aria-label="Navigasi utama">
