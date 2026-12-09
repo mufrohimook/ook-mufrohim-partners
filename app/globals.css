@@ -19,7 +19,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; transition: min-height .2s ease; }
 .site-header--scrolled .header-inner { min-height: 70px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font: 700 14px/1.25 var(--serif); letter-spacing: .035em; white-space: nowrap; }
-.brand-mark { display: block; flex: 0 0 auto; width: 108px; line-height: 0; overflow: hidden; border-radius: 3px; }
+.brand-mark { display: block; flex: 0 0 auto; width: 148px; line-height: 0; overflow: hidden; border-radius: 3px; }
 .brand-mark img { display: block; width: 100%; height: auto; object-fit: contain; }
 .brand i { color: var(--brand); font-style: normal; margin-inline: 4px; }
 .brand small { display: block; margin-top: 3px; color: var(--brand-light); font: italic 500 10px var(--serif); letter-spacing: .055em; }
@@ -273,7 +273,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .container { width: min(100% - 36px, 620px); }
   .header-inner { min-height: 70px; }
   .brand { gap: 9px; font-size: 11px; }
-  .brand-mark { width: 84px; }
+  .brand-mark { width: 112px; }
   .brand small { font-size: 8px; }
   .desktop-nav { display: none; }
   .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); color: var(--fg); background: transparent; }
@@ -318,7 +318,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .container { width: min(100% - 30px, 420px); }
   .hero h1 { font-size: clamp(41px, 11vw, 54px); }
   .brand { font-size: 10px; }
-  .brand-mark { width: 70px; }
+  .brand-mark { width: 88px; }
   .principle-grid { grid-template-columns: 1fr; }
   .process-grid { grid-template-columns: 1fr; }
   .quote-panel { padding: 23px 18px 23px 48px; font-size: 19px; }
