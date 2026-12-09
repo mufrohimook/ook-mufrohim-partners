@@ -128,11 +128,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .experience-card h4 { margin: 14px 0 5px; color: var(--brand-light); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .experience-card p { margin: 0; color: var(--muted); font-size: 13px; }
 .confidential-note { color: var(--muted); font-size: 12px; }
-.professional-card { display: grid; grid-template-columns: 128px 1fr; gap: 24px; align-items: center; max-width: 760px; padding: 26px; border: 1px solid var(--line); background: var(--surface); }
+.professional-card { display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: center; max-width: 860px; padding: 26px; border: 1px solid var(--line); background: var(--surface); }
 .professional-card .eyebrow { margin-bottom: 8px; }
 .professional-card h3 { margin: 0 0 8px; color: var(--fg); font: 500 28px var(--serif); }
 .professional-card p:last-child { max-width: 550px; margin: 0; color: var(--muted); font-size: 13px; }
-.professional-avatar { position: relative; width: 112px; height: 112px; overflow: hidden; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--brand-light); background: color-mix(in srgb, var(--brand) 8%, var(--surface)); }
+.professional-avatar { position: relative; width: 200px; height: 230px; overflow: hidden; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 4px; color: var(--brand-light); background: color-mix(in srgb, var(--brand) 8%, var(--surface)); }
 .professional-avatar img { object-fit: cover; object-position: center top; }
 .profile-aside { overflow: hidden; }
 .profile-photo { display: block; width: 100%; height: auto; margin: -25px -25px 18px; max-width: calc(100% + 50px); object-fit: cover; object-position: center top; }
@@ -306,8 +306,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .cta-band { align-items: flex-start; flex-direction: column; }
   .detail-grid { grid-template-columns: 1fr; gap: 28px; }
   .faq-layout, .consultation-panel { grid-template-columns: 1fr; }
-  .professional-card { grid-template-columns: 85px 1fr; gap: 15px; padding: 19px; }
-  .professional-avatar { width: 76px; height: 76px; }
+  .professional-card { grid-template-columns: 140px 1fr; gap: 18px; padding: 19px; }
+  .professional-avatar { width: 140px; height: 170px; }
   .detail-aside { position: static; }
   .form-grid { grid-template-columns: 1fr; }
   .form-field--full { grid-column: auto; }

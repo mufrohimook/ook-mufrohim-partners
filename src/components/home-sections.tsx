@@ -126,7 +126,7 @@ export function HomeProfessionals() {
       <div className="container">
         <Reveal className="section-heading"><p className="eyebrow">05 · PROFESIONAL</p><h2 id="professional-heading">Pendampingan oleh tim hukum.</h2><p>Informasi profil dan kredensial profesional akan ditampilkan setelah diverifikasi dan disetujui pemilik.</p></Reveal>
         <Reveal className="professional-card">
-          <div className="professional-avatar"><Image src="/images/ook-mufrohim.jpg" alt="Ook Mufrohim, S.H., M.H., Managing Partner OOK MUFROHIM & PARTNERS" fill sizes="112px" /></div>
+          <div className="professional-avatar"><Image src="/images/ook-mufrohim.png" alt="Ook Mufrohim, S.H., M.H., Managing Partner OOK MUFROHIM & PARTNERS" fill sizes="(max-width: 760px) 140px, 200px" /></div>
           <div><p className="eyebrow">MANAGING PARTNER</p><h3>Ook Mufrohim, S.H., M.H.</h3><p>Managing Partner OOK MUFROHIM &amp; PARTNERS yang mendampingi kebutuhan hukum individu, pelaku usaha, dan lembaga keuangan.</p></div>
         </Reveal>
       </div>
