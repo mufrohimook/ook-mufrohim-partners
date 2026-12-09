@@ -1,7 +1,7 @@
 create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (
-  id uuid primary key references auth.users(id) on delete cascade,
+  id uuid primary key references auth.users(id),
   role text not null default 'editor' check (role in ('admin', 'editor')),
   created_at timestamptz not null default now()
 );
@@ -50,15 +50,6 @@ alter table public.insights add column if not exists author text;
 alter table public.insights add column if not exists author_name text;
 alter table public.insights add column if not exists meta_title text;
 alter table public.insights add column if not exists meta_description text;
-update public.insights
-  set summary = coalesce(nullif(summary, ''), nullif(description, ''), title)
-  where summary is null or summary = '';
-update public.insights
-  set author = coalesce(nullif(author, ''), nullif(author_name, ''))
-  where author is null or author = '';
-alter table public.insights alter column summary set not null;
-alter table public.insights alter column description drop not null;
-
 create or replace function public.sync_insight_legacy_fields()
 returns trigger
 language plpgsql
@@ -72,7 +63,6 @@ begin
   return new;
 end;
 $$;
-drop trigger if exists insights_sync_legacy_fields on public.insights;
 create trigger insights_sync_legacy_fields
 before insert or update on public.insights
 for each row execute function public.sync_insight_legacy_fields();
@@ -92,7 +82,6 @@ begin
 end;
 $$;
 
-drop trigger if exists insights_set_updated_at on public.insights;
 create trigger insights_set_updated_at
 before update on public.insights
 for each row execute function public.set_updated_at();
@@ -100,17 +89,13 @@ for each row execute function public.set_updated_at();
 alter table public.profiles enable row level security;
 alter table public.insights enable row level security;
 
-drop policy if exists "profile owner can read own role" on public.profiles;
 create policy "profile owner can read own role" on public.profiles
   for select to authenticated using (id = (select auth.uid()));
 
-drop policy if exists "public reads published insights" on public.insights;
-drop policy if exists "Public reads published insights" on public.insights;
 create policy "public reads published insights" on public.insights
   for select to anon, authenticated
   using (status = 'published' and published_at is not null and published_at <= now());
 
-drop policy if exists "admins manage insights" on public.insights;
 create policy "admins manage insights" on public.insights
   for all to authenticated
   using (public.is_admin())
@@ -130,16 +115,13 @@ create table if not exists public.site_stats (
   updated_at timestamptz not null default now()
 );
 
-drop trigger if exists site_stats_set_updated_at on public.site_stats;
 create trigger site_stats_set_updated_at
 before update on public.site_stats
 for each row execute function public.set_updated_at();
 
 alter table public.site_stats enable row level security;
-drop policy if exists "public reads selected stats" on public.site_stats;
 create policy "public reads selected stats" on public.site_stats
   for select to anon, authenticated using (is_public = true);
-drop policy if exists "admins manage stats" on public.site_stats;
 create policy "admins manage stats" on public.site_stats
   for all to authenticated using (public.is_admin()) with check (public.is_admin());
 grant select on public.site_stats to anon, authenticated;
@@ -155,7 +137,6 @@ create table if not exists public.consultation_requests (
   created_at timestamptz not null default now()
 );
 alter table public.consultation_requests enable row level security;
-drop policy if exists "admins read consultation requests" on public.consultation_requests;
 create policy "admins read consultation requests" on public.consultation_requests
   for select to authenticated using (public.is_admin());
 grant select on public.consultation_requests to authenticated;
@@ -163,18 +144,14 @@ grant select on public.consultation_requests to authenticated;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('insight-covers', 'insight-covers', true, 2097152, array['image/jpeg', 'image/png', 'image/webp'])
-on conflict (id) do update set public = true, file_size_limit = 2097152, allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp'];
+on conflict (id) do nothing;
 
-drop policy if exists "public reads insight covers" on storage.objects;
 create policy "public reads insight covers" on storage.objects
   for select to anon, authenticated using (bucket_id = 'insight-covers');
-drop policy if exists "admins upload insight covers" on storage.objects;
 create policy "admins upload insight covers" on storage.objects
   for insert to authenticated with check (bucket_id = 'insight-covers' and public.is_admin());
-drop policy if exists "admins update insight covers" on storage.objects;
 create policy "admins update insight covers" on storage.objects
   for update to authenticated using (bucket_id = 'insight-covers' and public.is_admin())
   with check (bucket_id = 'insight-covers' and public.is_admin());
-drop policy if exists "admins delete insight covers" on storage.objects;
 create policy "admins delete insight covers" on storage.objects
   for delete to authenticated using (bucket_id = 'insight-covers' and public.is_admin());

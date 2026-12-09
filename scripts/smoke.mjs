@@ -1,12 +1,9 @@
 const base = (process.env.BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
-const bypass = process.env.VERCEL_PROTECTION_BYPASS_TOKEN;
 const failures = [];
 const results = [];
 
 async function request(path, { admin = false } = {}) {
-  const headers = new Headers();
-  if (bypass) headers.set("x-vercel-protection-bypass", bypass);
-  const response = await fetch(`${base}${path}`, { headers, redirect: admin ? "manual" : "follow" });
+  const response = await fetch(`${base}${path}`, { redirect: admin ? "manual" : "follow" });
   results.push(`${response.status} ${path}${response.url && response.url !== `${base}${path}` ? ` → ${new URL(response.url).pathname}` : ""}`);
   return response;
 }

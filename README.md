@@ -18,4 +18,4 @@ Set `BASE_URL` to the site to smoke-test, for example `BASE_URL=http://127.0.0.1
 
 ## Deployment
 
-Preview and Production procedures, environment variable names, Supabase and Turnstile setup, and rollback notes are in [docs/DEPLOY.md](docs/DEPLOY.md). Production changes require the owner's explicit written authorization.
+Preview and Production procedures, environment variable names, Supabase and Turnstile setup, and rollback notes are in [docs/DEPLOY.md](docs/DEPLOY.md) and [docs/PRODUCTION-CHECKLIST.md](docs/PRODUCTION-CHECKLIST.md). Production changes require the owner's explicit written authorization.

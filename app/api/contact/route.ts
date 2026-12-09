@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validation";
 import { rateLimit } from "@/lib/rate-limit";
 import { createServiceSupabaseClient } from "@/lib/supabase/server";
+import { runtimeEnv } from "@/lib/env";
 
 export async function POST(request: NextRequest) {
   const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -9,9 +10,9 @@ export async function POST(request: NextRequest) {
   if (!limit.allowed) return NextResponse.json({ message: "Terlalu banyak permintaan. Coba lagi nanti." }, { status: 429, headers: { "Retry-After": String(limit.retryAfter), "Cache-Control": "no-store" } });
   const parsed = contactSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ message: "Periksa kembali isian dan persetujuan Anda." }, { status: 400, headers: { "Cache-Control": "no-store" } });
-  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const secret = runtimeEnv.TURNSTILE_SECRET_KEY;
   const service = createServiceSupabaseClient();
-  if (!secret || !service || process.env.CONTACT_FORM_ENABLED !== "true") return NextResponse.json({ message: "Formulir belum diaktifkan oleh pengelola." }, { status: 503, headers: { "Cache-Control": "no-store" } });
+  if (!secret || !service || runtimeEnv.CONTACT_FORM_ENABLED !== "true") return NextResponse.json({ message: "Formulir belum diaktifkan oleh pengelola." }, { status: 503, headers: { "Cache-Control": "no-store" } });
 
   const form = new URLSearchParams({ secret, response: parsed.data.turnstile_token });
   if (ip !== "unknown") form.set("remoteip", ip);

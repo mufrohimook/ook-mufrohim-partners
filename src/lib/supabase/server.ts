@@ -4,9 +4,10 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import type { Database } from "@/lib/supabase/database.types";
+import { runtimeEnv } from "@/lib/env";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const url = runtimeEnv.NEXT_PUBLIC_SUPABASE_URL;
+const anonKey = runtimeEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export const isSupabaseConfigured = Boolean(url && anonKey);
 
@@ -34,7 +35,7 @@ export function createPublicSupabaseClient() {
 }
 
 export function createServiceSupabaseClient() {
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceKey = runtimeEnv.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceKey) return null;
   return createClient<Database>(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 }

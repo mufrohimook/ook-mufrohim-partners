@@ -3,12 +3,13 @@ import { ContactForm } from "@/components/contact-form";
 import { BreadcrumbJsonLd } from "@/components/json-ld";
 import { metadata } from "@/lib/seo";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
+import { runtimeEnv } from "@/lib/env";
 
 export const generateMetadata = () => metadata.contact;
 
 export default function ContactPage() {
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
-  const enabled = isSupabaseConfigured && Boolean(siteKey && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.TURNSTILE_SECRET_KEY && process.env.CONTACT_FORM_ENABLED === "true");
+  const siteKey = runtimeEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+  const enabled = isSupabaseConfigured && runtimeEnv.CONTACT_FORM_ENABLED === "true";
   return <>
     <BreadcrumbJsonLd items={[{ name: "Beranda", href: "/" }, { name: "Kontak", href: "/kontak" }]} />
     <section className="page-hero"><div className="container"><p className="eyebrow">KONTAK</p><h1>Mulai dari <em>percakapan awal.</em></h1><p>Bagikan ringkasan kebutuhan Anda agar firma dapat memahami konteks dan menanggapi permintaan konsultasi.</p></div></section>
