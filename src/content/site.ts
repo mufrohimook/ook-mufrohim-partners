@@ -18,7 +18,7 @@ export const firmProfile = {
   email: "mufrohimook@gmail.com",
   whatsapp: "0859 2827 391",
   whatsappHref: "628592827391",
-  addressPrimary: "Jl Gedondong No 22, Jagakarsa, Jakarta Selatan, DKI Jakarta",
+  addressPrimary: "Jl Kedondong No 22, Jagakarsa, Jakarta Selatan, DKI Jakarta",
   addressSecondary: "Pringsewu, Lampung",
   city: "Jakarta, Indonesia",
   hours: "Senin–Jumat · 09.00–18.00 WIB",
