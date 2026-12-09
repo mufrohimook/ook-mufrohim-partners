@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "id_ID", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, url: SITE_URL },
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION },
   robots: { index: true, follow: true },
-  icons: { icon: "/icon-om.png", shortcut: "/icon-om.png", apple: "/icon-om.png" },
+  icons: { icon: "/omp-logo.png", shortcut: "/omp-logo.png", apple: "/omp-logo.png" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
