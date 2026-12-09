@@ -12,9 +12,9 @@ import {
 export const firmProfile = {
   name: "OOK MUFROHIM & PARTNERS",
   tagline: "Counsel You Can Trust",
-  description: "Kantor hukum yang menangani sengketa perdata, perbankan, dan kepailitan, serta mendampingi pelaku usaha dalam urusan kontrak dan korporasi.",
-  about: "Kami bekerja dengan prinsip bahwa klien berhak memahami posisi hukumnya. Sebelum membahas gugatan atau jawaban atas somasi, kami menjelaskan pilihan langkah, hal-hal yang perlu dipertimbangkan, serta perkiraan biaya dan waktu berdasarkan informasi yang tersedia.",
-  serviceScope: "Layanan mencakup litigasi, penyelesaian di luar pengadilan, penyusunan dan peninjauan dokumen hukum, serta pendampingan dalam perundingan.",
+  description: "OOK MUFROHIM & PARTNERS adalah kantor hukum di Jakarta. Kami mendampingi individu, pelaku usaha, dan lembaga keuangan dalam sengketa perdata, perceraian, perbankan dan lelang, kepailitan dan PKPU, serta kontrak dan hukum korporasi.",
+  about: "Kami bekerja dengan prinsip bahwa klien berhak memahami posisi hukumnya. Sebelum menyusun gugatan, jawaban, atau tanggapan atas somasi, kami menjelaskan pilihan langkah, risikonya, serta perkiraan biaya dan waktu berdasarkan informasi yang tersedia.",
+  serviceScope: "Layanan kami mencakup non-litigasi, litigasi di pengadilan, mediasi dan negosiasi, serta penyusunan dan peninjauan kontrak dan dokumen hukum lainnya.",
   email: "info@ookmufrohim.com",
   city: "Jakarta, Indonesia",
   hours: "Senin–Jumat · 09.00–18.00 WIB",
