@@ -1,13 +1,21 @@
 # OOK MUFROHIM & PARTNERS
 
-Situs statis HTML, CSS, dan JavaScript tanpa dependensi.
+Next.js App Router website, TypeScript, pnpm, Supabase-backed Insight/admin features, and Cloudflare Turnstile contact protection.
 
-## Sebelum publikasi
+## Commands
 
-1. Ganti `https://example.com` pada semua tag canonical, Open Graph, `robots.txt`, dan `sitemap.xml` dengan domain resmi.
-2. Tambahkan nomor WhatsApp dan alamat email pada `konsultasi.html`.
-3. Hubungkan formulir ke layanan formulir (mis. Formspree/Netlify Forms) atau backend sendiri.
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm lint
+pnpm typecheck
+pnpm build
+pnpm start
+pnpm smoke
+```
+
+Set `BASE_URL` to the site to smoke-test, for example `BASE_URL=http://127.0.0.1:3000 pnpm smoke`. The Vercel Preview may require authentication; see [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Deployment
 
-Upload seluruh isi folder ini ke GitHub Pages, Vercel, atau direktori public_html cPanel. Halaman awal adalah `index.html`.
+Preview and Production procedures, environment variable names, Supabase and Turnstile setup, and rollback notes are in [docs/DEPLOY.md](docs/DEPLOY.md). Production changes require the owner's explicit written authorization.

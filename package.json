@@ -12,6 +12,7 @@
     "lint": "eslint app src proxy.ts next.config.ts",
     "typecheck": "tsc --noEmit",
     "seo:check": "node scripts/seo-check.mjs",
+    "smoke": "node scripts/smoke.mjs",
     "palette": "node scripts/extract-palette.mjs",
     "prepare:logo": "node scripts/prepare-logo.mjs",
     "check:colors": "node scripts/check-colors.mjs"
