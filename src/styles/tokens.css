@@ -1,23 +1,23 @@
 /* palette:generated:start */
 :root {
-  --brand: #C9A24B;
-  --brand-light: #E6C877;
-  --brand-deep: #9A7A2E;
-  --brand-2: #061F48;
-  --bg: #06142D;
-  --bg-2: #0A1D3D;
-  --surface: #122B51;
-  --surface-2: #1A355E;
-  --brand-grad: linear-gradient(135deg, var(--brand-deep), var(--brand-light) 46%, var(--brand) 72%, var(--brand-deep));
-  --brand-glow: color-mix(in srgb, var(--brand) 18%, transparent);
-  --line: color-mix(in srgb, var(--brand) 22%, transparent);
+  --brand: #12B9F2;
+  --brand-light: #72E1FF;
+  --brand-deep: #0788C0;
+  --brand-2: #061B46;
+  --bg: #020C31;
+  --bg-2: #06183A;
+  --surface: #0B2550;
+  --surface-2: #123969;
+  --brand-grad: linear-gradient(135deg, var(--brand-deep), var(--brand-light) 52%, var(--brand));
+  --brand-glow: color-mix(in srgb, var(--brand) 20%, transparent);
+  --line: color-mix(in srgb, var(--brand) 25%, transparent);
 }
 /* palette:generated:end */
 
 :root {
-  --fg: #F4EFE4;
-  --muted: #B9B6AD;
-  --on-brand: #10151E;
+  --fg: #FFFFFF;
+  --muted: #B8C9DE;
+  --on-brand: #021127;
   --danger: #E17E72;
   --serif: var(--font-lora), Georgia, "Times New Roman", serif;
   --sans: var(--font-dm-sans), Arial, Helvetica, sans-serif;
