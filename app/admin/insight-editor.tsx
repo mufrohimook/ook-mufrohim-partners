@@ -13,6 +13,7 @@ export function InsightEditor({ email }: { email: string }) {
   const [data, setData] = useState<AdminData>({ insights: [], stats: [] });
   const [selected, setSelected] = useState<Insight | null>(null);
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
   const [tab, setTab] = useState<"insights" | "stats">("insights");
   const [insightStatus, setInsightStatus] = useState<InsightStatus>("draft");
@@ -102,7 +103,11 @@ export function InsightEditor({ email }: { email: string }) {
       {message && <p className="status-message" role="status">{message}</p>}
       {tab === "insights" ? <div className="detail-grid" style={{ gridTemplateColumns: "minmax(0,1fr) minmax(310px,.9fr)", gap: 24, marginTop: 20 }}>
         <div style={{ overflowX: "auto" }}><table className="admin-table"><thead><tr><th>Judul</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>{data.insights.map((post) => <tr key={post.id}><td>{post.title}<br /><small>{post.slug}</small></td><td>{post.status}</td><td><button className="text-link" onClick={() => { setSelected(post); setInsightStatus(post.status); document.getElementById("insight-form")?.scrollIntoView({ behavior: "smooth" }); }}>Edit</button> {post.status === "published" && <a className="text-link" href={`/insight/${post.slug}`} target="_blank" rel="noreferrer">Lihat</a>} <button className="text-link" onClick={() => void deleteInsight(post.id)}>Hapus</button></td></tr>)}</tbody></table></div>
-      <form key={selected?.id || "new"} id="insight-form" className="admin-card" style={{ width: "100%", padding: 22 }} onSubmit={(event) => { event.preventDefault(); void saveInsight(event.currentTarget); }}>
+      <form key={selected?.id || "new"} id="insight-form" className="admin-card" style={{ width: "100%", padding: 22 }} onSubmit={(event) => { event.preventDefault(); void saveInsight(event.currentTarget); }} onInvalidCapture={(event) => {
+        const field = event.target as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+        const names: Record<string, string> = { title: "Judul (minimal 8 karakter)", slug: "Slug (huruf kecil dan tanda hubung)", summary: "Ringkasan (minimal 20 karakter)", author: "Nama penulis", content_markdown: "Isi artikel (minimal 40 karakter)" };
+        setMessage(`Belum bisa disimpan: periksa ${names[field.name] || "kolom yang ditandai browser"}.`);
+      }}>
           <h2 style={{ marginTop: 0, font: "400 27px var(--serif)" }}>{selected ? "Edit insight" : "Insight baru"}</h2>
           <div className="form-grid">
             <label className="form-field form-field--full">Judul<input className="input" name="title" required minLength={8} maxLength={180} defaultValue={selected?.title || ""} onChange={(event) => { if (!selected) { const slug = document.getElementById("post-slug") as HTMLInputElement | null; if (slug) slug.value = slugFromTitle(event.target.value); } }} /></label>
@@ -110,13 +115,33 @@ export function InsightEditor({ email }: { email: string }) {
             <label className="form-field form-field--full">Ringkasan<textarea className="textarea" name="summary" required minLength={20} maxLength={320} defaultValue={selected?.summary || ""} /></label>
             <label className="form-field">Kategori<input className="input" name="category" required maxLength={80} defaultValue={selected?.category || "Hukum"} /></label>
             <label className="form-field">Penulis<input className="input" name="author" required={insightStatus === "published"} maxLength={120} defaultValue={selected?.author || ""} /><span className="form-note">Wajib diisi jika status Published.</span></label>
-            <label className="form-field form-field--full">Gambar sampul<input className="input" type="file" accept="image/jpeg,image/png,image/webp" onChange={async (event) => { const file = event.target.files?.[0]; if (!file) return; if (file.size > 2 * 1024 * 1024) { setMessage("Ukuran gambar maksimal 2 MB."); return; } const form = new FormData(); form.set("file", file); const response = await fetch("/api/admin/upload", { method: "POST", body: form }); const result = await response.json() as { url?: string; message?: string }; if (response.ok && result.url) { const cover = document.getElementById("cover-url") as HTMLInputElement | null; if (cover) cover.value = result.url; } else setMessage(result.message || "Unggah gagal."); }} /><input id="cover-url" name="cover_image" type="hidden" defaultValue={selected?.cover_image || ""} /><span className="form-note">JPG, PNG, atau WebP; maksimal 2 MB.</span></label>
+            <label className="form-field form-field--full">Gambar sampul<input className="input" type="file" accept="image/jpeg,image/png,image/webp" onChange={async (event) => {
+              const input = event.currentTarget;
+              const file = input.files?.[0];
+              if (!file) return;
+              if (file.size > 2 * 1024 * 1024) { setMessage("Ukuran gambar maksimal 2 MB."); input.value = ""; return; }
+              setUploading(true); setMessage("");
+              try {
+                const form = new FormData();
+                form.set("file", file);
+                const response = await fetch("/api/admin/upload", { method: "POST", body: form });
+                const result = await response.json().catch(() => ({})) as { url?: string; message?: string };
+                if (!response.ok || !result.url) { setMessage(result.message || "Unggah gagal. Coba JPG, PNG, atau WebP hingga 2 MB."); return; }
+                const cover = document.getElementById("cover-url") as HTMLInputElement | null;
+                if (cover) cover.value = result.url;
+                setMessage("Gambar berhasil diunggah. Lengkapi kolom wajib, lalu terbitkan artikel.");
+              } catch {
+                setMessage("Koneksi unggah terputus. Periksa koneksi lalu pilih gambar kembali.");
+              } finally {
+                setUploading(false);
+              }
+            }} /><input id="cover-url" name="cover_image" type="hidden" defaultValue={selected?.cover_image || ""} /><span className="form-note">JPG, PNG, atau WebP; maksimal 2 MB. Setelah pesan berhasil, gambar tersimpan dan tinggal terbitkan artikelnya.</span></label>
             <label className="form-field">Status<select className="select" name="status" value={insightStatus} onChange={(event) => setInsightStatus(event.target.value as InsightStatus)}><option value="draft">Draft — belum tampil di publik</option><option value="published">Published — tampil di publik</option></select><span className="form-note">Untuk menerbitkan, isi nama penulis. Jika tanggal terbit kosong, artikel diterbitkan sekarang.</span></label>
             <label className="form-field">Tanggal terbit<input className="input" type="datetime-local" name="published_at" defaultValue={selected?.published_at ? new Date(selected.published_at).toISOString().slice(0,16) : ""} /></label>
             <label className="form-field form-field--full">Meta title<input className="input" name="meta_title" maxLength={70} defaultValue={selected?.meta_title || ""} /></label>
             <label className="form-field form-field--full">Meta description<textarea className="textarea" name="meta_description" maxLength={160} defaultValue={selected?.meta_description || ""} /></label>
             <div className="form-field form-field--full"><MarkdownEditor key={selected?.id || "new"} initialValue={selected?.content_markdown || ""} /></div>
-            <button className="button form-field--full" disabled={busy}>{busy ? "Menyimpan…" : insightStatus === "published" ? "Terbitkan ke situs publik" : "Simpan sebagai draf"}</button>
+            <button className="button form-field--full" disabled={busy || uploading}>{uploading ? "Mengunggah gambar…" : busy ? "Menyimpan…" : insightStatus === "published" ? "Terbitkan ke situs publik" : "Simpan sebagai draf"}</button>
           </div>
         </form>
       </div> : <section style={{ marginTop: 20 }}><p>Angka hanya tampil di website setelah ditinjau dan ditandai publik.</p><div className="detail-grid" style={{ gridTemplateColumns: "minmax(0,1fr) minmax(310px,.8fr)", gap: 24 }}><div style={{ overflowX: "auto" }}><table className="admin-table"><thead><tr><th>Label</th><th>Nilai</th><th>Publik</th><th /></tr></thead><tbody>{data.stats.map((stat) => <tr key={stat.id}><td><input className="input" defaultValue={stat.label} id={`stat-label-${stat.id}`} /></td><td><input className="input" defaultValue={stat.value} id={`stat-value-${stat.id}`} /></td><td><input type="checkbox" defaultChecked={stat.is_public} id={`stat-public-${stat.id}`} /></td><td><button className="text-link" onClick={() => void updateStat(stat)}>Simpan</button> <button className="text-link" onClick={async () => { if (!window.confirm("Hapus data statistik ini?")) return; await fetch(`/api/admin/stats/${stat.id}`, { method: "DELETE" }); await refresh(); }}>Hapus</button></td></tr>)}</tbody></table></div><form className="admin-card" style={{ width: "100%", padding: 22 }} onSubmit={(event) => { event.preventDefault(); void saveStat(event.currentTarget); }}><h2 style={{ marginTop: 0, font: "400 25px var(--serif)" }}>Tambah statistik</h2><label className="form-field">Label<input className="input" name="label" required maxLength={80} /></label><label className="form-field">Nilai<input className="input" name="value" required maxLength={30} /></label><label className="form-field">Urutan<input className="input" type="number" name="sort_order" min="0" defaultValue="0" /></label><label className="form-field" style={{ display: "flex", alignItems: "center" }}><input type="checkbox" name="is_public" /> Tampilkan di website</label><button className="button" disabled={busy}>Simpan statistik</button></form></div></section>}
