@@ -51,6 +51,14 @@ export const practiceAreas = [
     details: ["Pendampingan hukum korporasi berkelanjutan"],
     icon: "FileText",
   },
+  {
+    slug: "perceraian-hukum-keluarga",
+    name: "Perceraian & Hukum Keluarga",
+    shortName: "Family Law",
+    summary: "Pendampingan untuk gugatan cerai, hak asuh anak, nafkah, dan pembagian harta bersama.",
+    details: ["Gugatan cerai", "Hak asuh anak dan nafkah", "Pembagian harta bersama"],
+    icon: "Scale",
+  },
 ] as const;
 
 export type PracticeArea = (typeof practiceAreas)[number];

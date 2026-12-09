@@ -72,6 +72,13 @@ export const homePractices = [
     scope: ["Penelaahan dan penyusunan surat somasi", "Tanggapan atas somasi yang diterima", "Persiapan mediasi dan dokumen perdamaian"],
     documents: "Perjanjian, bukti kewajiban, dan korespondensi antara para pihak.",
   },
+  {
+    title: "Perceraian & Hukum Keluarga",
+    description: "Pendampingan untuk gugatan cerai, hak asuh anak, nafkah, dan harta bersama.",
+    icon: Scale,
+    scope: ["Penyusunan dan pendampingan gugatan cerai", "Pembahasan hak asuh anak dan nafkah", "Pembagian harta bersama sesuai konteks perkara"],
+    documents: "Dokumen perkawinan, identitas para pihak, dokumen anak bila relevan, serta bukti yang mendukung kebutuhan konsultasi.",
+  },
 ] as const;
 
 export const matterExamples = [
