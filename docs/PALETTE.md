@@ -4,6 +4,7 @@
 
 - Sumber: `assets/brand/logo-om-original.png`, salinan dari `Logo-OM.png` yang diberikan pemilik.
 - PNG sumber berukuran 1535 × 1024 dan tidak memiliki kanal alpha; pola kotak-kotak tercetak pada gambar. `pnpm prepare:logo` menghapus pola netral dan menghasilkan varian transparan tanpa mengubah geometri logo.
+- Untuk penggunaan di atas latar gelap, skrip yang sama membuat `public/logo-om-mark-light.png` dan `public/logo-om-full-light.png`: piksel navy diremap ke `--fg` yang terang, sedangkan piksel emas dan bentuk logo dipertahankan.
 - Sampel piksel berwarna didominasi navy. Emas dipakai sebagai aksen brand sesuai kasus 3.6a pada brief; navy menjadi warna dasar gelap dan warna sekunder.
 - Nuansa netral hangat pada teks dipilih agar kontras dan selaras dengan navy/emas; ini adalah token antarmuka, bukan warna baru pada logo.
 
@@ -30,7 +31,7 @@ Persentase dihitung dari sampel piksel kromatik yang tersisa setelah warna abu-a
 | --- | --- | --- |
 | `--brand` | `#DD9B02` | Aksen emas utama |
 | `--brand-light` | `#E7B749` | Sorotan dan fokus |
-| `--brand-deep` | `#9F7001` | Bayangan/ujung gradien |
+| `--brand-deep` | `#C28802` | Bayangan/ujung gradien yang tetap lolos kontras untuk teks tombol |
 | `--brand-2` | `#001B45` | Navy sekunder dari logo |
 | `--bg` | `#000F27` | Latar utama navy gelap |
 | `--bg-2` | `#001330` | Latar section selang-seling |
@@ -51,6 +52,9 @@ Rasio dihitung dengan rumus luminansi relatif sRGB:
 | `--muted` / `--bg` | 9.44:1 | 4.5:1 | Lulus |
 | `--brand` / `--bg` | 7.98:1 | 4.5:1 | Lulus |
 | `--on-brand` / `--brand` | 7.63:1 | 4.5:1 | Lulus |
+| `--on-brand` / `--brand-light` | 9.81:1 | 4.5:1 | Lulus |
+| `--on-brand` / `--brand-deep` | 5.94:1 | 4.5:1 | Lulus |
+| `--brand-deep` / `--bg` | 6.21:1 | 3:1 | Lulus |
 
 ## Mengganti palet
 

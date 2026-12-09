@@ -1,4 +1,5 @@
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, practiceAreas } from "@/lib/site";
+import { faqItems } from "@/content/site";
 import { headers } from "next/headers";
 
 type JsonLdProps = { data: Record<string, unknown> };
@@ -18,7 +19,7 @@ export function OrganizationJsonLd() {
       name: SITE_NAME,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
-      logo: `${SITE_URL}/brand-mark.svg`,
+      logo: `${SITE_URL}/logo-om-full.png`,
       areaServed: { "@type": "Country", name: "Indonesia" },
       knowsAbout: practiceAreas.map((area) => area.name),
       address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
@@ -57,4 +58,17 @@ export function BreadcrumbJsonLd({ items }: { items: Array<{ name: string; href:
       })),
     }} />
   );
+}
+
+export function FAQJsonLd() {
+  return <JsonLd data={{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}/#faq`,
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  }} />;
 }

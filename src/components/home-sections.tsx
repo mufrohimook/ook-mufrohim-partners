@@ -1,0 +1,186 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Clock3,
+  Mail,
+  MapPin,
+  Scale,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
+import type { Insight } from "@/lib/types";
+import { Reveal } from "@/components/reveal";
+import { ScalesOrnament } from "@/components/scales-ornament";
+import { consultationSteps, faqItems, firmProfile, homePractices, matterExamples, principles } from "@/content/site";
+
+const photoBlur = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3C/svg%3E";
+
+export function HomeHero() {
+  return (
+    <section className="hero" aria-labelledby="home-heading">
+      <div className="hero-image" aria-hidden="true"><Image src="/images/legal-gavel.jpg" alt="" fill sizes="100vw" priority placeholder="blur" blurDataURL={photoBlur} /></div>
+      <ScalesOrnament />
+      <div className="container hero-content">
+        <p className="hero-kicker">Kantor Hukum · Jakarta</p>
+        <h1 id="home-heading"><span>Hak Anda dibela</span><span><em>dengan strategi yang terukur.</em></span></h1>
+        <p className="hero-copy">Pendampingan litigasi perdata, sengketa perbankan dan lelang, kepailitan dan PKPU, serta hukum korporasi untuk individu, pelaku usaha, dan lembaga keuangan.</p>
+        <div className="hero-actions"><Link className="button" href="/kontak">Jadwalkan konsultasi <ArrowRight size={16} aria-hidden="true" /></Link><Link className="button button--outline" href="#bidang-praktik">Lihat bidang praktik <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+        <div className="hero-note"><span>Profesionalisme dan integritas</span><span>Komunikasi yang jelas</span><span>Menjangkau seluruh Indonesia</span></div>
+      </div>
+      <a className="hero-scroll" href="#tentang"><ArrowDown size={13} aria-hidden="true" /> Jelajahi</a>
+    </section>
+  );
+}
+export function KeywordStrip() {
+  const items = ["Litigasi Perdata", "Perbankan & Lelang", "Kepailitan & PKPU", "Korporasi & Kontrak", "Somasi & Mediasi"];
+  return <div className="keyword-strip" aria-label="Ruang lingkup layanan"><div className="keyword-track" aria-hidden="true">{[...items, ...items].map((item, index) => <span key={`${item}-${index}`}>{item}</span>)}</div><p className="sr-only">Litigasi perdata, perbankan dan lelang, kepailitan dan PKPU, korporasi dan kontrak, somasi dan mediasi.</p></div>;
+}
+
+export function HomeAbout() {
+  return (
+    <section className="section section--cream" id="tentang" aria-labelledby="about-heading">
+      <div className="container">
+        <div className="split-layout">
+          <Reveal className="about-copy">
+            <p className="eyebrow">01 · TENTANG FIRMA</p>
+            <h2 className="section-title" id="about-heading">Kejelasan posisi hukum, sebelum menentukan langkah.</h2>
+            <p>{firmProfile.description}</p>
+            <p>{firmProfile.about}</p>
+            <p>{firmProfile.serviceScope}</p>
+            <Link className="text-link" href="/tentang">Kenali firma lebih lanjut <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </Reveal>
+          <Reveal className="about-visual" delay={0.08}>
+            <Image className="about-visual-photo" src="/images/courthouse-columns.jpg" alt="Bangunan klasik berkolom di Munich, Jerman, sebagai foto ilustrasi arsitektur hukum." fill sizes="(max-width: 760px) 100vw, 52vw" placeholder="blur" blurDataURL={photoBlur} />
+            <p className="about-visual-caption">Foto ilustrasi · bangunan berkolom di Munich, Jerman</p>
+          </Reveal>
+        </div>
+        <div className="principle-grid">
+          {principles.map(({ title, description, icon: Icon }) => <Reveal className="principle-card" key={title}><Icon aria-hidden="true" /><h3>{title}</h3><p>{description}</p></Reveal>)}
+        </div>
+        <blockquote className="quote-panel">Klien berhak memahami pilihan, risiko, dan batasan dari setiap langkah hukum.</blockquote>
+      </div>
+    </section>
+  );
+}
+
+export function HomePractices() {
+  return (
+    <section className="section" id="bidang-praktik" aria-labelledby="practice-heading">
+      <div className="container">
+        <Reveal className="section-heading"><p className="eyebrow">02 · BIDANG PRAKTIK</p><h2 id="practice-heading">Pendampingan pada perkara dan kebutuhan usaha.</h2><p>Ruang lingkup awal akan disesuaikan setelah konteks, dokumen, dan tujuan Anda dipahami.</p></Reveal>
+        <div className="service-grid">
+          {homePractices.map(({ title, description, icon: Icon, scope, documents }, index) => (
+            <Reveal className="service-card-wrap" delay={index * 0.04} key={title}>
+              <details className="service-card practice-disclosure">
+                <summary className="practice-summary">
+                  <span className="service-icon"><Icon size={22} strokeWidth={1.5} aria-hidden="true" /></span>
+                  <span className="eyebrow">0{index + 1}</span>
+                  <span className="practice-card-title">{title}</span>
+                  <span className="practice-card-description">{description}</span>
+                  <span className="text-link">Lihat cakupan <ArrowUpRight size={16} aria-hidden="true" /></span>
+                </summary>
+                <div className="practice-drawer">
+                  <h4>Ruang lingkup yang dapat dibahas</h4>
+                  <ul>{scope.map((item) => <li key={item}><Check size={14} aria-hidden="true" />{item}</li>)}</ul>
+                  <p><strong>Dokumen awal:</strong> {documents}</p>
+                  <Link className="button button--small" href="/kontak">Konsultasikan kebutuhan <ArrowRight size={14} aria-hidden="true" /></Link>
+                </div>
+              </details>
+            </Reveal>
+          ))}
+        </div>
+        <p className="practice-overview-link"><Link className="text-link" href="/bidang-praktik">Lihat seluruh layanan <ArrowRight size={16} aria-hidden="true" /></Link></p>
+      </div>
+    </section>
+  );
+}
+
+export function HomeExperience() {
+  return (
+    <section className="section section--cream" id="pengalaman" aria-labelledby="experience-heading">
+      <div className="container">
+        <Reveal className="section-heading"><p className="eyebrow">03 · RUANG LINGKUP PERKARA</p><h2 id="experience-heading">Persoalan hukum membutuhkan pembacaan konteks.</h2><p>Berikut contoh situasi yang dapat menjadi ruang lingkup pembahasan dalam konsultasi awal.</p></Reveal>
+        <p className="confidential-note">Nama klien dan identitas para pihak tidak dicantumkan. Contoh ini bukan janji hasil atau penilaian atas perkara tertentu.</p>
+        <div className="experience-grid">{matterExamples.map((matter, index) => <Reveal className="experience-card" key={matter.title} delay={(index % 2) * 0.05}><p className="eyebrow">0{index + 1}</p><h3>{matter.title}</h3><h4>Konteks</h4><p>{matter.situation}</p><h4>Hal yang ditelaah</h4><p>{matter.approach}</p></Reveal>)}</div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeProcess() {
+  return (
+    <section className="section section--navy" id="cara-kerja" aria-labelledby="process-heading">
+      <div className="container">
+        <Reveal className="section-heading"><p className="eyebrow">04 · PROSES KONSULTASI</p><h2 id="process-heading">Langkah yang dibahas sejak awal.</h2><p>Informasi dan dokumen awal membantu menentukan topik konsultasi. Hindari mengirim data sensitif melalui kanal publik.</p></Reveal>
+        <div className="process-grid">{consultationSteps.map((step, index) => <Reveal className="process-card" key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.description}</p></Reveal>)}</div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeProfessionals() {
+  return (
+    <section className="section" id="profesional" aria-labelledby="professional-heading">
+      <div className="container">
+        <Reveal className="section-heading"><p className="eyebrow">05 · PROFESIONAL</p><h2 id="professional-heading">Pendampingan oleh tim hukum.</h2><p>Informasi profil dan kredensial profesional akan ditampilkan setelah diverifikasi dan disetujui pemilik.</p></Reveal>
+        <Reveal className="professional-card">
+          <div className="professional-avatar" aria-hidden="true"><UserRound size={54} strokeWidth={1} /></div>
+          <div><p className="eyebrow">MANAGING PARTNER</p><h3>Ook Mufrohim</h3><p>Profil ini menggunakan informasi yang sudah tersedia pada situs. Detail gelar, pendidikan, dan keanggotaan tidak ditampilkan tanpa verifikasi.</p></div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function HomeInsights({ insights }: { insights: Insight[] }) {
+  return (
+    <section className="section section--cream" id="insight" aria-labelledby="insight-heading">
+      <div className="container">
+        <Reveal className="section-heading"><p className="eyebrow">06 · INSIGHT</p><h2 id="insight-heading">Pembahasan hukum yang informatif.</h2><p>Artikel yang terbit dimuat dari pengelolaan Insight. Konten bersifat umum dan bukan nasihat hukum untuk perkara tertentu.</p></Reveal>
+        {insights.length ? <div className="insight-grid">{insights.slice(0, 3).map((post) => <article className="insight-card" key={post.id}><p className="eyebrow">{post.category}</p><h3>{post.title}</h3><p>{post.summary}</p><Link className="text-link" href={`/insight/${post.slug}`}>Baca insight <ArrowRight size={16} aria-hidden="true" /></Link></article>)}</div> : <div className="insight-empty"><Scale size={26} aria-hidden="true" /><p>Artikel Insight akan tampil di sini setelah diterbitkan.</p></div>}
+        <p className="practice-overview-link"><Link className="text-link" href="/insight">Jelajahi Insight <ArrowRight size={16} aria-hidden="true" /></Link></p>
+      </div>
+    </section>
+  );
+}
+
+export function HomeFaq() {
+  return (
+    <section className="section" id="faq" aria-labelledby="faq-heading">
+      <div className="container faq-layout">
+        <Reveal className="section-heading"><p className="eyebrow">07 · PERTANYAAN UMUM</p><h2 id="faq-heading">Sebelum menghubungi firma.</h2><p>Jawaban berikut bersifat umum. Rekomendasi untuk perkara tertentu memerlukan pemahaman konteks dan dokumen yang sesuai.</p></Reveal>
+        <div className="faq-list">{faqItems.map((item) => <details className="faq-item" key={item.question}><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeContact() {
+  return (
+    <section className="section section--cream" id="konsultasi" aria-labelledby="consultation-heading">
+      <div className="container">
+        <div className="consultation-panel">
+          <div className="consultation-copy">
+            <p className="eyebrow">08 · KONSULTASI</p>
+            <h2 id="consultation-heading">Mulai dengan ringkasan yang aman.</h2>
+            <p>Sampaikan kebutuhan awal tanpa melampirkan dokumen rahasia atau data sensitif. Informasi yang diperlukan untuk konsultasi dapat dibahas kemudian melalui kanal yang sesuai.</p>
+            <ul className="consultation-checklist"><li><Check size={16} aria-hidden="true" />Kronologi singkat dan tujuan konsultasi</li><li><Check size={16} aria-hidden="true" />Surat atau tenggat waktu yang perlu diperhatikan</li><li><Check size={16} aria-hidden="true" />Dokumen utama untuk ditinjau pada sesi yang disepakati</li></ul>
+            <p className="privacy-note">Interaksi awal bukan nasihat hukum dan tidak membentuk hubungan advokat-klien.</p>
+            <Link className="button" href="/kontak">Buka formulir konsultasi <ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <aside className="contact-card" id="kontak" aria-label="Informasi kontak firma">
+            <span className="contact-card-icon"><ShieldCheck size={23} aria-hidden="true" /></span>
+            <h3>Informasi firma</h3>
+            <p><MapPin size={16} aria-hidden="true" />{firmProfile.city}</p>
+            <p><Clock3 size={16} aria-hidden="true" />{firmProfile.hours}</p>
+            <p><Mail size={16} aria-hidden="true" /><a href={`mailto:${firmProfile.email}`}>{firmProfile.email}</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  );
+}

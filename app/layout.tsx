@@ -6,6 +6,7 @@ import { OrganizationJsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
 import { ScrollTopButton } from "@/components/scroll-top-button";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -20,16 +21,17 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "id_ID", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, url: SITE_URL },
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.png", shortcut: "/favicon.png", apple: "/favicon.png" },
+  icons: { icon: "/icon-om.png", shortcut: "/icon-om.png", apple: "/icon-om.png" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#06182b" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" className={`${lora.variable} ${dmSans.variable}`}>
       <body>
         <a className="skip-link" href="#main">Lewati ke konten</a>
+        <ScrollProgress />
         <OrganizationJsonLd />
         <SiteHeader />
         <main id="main"><PageTransition>{children}</PageTransition></main>

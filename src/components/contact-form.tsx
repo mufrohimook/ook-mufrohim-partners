@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useRef, useState } from "react";
 import { contactSchema } from "@/lib/validation";
+import { firmProfile } from "@/content/site";
 
 declare global {
   interface Window {
@@ -52,7 +53,7 @@ export function ContactForm({ enabled, siteKey }: Props) {
     finally { setSending(false); }
   }
 
-  if (!enabled) return <div className="status-message" role="status">Formulir belum aktif karena saluran penerimaan konsultasi belum dikonfigurasi. Jangan kirim detail perkara atau dokumen rahasia melalui situs ini.</div>;
+  if (!enabled) return <div className="status-message" role="status">Formulir belum aktif karena saluran penerimaan konsultasi belum dikonfigurasi. Anda dapat menghubungi <a href={`mailto:${firmProfile.email}`}>{firmProfile.email}</a>. Jangan kirim detail perkara atau dokumen rahasia melalui email awal.</div>;
 
   return <>
     <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onLoad={setupCaptcha} />

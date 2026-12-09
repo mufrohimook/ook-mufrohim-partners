@@ -77,7 +77,7 @@ const navyRgb = toRgb(navy);
 const values = {
   "--brand": hex(gold),
   "--brand-light": hex({ red: mix(brand, gray(255), 0.28)[0], green: mix(brand, gray(255), 0.28)[1], blue: mix(brand, gray(255), 0.28)[2] }),
-  "--brand-deep": hex({ red: mix(brand, gray(0), 0.28)[0], green: mix(brand, gray(0), 0.28)[1], blue: mix(brand, gray(0), 0.28)[2] }),
+  "--brand-deep": hex({ red: mix(brand, gray(0), 0.12)[0], green: mix(brand, gray(0), 0.12)[1], blue: mix(brand, gray(0), 0.12)[2] }),
   "--brand-2": hex(navy),
   "--bg": hex({ red: mix(navyRgb, gray(0), 0.44)[0], green: mix(navyRgb, gray(0), 0.44)[1], blue: mix(navyRgb, gray(0), 0.44)[2] }),
   "--bg-2": hex({ red: mix(navyRgb, gray(0), 0.3)[0], green: mix(navyRgb, gray(0), 0.3)[1], blue: mix(navyRgb, gray(0), 0.3)[2] }),
@@ -116,7 +116,12 @@ for (const [index, color] of colors.slice(0, 8).entries()) {
 console.log("Token otomatis:");
 for (const [name, value] of Object.entries(values)) console.log(`${name}: ${value}`);
 console.log("Rasio kontras WCAG:");
-console.log(`--fg / --bg: ${contrast("#F4EFE4", values["--bg"])}:1`);
-console.log(`--muted / --bg: ${contrast("#B9B6AD", values["--bg"])}:1`);
+const tokenValue = (name) => {
+  const value = tokens.match(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
+  if (!value) throw new Error(`Token manual ${name} tidak ditemukan.`);
+  return value;
+};
+console.log(`--fg / --bg: ${contrast(tokenValue("--fg"), values["--bg"])}:1`);
+console.log(`--muted / --bg: ${contrast(tokenValue("--muted"), values["--bg"])}:1`);
 console.log(`--brand / --bg: ${contrast(values["--brand"], values["--bg"])}:1`);
-console.log(`--on-brand / --brand: ${contrast("#10151E", values["--brand"])}:1`);
+console.log(`--on-brand / --brand: ${contrast(tokenValue("--on-brand"), values["--brand"])}:1`);

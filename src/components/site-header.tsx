@@ -9,6 +9,8 @@ import { useEffect, useState } from "react";
 const links = [
   ["Tentang", "/tentang"],
   ["Bidang Praktik", "/bidang-praktik"],
+  ["Pengalaman", "/#pengalaman"],
+  ["Profesional", "/#profesional"],
   ["Insight", "/insight"],
   ["Kontak", "/kontak"],
 ] as const;
@@ -29,7 +31,7 @@ export function SiteHeader() {
     <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="OOK MUFROHIM & PARTNERS — Beranda" onClick={() => setOpen(false)}>
-          <Image src="/logo-neon.png" width={48} height={48} alt="" priority />
+          <span className="brand-mark"><Image src="/logo-om-mark-light.png" width={980} height={610} alt="" priority /></span>
           <span>OOK MUFROHIM <i>&</i> PARTNERS<small>Counsel You Can Trust</small></span>
         </Link>
         <nav className="desktop-nav" aria-label="Navigasi utama">
