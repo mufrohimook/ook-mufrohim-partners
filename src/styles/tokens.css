@@ -1,23 +1,23 @@
 /* palette:generated:start */
 :root {
-  --brand: #12B9F2;
-  --brand-light: #72E1FF;
-  --brand-deep: #0788C0;
-  --brand-2: #061B46;
-  --bg: #020C31;
-  --bg-2: #06183A;
-  --surface: #0B2550;
-  --surface-2: #123969;
-  --brand-grad: linear-gradient(135deg, var(--brand-deep), var(--brand-light) 52%, var(--brand));
-  --brand-glow: color-mix(in srgb, var(--brand) 20%, transparent);
-  --line: color-mix(in srgb, var(--brand) 25%, transparent);
+  --brand: #0B9FD4;
+  --brand-light: #0877A8;
+  --brand-deep: #05658F;
+  --brand-2: #0A315B;
+  --bg: #FFFFFF;
+  --bg-2: #F2F8FC;
+  --surface: #FFFFFF;
+  --surface-2: #E5F2FA;
+  --brand-grad: linear-gradient(135deg, var(--brand-deep), var(--brand) 52%, #48C9F2);
+  --brand-glow: color-mix(in srgb, var(--brand) 16%, transparent);
+  --line: color-mix(in srgb, var(--brand-2) 16%, transparent);
 }
 /* palette:generated:end */
 
 :root {
-  --fg: #FFFFFF;
-  --muted: #B8C9DE;
-  --on-brand: #021127;
+  --fg: #082A50;
+  --muted: #5B7188;
+  --on-brand: #FFFFFF;
   --danger: #E17E72;
   --serif: var(--font-lora), Georgia, "Times New Roman", serif;
   --sans: var(--font-dm-sans), Arial, Helvetica, sans-serif;
