@@ -1,0 +1,35 @@
+/* palette:generated:start */
+:root {
+  --brand: #C9A24B;
+  --brand-light: #E6C877;
+  --brand-deep: #9A7A2E;
+  --brand-2: #061F48;
+  --bg: #06142D;
+  --bg-2: #0A1D3D;
+  --surface: #122B51;
+  --surface-2: #1A355E;
+  --brand-grad: linear-gradient(135deg, var(--brand-deep), var(--brand-light) 46%, var(--brand) 72%, var(--brand-deep));
+  --brand-glow: color-mix(in srgb, var(--brand) 18%, transparent);
+  --line: color-mix(in srgb, var(--brand) 22%, transparent);
+}
+/* palette:generated:end */
+
+:root {
+  --fg: #F4EFE4;
+  --muted: #B9B6AD;
+  --on-brand: #10151E;
+  --danger: #E17E72;
+  --serif: var(--font-lora), Georgia, "Times New Roman", serif;
+  --sans: var(--font-dm-sans), Arial, Helvetica, sans-serif;
+  --navy-950: var(--bg);
+  --navy-900: var(--bg-2);
+  --navy-800: var(--surface);
+  --navy-700: var(--surface-2);
+  --lime: var(--brand);
+  --lime-soft: var(--brand-light);
+  --lime-ink: var(--brand);
+  --lime-wash: var(--brand-glow);
+  --cream: var(--bg-2);
+  --paper: var(--bg);
+  --ink: var(--fg);
+}
