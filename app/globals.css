@@ -128,10 +128,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .experience-card h4 { margin: 14px 0 5px; color: var(--brand-light); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .experience-card p { margin: 0; color: var(--muted); font-size: 13px; }
 .confidential-note { color: var(--muted); font-size: 12px; }
-.professional-card { display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: center; max-width: 860px; padding: 26px; border: 1px solid var(--line); background: var(--surface); }
+.professional-card { display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: start; max-width: 980px; padding: 26px; border: 1px solid var(--line); background: var(--surface); }
 .professional-card .eyebrow { margin-bottom: 8px; }
 .professional-card h3 { margin: 0 0 8px; color: var(--fg); font: 500 28px var(--serif); }
 .professional-card p:last-child { max-width: 550px; margin: 0; color: var(--muted); font-size: 13px; }
+.professional-bio p { max-width: none; margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.professional-bio h4 { margin: 22px 0 8px; color: var(--fg); font: 600 15px var(--sans); text-transform: uppercase; letter-spacing: .12em; }
+.professional-bio ul { margin: 0; padding-left: 19px; color: var(--muted); font-size: 14px; }
+.professional-bio li { margin: 5px 0; }
 .professional-avatar { position: relative; width: 200px; height: 230px; overflow: hidden; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 4px; color: var(--brand-light); background: color-mix(in srgb, var(--brand) 8%, var(--surface)); }
 .professional-avatar img { object-fit: cover; object-position: center top; }
 .profile-aside { overflow: hidden; }
@@ -324,6 +328,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .brand-mark { width: 88px; }
   .principle-grid { grid-template-columns: 1fr; }
   .process-grid { grid-template-columns: 1fr; }
+  .professional-card { grid-template-columns: 1fr; }
+  .professional-avatar { width: 160px; height: 200px; }
   .quote-panel { padding: 23px 18px 23px 48px; font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) {

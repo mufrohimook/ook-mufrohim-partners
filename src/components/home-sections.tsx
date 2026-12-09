@@ -124,10 +124,10 @@ export function HomeProfessionals() {
   return (
     <section className="section" id="profesional" aria-labelledby="professional-heading">
       <div className="container">
-        <Reveal className="section-heading"><p className="eyebrow">05 · PROFESIONAL</p><h2 id="professional-heading">Pendampingan oleh tim hukum.</h2><p>Informasi profil dan kredensial profesional akan ditampilkan setelah diverifikasi dan disetujui pemilik.</p></Reveal>
+        <Reveal className="section-heading"><p className="eyebrow">05 · PROFESIONAL</p><h2 id="professional-heading">Pendampingan oleh tim hukum.</h2><p>Mengenal profesional yang mendampingi kebutuhan hukum firma.</p></Reveal>
         <Reveal className="professional-card">
           <div className="professional-avatar"><Image src="/images/ook-mufrohim.png" alt="Ook Mufrohim, S.H., M.H., Managing Partner OOK MUFROHIM & PARTNERS" fill sizes="(max-width: 760px) 140px, 200px" /></div>
-          <div><p className="eyebrow">MANAGING PARTNER</p><h3>Ook Mufrohim, S.H., M.H.</h3><p>Managing Partner OOK MUFROHIM &amp; PARTNERS yang mendampingi kebutuhan hukum individu, pelaku usaha, dan lembaga keuangan.</p></div>
+          <div className="professional-bio"><p className="eyebrow">MANAGING PARTNER</p><h3>Ook Mufrohim, S.H., M.H.</h3><p>Ook Mufrohim, S.H., M.H. adalah Managing Partner OOK MUFROHIM &amp; PARTNERS, kantor hukum di Jakarta yang mendampingi individu, pelaku usaha, dan lembaga keuangan dalam sengketa perdata, pidana, sengketa perbankan dan lelang, kepailitan dan PKPU, serta hukum korporasi maupun hukum keluarga.</p><p>Selama total enam tahun di dunia hukum, ia bekerja dalam dua peran: sebagai legal corporate yang menangani kebutuhan hukum perusahaan, dan sebagai lawyer yang mendampingi klien dalam penanganan sengketa maupun penyelesaian perkara. Dua peran itu membentuk cara kerjanya, yaitu melihat setiap persoalan hukum dari sisi bisnis maupun dari sisi perkara.</p><p>Ia menempuh pendidikan hukum di Universitas Negeri Semarang untuk jenjang Sarjana Hukum, dan di Universitas Diponegoro untuk jenjang Magister Hukum.</p><p>Ia bekerja dengan prinsip bahwa klien berhak memahami posisi hukumnya, serta tujuan dalam penanganan perkara.</p><h4>Pendidikan</h4><ul><li>Magister Hukum (M.H.), Universitas Diponegoro</li><li>Sarjana Hukum (S.H.), Universitas Negeri Semarang</li></ul></div>
         </Reveal>
       </div>
     </section>
