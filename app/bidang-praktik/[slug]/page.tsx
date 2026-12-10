@@ -5,19 +5,33 @@ import { ArrowRight, Check } from "lucide-react";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/json-ld";
 import { practiceAreas, SITE_URL } from "@/lib/site";
 import { createMetadata } from "@/lib/seo";
+import { seoServices } from "@/content/seo-services";
+import { SeoServicePage } from "@/components/seo-service-page";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() { return practiceAreas.map(({ slug }) => ({ slug })); }
+export function generateStaticParams() { return [...practiceAreas.map(({ slug }) => ({ slug })), ...seoServices.map(({ slug }) => ({ slug }))]; }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const seoService = seoServices.find((item) => item.slug === slug);
+  if (seoService) {
+    const shortTitles: Record<string, string> = {
+      "kredit-macet": "Kredit Macet Jakarta | OOK MUFROHIM",
+      lelang: "Sengketa Lelang Jakarta | OOK MUFROHIM",
+      perceraian: "Perceraian Jakarta Selatan | OOK MUFROHIM",
+      "retainer-lawyer": "Retainer Lawyer Jakarta | OOK MUFROHIM",
+    };
+    return createMetadata({ title: shortTitles[slug] ?? `${seoService.title} | OOK MUFROHIM`, description: seoService.intro }, `/bidang-praktik/${slug}`);
+  }
   const area = practiceAreas.find((item) => item.slug === slug);
   return area ? createMetadata({ title: `${area.name} | OOK MUFROHIM & PARTNERS`, description: `${area.summary} Pelajari cakupan layanan dan ajukan konsultasi awal kepada OOK MUFROHIM & PARTNERS.` }, `/bidang-praktik/${slug}`) : {};
 }
 
 export default async function PracticeDetailPage({ params }: Props) {
   const { slug } = await params;
+  const seoService = seoServices.find((item) => item.slug === slug);
+  if (seoService) return <SeoServicePage service={seoService} />;
   const area = practiceAreas.find((item) => item.slug === slug);
   if (!area) notFound();
   return <>

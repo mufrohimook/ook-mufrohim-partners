@@ -132,6 +132,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .professional-card .eyebrow { margin-bottom: 8px; }
 .professional-card h3 { margin: 0 0 8px; color: var(--fg); font: 500 28px var(--serif); }
 .profile-credentials { white-space: nowrap; }
+.seo-service-page .seo-answer { padding: 18px 20px; border-left: 3px solid var(--brand); background: var(--surface-2); color: var(--fg); }
+.seo-service-page h2 { margin-top: 2.2em; }
+.seo-cta { margin-top: 38px; }
+.seo-cta > div:last-child { display: grid; gap: 14px; align-content: center; }
+.seo-byline { margin-top: 30px; color: var(--muted); font-size: 12px; }
+.seo-service-page .detail-aside a { display: block; margin: 9px 0; color: var(--brand-deep); font-size: 13px; }
+.glossary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.glossary-card { min-height: 170px; }
+.glossary-card h2 { margin: 0 0 12px; color: var(--fg); font: 500 23px var(--serif); }
+.glossary-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.glossary-grid .cta-band { grid-column: 1 / -1; }
 .professional-card p:last-child { max-width: 550px; margin: 0; color: var(--muted); font-size: 13px; }
 .professional-bio p { max-width: none; margin: 0 0 14px; color: var(--muted); font-size: 14px; }
 .professional-bio h4 { margin: 22px 0 8px; color: var(--fg); font: 600 15px var(--sans); text-transform: uppercase; letter-spacing: .12em; }
@@ -301,6 +312,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .split-layout { grid-template-columns: 1fr; gap: 30px; }
   .about-visual { min-height: 340px; }
   .service-grid, .insight-grid, .experience-grid { grid-template-columns: 1fr; }
+  .glossary-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 0; }
   .principle-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 32px; }
   .principle-card { padding: 17px; }

@@ -1,1 +1,10 @@
-{}
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "ookmufrohim.com" }],
+      "destination": "https://www.ookmufrohim.com/$1",
+      "permanent": true
+    }
+  ]
+}

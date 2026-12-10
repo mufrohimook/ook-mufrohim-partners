@@ -8,7 +8,8 @@ async function request(path, { admin = false } = {}) {
   return response;
 }
 
-for (const path of ["/", "/insight", "/kontak"]) {
+const publicPaths = ["/", "/tentang", "/bidang-praktik", "/bidang-praktik/kredit-macet", "/bidang-praktik/lelang", "/bidang-praktik/perceraian", "/bidang-praktik/retainer-lawyer", "/glosarium", "/insight", "/kontak"];
+for (const path of publicPaths) {
   try {
     const response = await request(path);
     if (!response.ok) {
@@ -16,6 +17,7 @@ for (const path of ["/", "/insight", "/kontak"]) {
       continue;
     }
     const html = await response.text();
+    if (/\[(?:VERIFIKASI|PERLU DATA)/i.test(html)) failures.push(`${path} contains an unresolved public placeholder`);
     if (!/<title>[^<]+<\/title>/i.test(html)) failures.push(`${path} has no title`);
     if ((html.match(/<h1\b/gi) || []).length !== 1) failures.push(`${path} must contain exactly one H1`);
     if (!/<link\b[^>]*rel=["']canonical["'][^>]*href=["'][^"']+/i.test(html)) failures.push(`${path} has no canonical`);
@@ -31,6 +33,13 @@ for (const path of ["/", "/insight", "/kontak"]) {
     failures.push(`${path}: ${error instanceof Error ? error.message : "request failed"}`);
   }
 }
+
+try {
+  const sitemapResponse = await request("/sitemap.xml");
+  const sitemapText = await sitemapResponse.text();
+  const sitemapPaths = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(([, loc]) => new URL(loc).pathname);
+  for (const path of publicPaths) if (!sitemapPaths.includes(path)) failures.push(`/sitemap.xml is missing ${path}`);
+} catch (error) { failures.push(`/sitemap.xml validation: ${error instanceof Error ? error.message : "request failed"}`); }
 
 for (const path of ["/robots.txt", "/sitemap.xml", "/icon-om.png", "/opengraph-image"]) {
   try {

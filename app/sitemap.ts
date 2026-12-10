@@ -5,10 +5,10 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPages = ["/", "/tentang", "/bidang-praktik", "/bidang-praktik/litigasi", "/bidang-praktik/corporate", "/bidang-praktik/debt-recovery", "/bidang-praktik/employment", "/bidang-praktik/intellectual-property", "/bidang-praktik/corporate-retainer", "/insight", "/kontak"];
+  const staticPages = ["/", "/tentang", "/bidang-praktik", "/bidang-praktik/litigasi", "/bidang-praktik/corporate", "/bidang-praktik/debt-recovery", "/bidang-praktik/employment", "/bidang-praktik/intellectual-property", "/bidang-praktik/corporate-retainer", "/bidang-praktik/kredit-macet", "/bidang-praktik/lelang", "/bidang-praktik/perceraian", "/bidang-praktik/retainer-lawyer", "/glosarium", "/insight", "/kontak"];
   const posts = await getPublishedInsights(1000);
   return [
-    ...staticPages.map((path) => ({ url: `${SITE_URL}${path}`, changeFrequency: path === "/insight" ? "daily" as const : "monthly" as const, priority: path === "/" ? 1 : 0.7 })),
+    ...staticPages.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: new Date("2026-12-10T00:00:00+07:00"), changeFrequency: path === "/insight" ? "daily" as const : "monthly" as const, priority: path === "/" ? 1 : 0.7 })),
     ...posts.map((post) => ({ url: `${SITE_URL}/insight/${post.slug}`, lastModified: new Date(post.updated_at), changeFrequency: "monthly" as const, priority: 0.6 })),
   ];
 }

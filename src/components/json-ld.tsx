@@ -19,10 +19,12 @@ export function OrganizationJsonLd() {
       name: SITE_NAME,
       url: SITE_URL,
       description: SITE_DESCRIPTION,
-      logo: `${SITE_URL}/omp-logo.png`,
+      logo: `${SITE_URL}/omp-logo-transparent.png`,
       areaServed: { "@type": "Country", name: "Indonesia" },
       knowsAbout: practiceAreas.map((area) => area.name),
-      address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
+      address: [{ "@type": "PostalAddress", streetAddress: "Jl Kedondong No 22", addressLocality: "Jagakarsa, Jakarta Selatan", addressRegion: "DKI Jakarta", addressCountry: "ID" }, { "@type": "PostalAddress", addressLocality: "Pringsewu", addressRegion: "Lampung", addressCountry: "ID" }],
+      email: "mufrohimook@gmail.com",
+      telephone: "+62 859 2827 391",
       openingHours: "Mo-Fr 09:00-18:00",
     }} />
     <JsonLd data={{
@@ -38,7 +40,7 @@ export function OrganizationJsonLd() {
       "@context": "https://schema.org",
       "@type": "Attorney",
       "@id": `${SITE_URL}/#ook-mufrohim`,
-      name: "Ook Mufrohim",
+      name: "Ook Mufrohim, S.H., M.H.",
       jobTitle: "Managing Partner",
       worksFor: { "@id": `${SITE_URL}/#organization` },
     }} />
@@ -60,12 +62,12 @@ export function BreadcrumbJsonLd({ items }: { items: Array<{ name: string; href:
   );
 }
 
-export function FAQJsonLd() {
+export function FAQJsonLd({ items = faqItems, id = `${SITE_URL}/#faq` }: { items?: ReadonlyArray<{ question: string; answer: string }>; id?: string } = {}) {
   return <JsonLd data={{
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${SITE_URL}/#faq`,
-    mainEntity: faqItems.map((item) => ({
+    "@id": id,
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: { "@type": "Answer", text: item.answer },
