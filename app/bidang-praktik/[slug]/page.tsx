@@ -22,10 +22,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       perceraian: "Perceraian Jakarta Selatan | OOK MUFROHIM",
       "retainer-lawyer": "Retainer Lawyer Jakarta | OOK MUFROHIM",
     };
-    return createMetadata({ title: shortTitles[slug] ?? `${seoService.title} | OOK MUFROHIM`, description: seoService.intro }, `/bidang-praktik/${slug}`);
+    const descriptions: Record<string, string> = {
+      "kredit-macet": "Bahas penyelesaian kredit macet, restrukturisasi, somasi bank, dan posisi debitur atau kreditur di Jakarta bersama OOK MUFROHIM & PARTNERS.",
+      lelang: "Pelajari penanganan sengketa lelang, hak tanggungan, risalah lelang, nilai limit, dan perlawanan pihak ketiga di Jakarta.",
+      perceraian: "Konsultasikan cerai gugat, cerai talak, hak asuh, nafkah, dan harta bersama di Jakarta Selatan dengan OOK MUFROHIM & PARTNERS.",
+      "retainer-lawyer": "Bahas retainer lawyer untuk perusahaan, UMKM, dan lembaga keuangan, termasuk ruang lingkup konsultasi dan review dokumen hukum.",
+    };
+    return createMetadata({ title: shortTitles[slug] ?? `${seoService.title} | OOK MUFROHIM`, description: descriptions[slug] ?? seoService.intro }, `/bidang-praktik/${slug}`);
   }
   const area = practiceAreas.find((item) => item.slug === slug);
-  return area ? createMetadata({ title: `${area.name} | OOK MUFROHIM & PARTNERS`, description: `${area.summary} Pelajari cakupan layanan dan ajukan konsultasi awal kepada OOK MUFROHIM & PARTNERS.` }, `/bidang-praktik/${slug}`) : {};
+  const areaDescriptions: Record<string, string> = {
+    litigasi: "Pendampingan litigasi dan sengketa perdata untuk memahami dokumen, pilihan proses, dan langkah konsultasi awal di Jakarta.",
+    corporate: "Konsultasi hukum korporasi untuk pendirian, kontrak, perizinan, dan kebutuhan bisnis berdasarkan informasi yang tersedia.",
+    "debt-recovery": "Pembahasan debt recovery dan penagihan kewajiban dengan penelaahan dokumen, komunikasi, dan pilihan penyelesaian hukum.",
+    employment: "Konsultasi hukum ketenagakerjaan mengenai hubungan kerja, dokumen, dan penyelesaian kebutuhan perusahaan atau pekerja.",
+    "intellectual-property": "Konsultasi kekayaan intelektual terkait perlindungan, penggunaan, dan penanganan dokumen sesuai kebutuhan hukum.",
+    "corporate-retainer": "Pendampingan corporate legal retainer untuk kebutuhan konsultasi, review dokumen, dan koordinasi hukum berkala.",
+  };
+  return area ? createMetadata({ title: `${area.name} | OOK MUFROHIM & PARTNERS`, description: areaDescriptions[slug] ?? area.summary }, `/bidang-praktik/${slug}`) : {};
 }
 
 export default async function PracticeDetailPage({ params }: Props) {

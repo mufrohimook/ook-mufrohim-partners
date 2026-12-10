@@ -8,7 +8,7 @@ async function request(path, { admin = false } = {}) {
   return response;
 }
 
-const publicPaths = ["/", "/tentang", "/bidang-praktik", "/bidang-praktik/kredit-macet", "/bidang-praktik/lelang", "/bidang-praktik/perceraian", "/bidang-praktik/retainer-lawyer", "/glosarium", "/insight", "/kontak"];
+const publicPaths = ["/", "/tentang", "/bidang-praktik", "/bidang-praktik/kredit-macet", "/bidang-praktik/lelang", "/bidang-praktik/perceraian", "/bidang-praktik/retainer-lawyer", "/glosarium", "/insight", "/kontak", "/kebijakan-privasi"];
 for (const path of publicPaths) {
   try {
     const response = await request(path);
@@ -21,6 +21,7 @@ for (const path of publicPaths) {
     if (!/<title>[^<]+<\/title>/i.test(html)) failures.push(`${path} has no title`);
     if ((html.match(/<h1\b/gi) || []).length !== 1) failures.push(`${path} must contain exactly one H1`);
     if (!/<link\b[^>]*rel=["']canonical["'][^>]*href=["'][^"']+/i.test(html)) failures.push(`${path} has no canonical`);
+    if (/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) failures.push(`${path} has noindex`);
     if (path === "/") {
       const blocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
       if (!blocks.length) failures.push("/ has no JSON-LD");
