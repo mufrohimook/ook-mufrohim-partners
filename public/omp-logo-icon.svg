@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
   <title id="title">OM&amp;P</title>
   <desc id="desc">Logo OOK MUFROHIM &amp; PARTNERS</desc>
-  <rect width="512" height="512" rx="92" fill="#020c31"/>
-  <rect x="16" y="16" width="480" height="480" rx="78" fill="none" stroke="#c6a15b" stroke-width="4"/>
-  <text x="256" y="316" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="148" font-weight="800" letter-spacing="-10">OM&amp;P</text>
-  <path d="M376 131h72l-47 51h-72z" fill="#12b9f2"/>
+  <rect width="512" height="512" rx="92" fill="#fff"/>
+  <rect x="12" y="12" width="488" height="488" rx="84" fill="none" stroke="#0a315b" stroke-width="8"/>
+  <text x="256" y="316" text-anchor="middle" fill="#061b46" font-family="Arial, Helvetica, sans-serif" font-size="148" font-weight="800" letter-spacing="-10">OM&amp;P</text>
+  <path d="M376 131h72l-47 51h-72z" fill="#0b9fd4"/>
 </svg>
