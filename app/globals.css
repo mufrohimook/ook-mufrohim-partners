@@ -288,6 +288,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .mobile-nav { position: absolute; top: 100%; left: 0; right: 0; display: grid; gap: 2px; padding: 15px 18px 20px; border-top: 1px solid var(--line); background: var(--bg); overflow: hidden; }
   .mobile-nav > a:not(.button) { padding: 11px 4px; border-bottom: 1px solid var(--line); color: var(--fg); }
   .mobile-nav .button { margin-top: 9px; }
+  .detail-grid { grid-template-columns: 1fr; gap: 32px; }
+  .profile-aside h2 { white-space: normal; }
 }
 @media (max-width: 760px) {
   .container { width: min(100% - 36px, 620px); }

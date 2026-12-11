@@ -29,3 +29,7 @@ Status gate: **BELUM LULUS**. Perubahan SEO tidak mengubah teks DOM rute lama, t
 | `/bidang-praktik` | 1440 | 78.617 | 103.582 |
 
 Rute/viewport lain menghasilkan 0 piksel berbeda. Audit visual final harus diulang setelah font dan cache pada mesin pemilik sama dengan baseline; jangan promosikan ke Production sebelum pasangan yang berbeda diperiksa.
+
+## Audit responsif lanjutan
+
+Setelah perbaikan breakpoint tablet, Playwright memeriksa 10 rute publik pada lebar 375, 768, dan 1440 px. `document.documentElement.scrollWidth` sama dengan `innerWidth` pada seluruh 30 pemeriksaan. Overflow yang ditemukan sebelumnya pada kredensial profil di 768 px sudah hilang; ornamen hero dan marquee tetap berada dalam container ber-`overflow:hidden` sebagai dekorasi yang disengaja.
