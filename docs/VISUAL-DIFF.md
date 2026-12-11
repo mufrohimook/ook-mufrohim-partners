@@ -5,8 +5,8 @@ Status gate: **BELUM LULUS**. Perubahan SEO tidak mengubah teks DOM rute lama, t
 ## Metode
 
 - Baseline: worktree pada commit `0d8571e` (commit sebelum branch SEO), dibangun dengan Turbopack.
-- Hasil: branch `seo/geo-maksimal`, commit `6753fae`, dibangun dengan Turbopack.
-- Preview: `https://ook-mufrohim-partner-jc0dsn1gd-mufrohimook.vercel.app` (deployment `dpl_b692BJJzZURVxoEq8ZEbbQRAvoFQ`, Ready).
+- Hasil: branch `seo/geo-maksimal`, commit `f77192a`, dibangun dengan Turbopack.
+- Preview: `https://ook-mufrohim-partner-k9z2dnxvz-mufrohimook.vercel.app` (deployment `dpl_GSEGYbhvQwxDbZfvoXtQ2X1UgGfc`, Ready).
 - Playwright 1.65.2, full-page screenshot pada lebar 375, 768, dan 1440 px.
 - Rute lama yang dibandingkan: `/`, `/tentang`, `/bidang-praktik`, semua rute bidang praktik lama, `/insight`, `/kontak`, dan `/kebijakan-privasi` (12 rute × 3 lebar = 36 pasangan).
 - Artefak screenshot sementara berada di `%TEMP%\omp-visual-verify-fast` dan tidak di-commit.
