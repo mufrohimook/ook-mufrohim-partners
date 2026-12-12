@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/public-content-check.mjs",
     "start": "next start",
     "lint": "eslint app src proxy.ts next.config.ts",
     "typecheck": "tsc --noEmit",
     "seo:check": "node scripts/seo-check.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "smoke": "node scripts/smoke.mjs",
     "palette": "node scripts/extract-palette.mjs",
     "prepare:logo": "node scripts/prepare-logo.mjs",

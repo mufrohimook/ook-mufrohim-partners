@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { updateSupabaseSession } from "@/lib/supabase/proxy";
 
 function makeCsp(nonce: string) {
@@ -20,6 +20,13 @@ function makeCsp(nonce: string) {
 }
 
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.hostname.toLowerCase() === "ookmufrohim.com") {
+    const canonicalUrl = request.nextUrl.clone();
+    canonicalUrl.protocol = "https:";
+    canonicalUrl.hostname = "www.ookmufrohim.com";
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
+
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = makeCsp(nonce);
   const requestHeaders = new Headers(request.headers);

@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  trailingSlash: false,
   images: {
     remotePatterns: [{ protocol: "https", hostname: "**.supabase.co", pathname: "/storage/v1/object/public/insight-covers/**" }],
   },
@@ -15,6 +16,8 @@ const nextConfig: NextConfig = {
       { source: "/litigasi.html", destination: "/bidang-praktik/litigasi", statusCode: 301 },
       { source: "/corporate.html", destination: "/bidang-praktik/corporate", statusCode: 301 },
       { source: "/debt-recovery.html", destination: "/bidang-praktik/debt-recovery", statusCode: 301 },
+      { source: "/bidang-praktik/perceraian", destination: "/bidang-praktik/perceraian-hukum-keluarga", statusCode: 301 },
+      { source: "/bidang-praktik/retainer-lawyer", destination: "/bidang-praktik/corporate-retainer", statusCode: 301 },
       { source: "/insight.html", destination: "/insight", statusCode: 301 },
       { source: "/admin.html", destination: "/admin", statusCode: 301 },
       { source: "/management.html", destination: "/admin", statusCode: 301 },

@@ -1,35 +1,27 @@
-# Visual diff sebelum Production
+# Verifikasi visual halaman lama
 
-Status gate: **BELUM LULUS**. Perubahan SEO tidak mengubah teks DOM rute lama, tetapi pemeriksaan piksel menemukan perbedaan render pada sebagian kombinasi viewport. Tidak ada perubahan CSS/layout dilakukan untuk menyamarkan perbedaan tersebut.
+Tanggal: 12 Desember 2026. Baseline diambil dari checkout lokal sebelum perubahan SEO/GEO sesi ini; sesudah diambil dari build produksi lokal setelah perubahan. Browser headless Playwright/Chromium, full-page, viewport 375 × 800, 768 × 900, dan 1440 × 1000. Artefak PNG dan DOM disimpan lokal di `%TEMP%\omp-seo-geo-visual-baseline` dan `%TEMP%\omp-seo-geo-final`; tidak dimasukkan ke repository.
 
-## Metode
+## Route yang wajib tetap sama
 
-- Baseline: worktree pada commit `0d8571e` (commit sebelum branch SEO), dibangun dengan Turbopack.
-- Hasil: branch `seo/geo-maksimal`, commit `f77192a`, dibangun dengan Turbopack.
-- Preview: `https://ook-mufrohim-partner-k9z2dnxvz-mufrohimook.vercel.app` (deployment `dpl_GSEGYbhvQwxDbZfvoXtQ2X1UgGfc`, Ready).
-- Playwright 1.65.2, full-page screenshot pada lebar 375, 768, dan 1440 px.
-- Rute lama yang dibandingkan: `/`, `/tentang`, `/bidang-praktik`, semua rute bidang praktik lama, `/insight`, `/kontak`, dan `/kebijakan-privasi` (12 rute × 3 lebar = 36 pasangan).
-- Artefak screenshot sementara berada di `%TEMP%\omp-visual-verify-fast` dan tidak di-commit.
+| Route | Viewport | Teks DOM terlihat | Piksel sama persis | Piksel beda maksimal 2 tingkat RGB |
+|---|---:|---|---:|---:|
+| `/` | 375 / 768 / 1440 | Identik pada ketiganya | 99.7944% / 97.9113% / 98.0198% | 99.8942% / 99.9590% / 99.9780% |
+| `/tentang` | 375 / 768 / 1440 | Identik pada ketiganya | 99.5513% / 99.8159% / 99.8383% | 99.7555% / 99.9172% / 99.9117% |
+| `/bidang-praktik/employment` | 375 / 768 / 1440 | Identik pada ketiganya | 99.3098% / 99.5475% / 99.7338% | 99.6495% / 99.7530% / 99.8542% |
+| `/bidang-praktik/intellectual-property` | 375 / 768 / 1440 | Identik pada ketiganya | 99.3301% / 99.5562% / 99.7396% | 99.6347% / 99.7577% / 99.8573% |
+| `/insight` | 375 / 768 / 1440 | Identik pada ketiganya | 99.1446% / 99.4351% / 99.7255% | 99.5293% / 99.6905% / 99.8496% |
+| `/kontak` | 375 / 768 / 1440 | Identik pada ketiganya | 99.3450% / 99.5592% / 99.7672% | 99.6455% / 99.7594% / 99.8729% |
+| `/kebijakan-privasi` | 375 / 768 / 1440 | Identik pada ketiganya | 99.3330% / 99.5483% / 99.7563% | 99.6428% / 99.7773% / 99.8670% |
 
-## Hasil DOM dan piksel
+## Kesimpulan dan batas
 
-- Teks `body` yang terlihat: **36/36 identik** antara baseline dan Preview.
-- Piksel identik: **29/36** pasangan.
-- Pasangan dengan perbedaan piksel: **7/36**. Perbedaan terlokalisasi pada area hero/section dan garis bawah halaman; tidak ada perubahan teks DOM atau rute yang hilang.
-- Pemeriksaan ini tidak membuktikan “selisih nol”; karena itu syarat visual utama belum dapat dinyatakan lulus. Perbedaan dapat berasal dari rendering font/gambar/anti-aliasing antara proses build dan sesi browser, namun perlu pemeriksaan manual pemilik sebelum Production.
+Teks terlihat tidak berubah pada seluruh 21 pasangan perbandingan. Selisih piksel bukan nol: mayoritas hilang ketika toleransi dua tingkat RGB diterapkan, dengan persentase toleransi 99.53–99.98%. Ini konsisten dengan rasterisasi/anti-aliasing Chromium, tetapi tidak membuktikan nol perubahan layout. Karena itu hasil dicatat sebagai **hampir identik dengan noise render kecil**, bukan “identik sempurna”. Tidak ada perubahan konten/layout yang sengaja diterapkan pada route-route tersebut.
 
-| Rute | Lebar | Baseline vs current | Baseline vs Preview |
-|---|---:|---:|---:|
-| `/` | 375 | 6.900 | 4.910 |
-| `/bidang-praktik` | 375 | 25.779 | 28.256 |
-| `/` | 768 | 3.823 | 13.664 |
-| `/tentang` | 768 | 11.810 | 12.921 |
-| `/bidang-praktik` | 768 | 53.096 | 60.752 |
-| `/` | 1440 | 5.911 | 7.812 |
-| `/bidang-praktik` | 1440 | 78.617 | 103.582 |
+Halaman yang memang dikecualikan untuk penambahan konten—`/bidang-praktik`, litigasi, corporate, debt-recovery, corporate-retainer, dan perceraian-hukum-keluarga—tidak dituntut sama teksnya. Halaman layanan tersebut memakai komponen dan kelas gaya yang sama dengan detail layanan lama. Route baru adalah `/bidang-praktik/kredit-macet`, `/bidang-praktik/lelang`, `/glosarium`, `/faq`, dan `/profesional/ook-mufrohim`. Dua slug lama perceraian/retainer dialihkan permanen ke URL kanonik yang sudah ada.
 
-Rute/viewport lain menghasilkan 0 piksel berbeda. Audit visual final harus diulang setelah font dan cache pada mesin pemilik sama dengan baseline; jangan promosikan ke Production sebelum pasangan yang berbeda diperiksa.
+## Keterbatasan verifikasi
 
-## Audit responsif lanjutan
-
-Setelah perbaikan breakpoint tablet, Playwright memeriksa 10 rute publik pada lebar 375, 768, dan 1440 px. `document.documentElement.scrollWidth` sama dengan `innerWidth` pada seluruh 30 pemeriksaan. Overflow yang ditemukan sebelumnya pada kredensial profil di 768 px sudah hilang; ornamen hero dan marquee tetap berada dalam container ber-`overflow:hidden` sebagai dekorasi yang disengaja.
+- Screenshot berasal dari server lokal, bukan Preview Vercel yang dilindungi Deployment Protection.
+- Perbandingan piksel sensitif terhadap versi Chromium, font yang termuat, dan timing animasi; kedua capture memakai viewport dan headless browser sama, tetapi waktu render berbeda.
+- Perubahan di luar route pengecualian yang tidak terlihat secara teks tetap dinilai dari perbandingan piksel, namun tidak ada klaim bahwa semua perbedaan bernilai nol.

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowUpRight, BriefcaseBusiness, Building2, FileText, Landmark, Scale, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Building2, FileText, Gavel, Landmark, Scale, ShieldCheck } from "lucide-react";
 import type { PracticeArea } from "@/lib/site";
 import { Reveal } from "@/components/reveal";
 
-const icons = { Scale, Building2, Landmark, BriefcaseBusiness, ShieldCheck, FileText };
+const icons = { Scale, Building2, Landmark, BriefcaseBusiness, ShieldCheck, FileText, Gavel };
 
 export function ServiceCard({ area, index = 0 }: { area: PracticeArea; index?: number }) {
   const Icon = icons[area.icon];

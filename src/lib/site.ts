@@ -1,6 +1,6 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.ookmufrohim.com").replace(/\/$/, "");
 export const SITE_NAME = "OOK MUFROHIM & PARTNERS";
-export const SITE_DESCRIPTION = "Solusi hukum cepat, strategis, dan profesional untuk individu, perusahaan, investor, serta institusi di seluruh Indonesia.";
+export const SITE_DESCRIPTION = "OOK MUFROHIM & PARTNERS adalah kantor hukum di Jakarta yang mendampingi individu, pelaku usaha, dan lembaga keuangan.";
 
 export const practiceAreas = [
   {
@@ -59,6 +59,22 @@ export const practiceAreas = [
     details: ["Gugatan cerai", "Hak asuh anak dan nafkah", "Pembagian harta bersama"],
     icon: "Scale",
   },
+  {
+    slug: "kredit-macet",
+    name: "Kredit Macet",
+    shortName: "Kredit Macet",
+    summary: "Penelaahan sengketa kredit, somasi, restrukturisasi, dan dokumen jaminan bagi debitur atau kreditur.",
+    details: ["Penelaahan perjanjian dan riwayat pembayaran", "Pembahasan tanggapan somasi dan restrukturisasi", "Keterkaitan kredit dengan jaminan dan proses hukum"],
+    icon: "Landmark",
+  },
+  {
+    slug: "lelang",
+    name: "Sengketa Lelang",
+    shortName: "Lelang",
+    summary: "Kajian dokumen pemberitahuan, hak tanggungan, nilai limit, risalah, dan keberatan atas proses lelang.",
+    details: ["Penelaahan dokumen lelang dan jaminan", "Pemetaan kronologi dan hak pihak terkait", "Pembahasan langkah hukum berdasarkan dokumen"],
+    icon: "Gavel",
+  },
 ] as const;
 
 export type PracticeArea = (typeof practiceAreas)[number];
@@ -66,7 +82,7 @@ export type PracticeArea = (typeof practiceAreas)[number];
 export const pageSeo = {
   home: { title: "Kantor Hukum Jakarta | OOK MUFROHIM & PARTNERS", description: "OOK MUFROHIM & PARTNERS memberikan solusi hukum untuk individu dan perusahaan di Indonesia. Kenali layanan firma dan mulai konsultasi hukum." },
   about: { title: "Tentang Firma Hukum | OOK MUFROHIM & PARTNERS", description: "Kenali OOK MUFROHIM & PARTNERS, firma hukum yang melayani individu dan perusahaan dengan pendekatan profesional dan strategis. Pelajari profil kami." },
-  practices: { title: "Layanan Hukum | OOK MUFROHIM & PARTNERS", description: "Pelajari layanan litigasi, hukum korporasi, debt recovery, ketenagakerjaan, dan kekayaan intelektual dari OOK MUFROHIM & PARTNERS. Hubungi kami." },
+  practices: { title: "Bidang Praktik Hukum Jakarta | OOK MUFROHIM", description: "Kenali cakupan litigasi, hukum korporasi, kredit macet, lelang, keluarga, dan pemulihan piutang yang dapat dibahas bersama firma." },
   insight: { title: "Insight Hukum | OOK MUFROHIM & PARTNERS", description: "Baca insight hukum umum dari OOK MUFROHIM & PARTNERS tentang layanan dan isu hukum yang relevan. Temukan pembahasan dan mulai konsultasi awal." },
   contact: { title: "Konsultasi Hukum | OOK MUFROHIM & PARTNERS", description: "Sampaikan kebutuhan hukum Anda kepada OOK MUFROHIM & PARTNERS di Jakarta melalui formulir konsultasi awal. Pelajari langkah untuk menghubungi firma." },
 } as const;

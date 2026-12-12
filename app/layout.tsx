@@ -18,8 +18,12 @@ export const metadata: Metadata = {
   title: "Kantor Hukum Jakarta | OOK MUFROHIM & PARTNERS",
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  openGraph: { type: "website", locale: "id_ID", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, url: SITE_URL },
-  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION },
+  openGraph: { type: "website", locale: "id_ID", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, url: SITE_URL, images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630, alt: `${SITE_NAME} — firma hukum di Jakarta` }] },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images: [`${SITE_URL}/twitter-image`] },
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
   robots: { index: true, follow: true },
   icons: { icon: "/omp-logo-icon.svg?v=5", shortcut: "/omp-logo-icon.svg?v=5", apple: "/omp-logo-icon.svg?v=5" },
 };
