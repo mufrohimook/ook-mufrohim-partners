@@ -13,6 +13,8 @@ import { SeoServicePage } from "@/components/seo-service-page";
 type Props = { params: Promise<{ slug: string }> };
 const aliases = new Set(["perceraian", "retainer-lawyer"]);
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return practiceAreas.map(({ slug }) => ({ slug }));
 }

@@ -15,7 +15,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPublishedInsight(slug);
-  if (!post) return { title: "Insight tidak ditemukan", robots: { index: false, follow: false } };
+  if (!post) return { title: "Insight tidak ditemukan | OOK MUFROHIM & PARTNERS", robots: { index: false, follow: false, nocache: true } };
   const title = post.meta_title || `${post.title} | ${SITE_NAME}`;
   const description = post.meta_description || post.summary;
   const url = `${SITE_URL}/insight/${post.slug}`;
@@ -30,7 +30,23 @@ export default async function InsightDetailPage({ params }: Props) {
   const canonical = `${SITE_URL}/insight/${post.slug}`;
   return <>
     <BreadcrumbJsonLd items={[{ name: "Beranda", href: "/" }, { name: "Insight", href: "/insight" }, { name: post.title, href: `/insight/${post.slug}` }]} />
-    {post.author && post.published_at && <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: post.title, description: post.summary, datePublished: post.published_at, dateModified: post.updated_at, author: { "@type": "Person", name: post.author }, publisher: { "@id": `${SITE_URL}/#organization` }, mainEntityOfPage: canonical, about: post.category }} />}
+    {post.published_at && <JsonLd data={{
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": `${canonical}#article`,
+      headline: post.title,
+      description: post.meta_description || post.summary,
+      image: post.cover_image || `${SITE_URL}/opengraph-image`,
+      datePublished: post.published_at,
+      dateModified: post.updated_at,
+      inLanguage: "id",
+      articleSection: post.category,
+      url: canonical,
+      mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      ...(post.author ? { author: { "@type": "Person", name: post.author, ...(post.author.toLocaleLowerCase("id-ID").includes("ook mufrohim") ? { "@id": `${SITE_URL}/profesional/ook-mufrohim#person`, url: `${SITE_URL}/profesional/ook-mufrohim` } : {}) } } : {}),
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    }} />}
     <article>
       <ReadingProgress />
       <header className="page-hero"><div className="container"><p className="eyebrow">{post.category}</p><h1>{post.title}</h1><p>{post.summary}</p><p className="form-note">{post.author ? `Oleh ${post.author}` : "Penulis belum dicantumkan"}{post.published_at ? ` · ${new Intl.DateTimeFormat("id-ID", { dateStyle: "long" }).format(new Date(post.published_at))}` : ""}</p></div></header>

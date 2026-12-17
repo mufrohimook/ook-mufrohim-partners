@@ -19,6 +19,42 @@ function makeCsp(nonce: string) {
   ].join("; ");
 }
 
+// Missing Insight slugs are resolved before rendering so the response is a
+// server-rendered 404 (throwing notFound() after a dynamic fetch only streams
+// an error shell in this Next.js version). Fails open if Supabase is unreachable.
+async function isMissingInsight(pathname: string) {
+  const match = pathname.match(/^\/insight\/([^/]+)\/?$/);
+  if (!match) return false;
+  let slug: string;
+  try {
+    slug = decodeURIComponent(match[1]);
+  } catch {
+    return true;
+  }
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Without Supabase the page cannot load any article, so every slug is missing.
+  if (!url || !key) return true;
+  try {
+    const query = new URLSearchParams({
+      select: "slug",
+      slug: `eq.${slug}`,
+      status: "eq.published",
+      published_at: `lte.${new Date().toISOString()}`,
+      limit: "1",
+    });
+    const res = await fetch(`${url}/rest/v1/insights?${query}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      cache: "no-store",
+    });
+    if (!res.ok) return false;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows.length === 0;
+  } catch {
+    return false;
+  }
+}
+
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.hostname.toLowerCase() === "ookmufrohim.com") {
     const canonicalUrl = request.nextUrl.clone();
@@ -29,6 +65,15 @@ export async function proxy(request: NextRequest) {
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = makeCsp(nonce);
+  if (request.method === "GET" && (await isMissingInsight(request.nextUrl.pathname))) {
+    const notFoundUrl = request.nextUrl.clone();
+    notFoundUrl.pathname = "/__halaman-tidak-ditemukan";
+    notFoundUrl.search = "";
+    const rewrite = NextResponse.rewrite(notFoundUrl);
+    rewrite.headers.set("Content-Security-Policy", csp);
+    rewrite.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return rewrite;
+  }
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-pathname", request.nextUrl.pathname);
   requestHeaders.set("x-nonce", nonce);

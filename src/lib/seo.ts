@@ -4,7 +4,7 @@ import { pageSeo, SITE_NAME, SITE_URL } from "@/lib/site";
 type SeoEntry = { title: string; description: string };
 
 export function createMetadata(entry: SeoEntry, path: string): Metadata {
-  const canonical = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+  const canonical = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
   return {
     title: entry.title,
     description: entry.description,
