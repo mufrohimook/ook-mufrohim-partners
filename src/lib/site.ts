@@ -82,7 +82,7 @@ export type PracticeArea = (typeof practiceAreas)[number];
 export const pageSeo = {
   home: { title: "Kantor Hukum Jakarta | OOK MUFROHIM & PARTNERS", description: "OOK MUFROHIM & PARTNERS memberikan solusi hukum untuk individu dan perusahaan di Indonesia. Kenali layanan firma dan mulai konsultasi hukum." },
   about: { title: "Tentang Firma Hukum | OOK MUFROHIM & PARTNERS", description: "Kenali OOK MUFROHIM & PARTNERS, firma hukum yang melayani individu dan perusahaan dengan pendekatan profesional dan strategis. Pelajari profil kami." },
-  practices: { title: "Bidang Praktik Hukum Jakarta | OOK MUFROHIM", description: "Kenali cakupan litigasi, hukum korporasi, kredit macet, lelang, keluarga, dan pemulihan piutang yang dapat dibahas bersama firma." },
+  practices: { title: "Bidang Praktik Hukum Jakarta | OOK MUFROHIM", description: "Kenali cakupan litigasi, hukum korporasi, kredit macet, lelang, keluarga, ketenagakerjaan, dan kekayaan intelektual yang dapat dibahas bersama firma." },
   insight: { title: "Insight Hukum | OOK MUFROHIM & PARTNERS", description: "Baca insight hukum umum dari OOK MUFROHIM & PARTNERS tentang layanan dan isu hukum yang relevan. Temukan pembahasan dan mulai konsultasi awal." },
   contact: { title: "Konsultasi Hukum | OOK MUFROHIM & PARTNERS", description: "Sampaikan kebutuhan hukum Anda kepada OOK MUFROHIM & PARTNERS di Jakarta melalui formulir konsultasi awal. Pelajari langkah untuk menghubungi firma." },
 } as const;
