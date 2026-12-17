@@ -1,13 +1,13 @@
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, practiceAreas } from "@/lib/site";
 import { faqItems } from "@/content/site";
-import { headers } from "next/headers";
 
 type JsonLdProps = { data: Record<string, unknown> };
 
-export async function JsonLd({ data }: JsonLdProps) {
+// JSON-LD is inert data, not executable script. Keeping it free of request APIs
+// lets pages stay static/cacheable while CSP still protects executable scripts.
+export function JsonLd({ data }: JsonLdProps) {
   const encoded = JSON.stringify(data).replace(/</g, "\\u003c");
-  const nonce = (await headers()).get("x-nonce") || undefined;
-  return <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: encoded }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: encoded }} />;
 }
 
 export function OrganizationJsonLd() {
@@ -21,12 +21,14 @@ export function OrganizationJsonLd() {
         url: SITE_URL,
         description: SITE_DESCRIPTION,
         logo: `${SITE_URL}/omp-logo-transparent.png`,
-        areaServed: { "@type": "Country", name: "Indonesia" },
+        image: `${SITE_URL}/opengraph-image`,
+        areaServed: [{ "@type": "Country", name: "Indonesia" }, { "@type": "City", name: "Jakarta" }],
         knowsAbout: practiceAreas.map((area) => area.name),
-        address: [{ "@type": "PostalAddress", streetAddress: "Jl Kedondong No 22", addressLocality: "Jagakarsa, Jakarta Selatan", addressRegion: "DKI Jakarta", addressCountry: "ID" }, { "@type": "PostalAddress", addressLocality: "Pringsewu", addressRegion: "Lampung", addressCountry: "ID" }],
+        address: { "@type": "PostalAddress", streetAddress: "Jl Kedondong No 22", addressLocality: "Jagakarsa, Jakarta Selatan", addressRegion: "DKI Jakarta", addressCountry: "ID" },
+        location: { "@type": "Place", name: "Kantor Pringsewu", address: { "@type": "PostalAddress", addressLocality: "Pringsewu", addressRegion: "Lampung", addressCountry: "ID" } },
         email: "mufrohimook@gmail.com",
         telephone: "+62 859 2827 391",
-        openingHours: "Mo-Fr 09:00-18:00",
+        openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" }],
       },
       {
         "@type": "WebSite",
@@ -53,6 +55,38 @@ export function BreadcrumbJsonLd({ items }: { items: Array<{ name: string; href:
       })),
     }} />
   );
+}
+
+export function WebPageJsonLd({ type = "WebPage", path, name, description }: { type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "ProfilePage"; path: string; name: string; description: string }) {
+  const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+  return <JsonLd data={{
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "id",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+  }} />;
+}
+
+export function ItemListJsonLd({ path, name, items }: { path: string; name: string; items: ReadonlyArray<{ name: string; href: string }> }) {
+  const url = `${SITE_URL}${path}`;
+  return <JsonLd data={{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${url}#items`,
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: `${SITE_URL}${item.href}`,
+    })),
+  }} />;
 }
 
 export function FAQJsonLd({ items = faqItems, id = `${SITE_URL}/#faq` }: { items?: ReadonlyArray<{ question: string; answer: string }>; id?: string } = {}) {

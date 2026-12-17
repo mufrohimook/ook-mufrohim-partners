@@ -1,6 +1,7 @@
 import { metadata } from "@/lib/seo";
 import { getPublishedInsights } from "@/lib/insights";
-import { FAQJsonLd } from "@/components/json-ld";
+import { FAQJsonLd, WebPageJsonLd } from "@/components/json-ld";
+import { pageSeo } from "@/lib/site";
 import {
   HomeAbout,
   HomeContact,
@@ -21,6 +22,7 @@ export default async function HomePage() {
   return (
     <>
       <FAQJsonLd />
+      <WebPageJsonLd path="/" name={pageSeo.home.title} description={pageSeo.home.description} />
       <HomeHero />
       <KeywordStrip />
       <HomeAbout />

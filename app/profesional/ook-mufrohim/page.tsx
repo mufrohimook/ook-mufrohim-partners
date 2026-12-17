@@ -1,16 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { BreadcrumbJsonLd, JsonLd } from "@/components/json-ld";
+import { BreadcrumbJsonLd, JsonLd, WebPageJsonLd } from "@/components/json-ld";
 import { createMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = createMetadata({ title: "Ook Mufrohim, S.H., M.H. | OOK MUFROHIM", description: "Profil Ook Mufrohim, Managing Partner OOK MUFROHIM & PARTNERS, termasuk pendidikan hukum dan pendekatan pendampingannya." }, "/profesional/ook-mufrohim");
+export const metadata: Metadata = createMetadata({ title: "Ook Mufrohim, S.H., M.H. | OOK MUFROHIM", description: "Profil Ook Mufrohim, Managing Partner OOK MUFROHIM & PARTNERS, termasuk pendidikan hukum, bidang yang dibahas, dan pendekatan pendampingannya." }, "/profesional/ook-mufrohim");
 
 export default function ProfessionalProfilePage() {
   return <>
-    <BreadcrumbJsonLd items={[{ name: "Beranda", href: "/" }, { name: "Profesional", href: "/profesional/ook-mufrohim" }, { name: "Ook Mufrohim", href: "/profesional/ook-mufrohim" }]} />
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", "@id": `${SITE_URL}/profesional/ook-mufrohim#person`, name: "Ook Mufrohim, S.H., M.H.", jobTitle: "Managing Partner", worksFor: { "@id": `${SITE_URL}/#organization` }, alumniOf: [{ "@type": "CollegeOrUniversity", name: "Universitas Negeri Semarang" }, { "@type": "CollegeOrUniversity", name: "Universitas Diponegoro" }], url: `${SITE_URL}/profesional/ook-mufrohim`, knowsAbout: ["Litigasi", "Hukum korporasi", "Sengketa perbankan dan lelang", "Kepailitan dan PKPU", "Hukum keluarga"] }} />
+    <BreadcrumbJsonLd items={[{ name: "Beranda", href: "/" }, { name: "Tentang", href: "/tentang" }, { name: "Ook Mufrohim", href: "/profesional/ook-mufrohim" }]} />
+    <WebPageJsonLd type="ProfilePage" path="/profesional/ook-mufrohim" name={`Ook Mufrohim, S.H., M.H. | ${SITE_NAME}`} description="Profil Managing Partner OOK MUFROHIM & PARTNERS, pendidikan hukum, dan bidang yang dibahas." />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", "@id": `${SITE_URL}/profesional/ook-mufrohim#person`, name: "Ook Mufrohim, S.H., M.H.", jobTitle: "Managing Partner", description: "Managing Partner OOK MUFROHIM & PARTNERS, kantor hukum di Jakarta.", image: `${SITE_URL}/images/ook-mufrohim.png`, worksFor: { "@id": `${SITE_URL}/#organization` }, alumniOf: [{ "@type": "CollegeOrUniversity", name: "Universitas Negeri Semarang" }, { "@type": "CollegeOrUniversity", name: "Universitas Diponegoro" }], url: `${SITE_URL}/profesional/ook-mufrohim`, mainEntityOfPage: `${SITE_URL}/profesional/ook-mufrohim`, knowsAbout: ["Litigasi", "Hukum korporasi", "Sengketa perbankan dan lelang", "Kepailitan dan PKPU", "Hukum keluarga"] }} />
     <section className="page-hero"><div className="container"><p className="eyebrow">PROFIL PROFESIONAL</p><h1>Ook Mufrohim, <em>S.H., M.H.</em></h1><p>Managing Partner OOK MUFROHIM & PARTNERS, kantor hukum di Jakarta.</p></div></section>
     <section className="section"><div className="container detail-grid"><article className="prose">
       <h2>Profil</h2>
