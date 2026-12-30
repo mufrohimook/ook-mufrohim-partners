@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { MarkdownEditor } from "@/components/markdown-editor";
 import type { Insight, InsightStatus, SiteStat } from "@/lib/types";
 import { slugFromTitle } from "@/lib/validation";
@@ -117,11 +118,32 @@ export function InsightEditor({ email }: { email: string }) {
   }
 
   return <div className="admin-layout">
-    <aside className="admin-sidebar"><p className="eyebrow">OOK MUFROHIM</p><h1 style={{ font: "400 25px var(--serif)" }}>Insight Admin</h1><p>{email}</p><button className="button button--outline" onClick={() => { void fetch("/api/auth/logout", { method: "POST" }).then(() => router.replace("/admin/login")); }}>Keluar</button></aside>
-    <section className="admin-main"><div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}><div><p className="eyebrow">PENGELOLAAN KONTEN</p><h2 style={{ margin: 0, font: "400 34px var(--serif)" }}>Dashboard</h2></div><button className="button" onClick={() => { setSelected(null); setInsightStatus("draft"); setTab("insights"); }}>Insight baru</button></div>
-      <div className="filter-bar" style={{ marginTop: 24 }}><button className="button button--small" onClick={() => setTab("insights")}>Insight ({data.insights.length})</button><button className="button button--outline button--small" onClick={() => setTab("stats")}>Statistik ({data.stats.length})</button></div>
+    <aside className="admin-sidebar">
+      <div className="admin-brand">
+        <Image src="/logo-om-mark-light.png" alt="" width={72} height={72} priority />
+        <div><strong>OOK MUFROHIM</strong><span>WEBSITE ADMIN</span></div>
+      </div>
+      <a className="admin-site-link" href="/" target="_blank" rel="noreferrer">Lihat Website <span aria-hidden="true">↗</span></a>
+      <nav className="admin-nav" aria-label="Navigasi admin">
+        <div className="admin-nav-group">
+          <span className="admin-nav-static">Tim Profesional</span>
+          <span className="admin-nav-static">Pengalaman Terpilih</span>
+          <button type="button" className={tab === "insights" ? "is-active" : ""} onClick={() => setTab("insights")} aria-current={tab === "insights" ? "page" : undefined}>Insights</button>
+          <span className="admin-nav-static">Webinar</span>
+        </div>
+        <p className="admin-nav-label">KOMUNIKASI</p>
+        <div className="admin-nav-group"><span className="admin-nav-static">Pesan Konsultasi</span></div>
+        <p className="admin-nav-label">ASET &amp; VISIBILITAS</p>
+        <div className="admin-nav-group"><span className="admin-nav-static">Media</span><span className="admin-nav-static">SEO Website</span></div>
+        <p className="admin-nav-label">SISTEM</p>
+        <div className="admin-nav-group"><button type="button" className={tab === "stats" ? "is-active" : ""} onClick={() => setTab("stats")} aria-current={tab === "stats" ? "page" : undefined}>Pengaturan</button></div>
+      </nav>
+      <div className="admin-account"><strong>{email}</strong><span>SUPER ADMIN</span><button type="button" onClick={() => { void fetch("/api/auth/logout", { method: "POST" }).then(() => router.replace("/admin/login")); }}>Keluar</button></div>
+    </aside>
+    <section className="admin-main"><div className="admin-main-heading"><div><p className="eyebrow">PENGELOLAAN KONTEN</p><h2>{tab === "insights" ? "Insights" : "Pengaturan situs"}</h2></div><button className="button" onClick={() => { if (tab === "insights") { setSelected(null); setInsightStatus("draft"); } else { document.getElementById("new-stat-form")?.scrollIntoView({ behavior: "smooth", block: "center" }); } }}>{tab === "insights" ? "Insight baru" : "Tambah statistik"}</button></div>
+      <div className="filter-bar admin-tabs" aria-label="Panel admin"><button type="button" aria-pressed={tab === "insights"} className={`button button--small${tab === "insights" ? "" : " button--outline"}`} onClick={() => setTab("insights")}>Insight ({data.insights.length})</button><button type="button" aria-pressed={tab === "stats"} className={`button button--small${tab === "stats" ? "" : " button--outline"}`} onClick={() => setTab("stats")}>Statistik ({data.stats.length})</button></div>
       {message && <p className="status-message" role="status">{message}</p>}
-      {tab === "insights" ? <div className="detail-grid" style={{ gridTemplateColumns: "minmax(0,1fr) minmax(310px,.9fr)", gap: 24, marginTop: 20 }}>
+      {tab === "insights" ? <div className="detail-grid admin-content-grid admin-content-grid--insights">
         <div style={{ overflowX: "auto" }}><table className="admin-table"><thead><tr><th>Judul</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>{data.insights.map((post) => <tr key={post.id}><td>{post.title}<br /><small>{post.slug}</small></td><td>{post.status}</td><td><button className="text-link" onClick={() => { setSelected(post); setInsightStatus(post.status); document.getElementById("insight-form")?.scrollIntoView({ behavior: "smooth" }); }}>Edit</button> {post.status === "published" && <a className="text-link" href={`/insight/${post.slug}`} target="_blank" rel="noreferrer">Lihat</a>} <button className="text-link" onClick={() => void deleteInsight(post.id)}>Hapus</button></td></tr>)}</tbody></table></div>
       <form key={selected?.id || "new"} id="insight-form" className="admin-card" style={{ width: "100%", padding: 22 }} noValidate onSubmit={(event) => {
         event.preventDefault();
@@ -169,7 +191,7 @@ export function InsightEditor({ email }: { email: string }) {
             <button className="button form-field--full" disabled={busy || uploading}>{uploading ? "Mengunggah gambar…" : busy ? "Menyimpan…" : insightStatus === "published" ? "Terbitkan ke situs publik" : "Simpan sebagai draf"}</button>
           </div>
         </form>
-      </div> : <section style={{ marginTop: 20 }}><p>Angka hanya tampil di website setelah ditinjau dan ditandai publik.</p><div className="detail-grid" style={{ gridTemplateColumns: "minmax(0,1fr) minmax(310px,.8fr)", gap: 24 }}><div style={{ overflowX: "auto" }}><table className="admin-table"><thead><tr><th>Label</th><th>Nilai</th><th>Publik</th><th /></tr></thead><tbody>{data.stats.map((stat) => <tr key={stat.id}><td><input className="input" defaultValue={stat.label} id={`stat-label-${stat.id}`} /></td><td><input className="input" defaultValue={stat.value} id={`stat-value-${stat.id}`} /></td><td><input type="checkbox" defaultChecked={stat.is_public} id={`stat-public-${stat.id}`} /></td><td><button className="text-link" onClick={() => void updateStat(stat)}>Simpan</button> <button className="text-link" onClick={async () => { if (!window.confirm("Hapus data statistik ini?")) return; await fetch(`/api/admin/stats/${stat.id}`, { method: "DELETE" }); await refresh(); }}>Hapus</button></td></tr>)}</tbody></table></div><form className="admin-card" style={{ width: "100%", padding: 22 }} onSubmit={(event) => { event.preventDefault(); void saveStat(event.currentTarget); }}><h2 style={{ marginTop: 0, font: "400 25px var(--serif)" }}>Tambah statistik</h2><label className="form-field">Label<input className="input" name="label" required maxLength={80} /></label><label className="form-field">Nilai<input className="input" name="value" required maxLength={30} /></label><label className="form-field">Urutan<input className="input" type="number" name="sort_order" min="0" defaultValue="0" /></label><label className="form-field" style={{ display: "flex", alignItems: "center" }}><input type="checkbox" name="is_public" /> Tampilkan di website</label><button className="button" disabled={busy}>Simpan statistik</button></form></div></section>}
+      </div> : <section className="admin-settings"><p>Angka hanya tampil di website setelah ditinjau dan ditandai publik.</p><div className="detail-grid admin-content-grid admin-content-grid--stats"><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Label</th><th>Nilai</th><th>Publik</th><th /></tr></thead><tbody>{data.stats.map((stat) => <tr key={stat.id}><td><input className="input" defaultValue={stat.label} id={`stat-label-${stat.id}`} /></td><td><input className="input" defaultValue={stat.value} id={`stat-value-${stat.id}`} /></td><td><input type="checkbox" defaultChecked={stat.is_public} id={`stat-public-${stat.id}`} /></td><td><button className="text-link" onClick={() => void updateStat(stat)}>Simpan</button> <button className="text-link" onClick={async () => { if (!window.confirm("Hapus data statistik ini?")) return; await fetch(`/api/admin/stats/${stat.id}`, { method: "DELETE" }); await refresh(); }}>Hapus</button></td></tr>)}</tbody></table></div><form id="new-stat-form" className="admin-card" style={{ width: "100%", padding: 22 }} onSubmit={(event) => { event.preventDefault(); void saveStat(event.currentTarget); }}><h2 style={{ marginTop: 0, font: "400 25px var(--serif)" }}>Tambah statistik</h2><label className="form-field">Label<input className="input" name="label" required maxLength={80} /></label><label className="form-field">Nilai<input className="input" name="value" required maxLength={30} /></label><label className="form-field">Urutan<input className="input" type="number" name="sort_order" min="0" defaultValue="0" /></label><label className="form-field" style={{ display: "flex", alignItems: "center" }}><input type="checkbox" name="is_public" /> Tampilkan di website</label><button className="button" disabled={busy}>Simpan statistik</button></form></div></section>}
     </section>
   </div>;
 }
