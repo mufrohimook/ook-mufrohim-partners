@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { AdminAccountSetupForm } from "@/components/admin-account-setup-form";
-import { isSupabaseConfigured } from "@/lib/supabase/server";
+import { createSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -9,10 +10,21 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
 };
 
-export default function AdminSetupPage() {
-  if (!isSupabaseConfigured) {
-    return <section className="admin-shell"><div className="admin-card"><p className="eyebrow">PANEL ADMIN</p><h1>Aktivasi belum tersedia</h1><p>Konfigurasi akun belum aktif. Silakan hubungi pengelola situs.</p><Link className="text-link" href="/">Kembali ke website</Link></div></section>;
-  }
+export default async function AdminSetupPage() {
+  if (!isSupabaseConfigured) redirect("/admin/login?error=unavailable");
+
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) redirect("/admin/login?error=unavailable");
+
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user || !user.invited_at) redirect("/admin/login?error=invite");
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .maybeSingle();
+  if (profileError || profile?.role !== "admin") redirect("/admin/login?error=forbidden");
 
   return (
     <section className="admin-shell">

@@ -1,5 +1,31 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import type { Database } from "@/lib/supabase/database.types";
+
+export async function getAdminRequestState(request: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) return { configured: false, user: null, isAdmin: false };
+
+  try {
+    const supabase = createServerClient<Database>(url, anonKey, {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: () => undefined,
+      },
+    });
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError || !user) return { configured: true, user: null, isAdmin: false };
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+    return { configured: true, user, isAdmin: !profileError && profile?.role === "admin" };
+  } catch {
+    return { configured: true, user: null, isAdmin: false };
+  }
+}
 
 export async function updateSupabaseSession(request: NextRequest) {
   let response = NextResponse.next({ request });

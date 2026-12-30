@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { updateSupabaseSession } from "@/lib/supabase/proxy";
+import { getAdminRequestState, updateSupabaseSession } from "@/lib/supabase/proxy";
 
 function makeCsp(nonce: string) {
   const script = process.env.NODE_ENV === "development" ? "'self' 'unsafe-eval'" : "'self'";
@@ -65,6 +65,23 @@ export async function proxy(request: NextRequest) {
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = makeCsp(nonce);
+  const pathname = request.nextUrl.pathname;
+  const isAdminPage = pathname === "/admin" || (pathname.startsWith("/admin/") && pathname !== "/admin/login");
+  if (isAdminPage) {
+    const access = await getAdminRequestState(request);
+    let destination = "";
+    if (!access.configured) destination = "/admin/login?error=unavailable";
+    else if (!access.user) destination = "/admin/login?error=invite";
+    else if (!access.isAdmin) destination = "/admin/login?error=forbidden";
+    else if (pathname === "/admin/setup" && !access.user.invited_at) destination = "/admin/login?error=invite";
+    if (destination) {
+      const denied = NextResponse.redirect(new URL(destination, request.url), 307);
+      denied.headers.set("Cache-Control", "private, no-store, max-age=0");
+      denied.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      denied.headers.set("Content-Security-Policy", csp);
+      return denied;
+    }
+  }
   if (request.method === "GET" && (await isMissingInsight(request.nextUrl.pathname))) {
     const notFoundUrl = request.nextUrl.clone();
     notFoundUrl.pathname = "/__halaman-tidak-ditemukan";

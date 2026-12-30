@@ -10,8 +10,8 @@
 
 1. Buat project Supabase di akun kantor.
 2. Jalankan file `supabase/migrations/202612080001_initial_insights_and_contact.sql` di SQL Editor atau dengan Supabase CLI.
-3. Buat satu pengguna admin melalui Authentication → Users dengan email kantor. Nonaktifkan pendaftaran publik.
-4. Salin UUID pengguna, lalu jalankan SQL berikut dengan UUID akun yang baru dibuat:
+3. Nonaktifkan pendaftaran publik dan kirim undangan melalui Authentication → Users ke alamat email kantor.
+4. Sebelum penerima membuka undangan, salin UUID pengguna dan jalankan SQL berikut untuk memberinya role admin melalui tabel `profiles` yang dilindungi RLS:
 
    ```sql
    insert into public.profiles (id, role)
@@ -19,7 +19,8 @@
    on conflict (id) do update set role = 'admin';
    ```
 
-5. Pastikan tabel `insights`, `profiles`, `site_stats`, `consultation_requests` dan bucket `insight-covers` tersedia. Jangan unggah dokumen perkara/klien ke bucket publik.
+5. Di Authentication → Email Templates → Invite User, gunakan isi `supabase/templates/invite.html`. URL `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}` membuka halaman konfirmasi; token ditukar lewat POST `verifyOtp` dan sesi disimpan dalam cookie server.
+6. Pastikan tabel `insights`, `profiles`, `site_stats`, `consultation_requests` dan bucket `insight-covers` tersedia. Jangan unggah dokumen perkara/klien ke bucket publik.
 
 ## 2. Environment variables di Vercel
 
@@ -35,7 +36,7 @@ Di Project → Settings → Environment Variables, tambahkan ke Preview terlebih
 | `TURNSTILE_SECRET_KEY` | Secret Turnstile; hanya server |
 | `CONTACT_FORM_ENABLED` | Biarkan `false` sampai kebijakan privasi dan pemrosesan data disetujui; lalu isi `true` |
 
-`SUPABASE_SERVICE_ROLE_KEY` tidak boleh menggunakan awalan `NEXT_PUBLIC_`. Buat ulang deployment Preview setelah mengubah variabel. Admin hanya aktif ketika URL dan anon key tersedia dan akun telah memiliki role `admin`; jika belum, `/admin` menampilkan pesan nonaktif.
+`SUPABASE_SERVICE_ROLE_KEY` tidak boleh menggunakan awalan `NEXT_PUBLIC_`. Buat ulang deployment Preview setelah mengubah variabel. Halaman admin dan API menolak akses jika konfigurasi Supabase tidak tersedia. Setup undangan memanggil `auth.getUser()` dan memeriksa role `admin` dari tabel `profiles`; halaman login tetap publik.
 
 ## 3. Uji lokal
 
@@ -51,7 +52,7 @@ Untuk Preview yang menguji login/CRUD, isi `.env.local` dari Secret Manager kant
 
 ## 4. Preview dan pemeriksaan
 
-Push branch kerja ke repository GitHub yang terhubung ke Vercel. Vercel membuat Preview untuk branch non-produksi. Uji responsive 375 px, tablet, desktop, canonical, schema, URL redirect, form, dan RLS. Dengan environment Supabase kosong, halaman publik tetap dibangun, formulir tidak aktif, dan `/admin` menunjukkan pesan nonaktif.
+Push branch kerja ke repository GitHub yang terhubung ke Vercel. Vercel membuat Preview untuk branch non-produksi. Uji responsive 375 px, tablet, desktop, canonical, schema, URL redirect, form, dan RLS. Dengan environment Supabase kosong, halaman publik tetap dibangun, formulir tidak aktif, `/admin` dialihkan ke login publik tanpa form, dan API admin menolak permintaan.
 
 Jangan mempromosikan Preview ke Production sampai pengelola mengonfirmasi bahwa kunci sudah diisi langsung di Vercel dan seluruh pemeriksaan Preview lulus. Untuk Production, isi environment Production secara terpisah, deploy ulang branch produksi, lalu uji lagi URL lama, sitemap, robots, login, CRUD, upload, dan pengiriman form.
 
