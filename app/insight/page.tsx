@@ -3,17 +3,17 @@ import type { Metadata } from "next";
 import { BreadcrumbJsonLd, ItemListJsonLd, WebPageJsonLd } from "@/components/json-ld";
 import { InsightBrowser } from "@/components/insight-browser";
 import { metadata } from "@/lib/seo";
-import { getPublishedInsights } from "@/lib/insights";
+import { getPublishedInsightsResult } from "@/lib/insights";
 import { pageSeo } from "@/lib/site";
 
 export const revalidate = 60;
 export const generateMetadata = (): Metadata => metadata.insight;
 
 async function InsightContent() {
-  const posts = await getPublishedInsights(1000);
+  const { posts, unavailable } = await getPublishedInsightsResult(1000);
   return <>
     {posts.length > 0 && <ItemListJsonLd path="/insight" name="Artikel Insight Hukum" items={posts.map((post) => ({ name: post.title, href: `/insight/${post.slug}` }))} />}
-    <InsightBrowser posts={posts} />
+    <InsightBrowser posts={posts} unavailable={unavailable} />
   </>;
 }
 

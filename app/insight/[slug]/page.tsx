@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd, JsonLd } from "@/components/json-ld";
 import { MarkdownContent } from "@/components/markdown-content";
 import { CoverImage } from "@/components/cover-image";
 import { ReadingProgress } from "@/components/reading-progress";
-import { getPublishedInsight } from "@/lib/insights";
+import { getPublishedInsightResult } from "@/lib/insights";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +14,10 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPublishedInsight(slug);
-  if (!post) return { title: "Insight tidak ditemukan | OOK MUFROHIM & PARTNERS", robots: { index: false, follow: false, nocache: true } };
+  const result = await getPublishedInsightResult(slug);
+  if (result.status === "not-found") return { title: "Insight tidak ditemukan | OOK MUFROHIM & PARTNERS", robots: { index: false, follow: false, nocache: true } };
+  if (result.status === "unavailable") return { title: "Insight belum dapat dimuat | OOK MUFROHIM & PARTNERS", robots: { index: false, follow: true, nocache: true } };
+  const post = result.post;
   const title = post.meta_title || `${post.title} | ${SITE_NAME}`;
   const description = post.meta_description || post.summary;
   const url = `${SITE_URL}/insight/${post.slug}`;
@@ -25,8 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function InsightDetailPage({ params }: Props) {
   const { slug } = await params;
-  const post = await getPublishedInsight(slug);
-  if (!post) notFound();
+  const result = await getPublishedInsightResult(slug);
+  if (result.status === "not-found") notFound();
+  if (result.status === "unavailable") return <section className="page-hero"><div className="container"><p className="eyebrow">INSIGHT HUKUM</p><h1>Insight belum dapat dimuat.</h1><p>Konten belum bisa diambil saat ini. Silakan coba lagi nanti.</p><Link className="text-link" href="/insight"><ArrowLeft size={16} /> Kembali ke Insight</Link></div></section>;
+  const post = result.post;
   const canonical = `${SITE_URL}/insight/${post.slug}`;
   return <>
     <BreadcrumbJsonLd items={[{ name: "Beranda", href: "/" }, { name: "Insight", href: "/insight" }, { name: post.title, href: `/insight/${post.slug}` }]} />
