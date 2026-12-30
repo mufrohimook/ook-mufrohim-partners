@@ -105,6 +105,8 @@ for (const [file, page] of Object.entries(config.pages ?? {})) {
     .replace(/href="\/index\.html""/gi, 'href="/index.html"')
     .replace(/<script src="script\.js"><\/script>/g, '<script src="script.js" defer></script>')
     .replace('<input id="name" name="name" required autocomplete="name">', '<input id="name" name="name" type="text" required autocomplete="name">');
-  if (updated !== original) await writeFile(fullPath, updated);
+  const withInsightNav = /href=["']insight\.html["']/.test(updated) ? updated : updated.replace(/(<a(?: class="[^"]*")? href="artikel\.html">Artikel<\/a>)/, '<a href="insight.html">Insight</a>$1');
+  const withLogo = withInsightNav.replace('<span class="mark">OMP</span>', '<img class="brand-mark" src="assets/omp-mark.svg" alt="">');
+  if (withLogo !== original) await writeFile(fullPath, withLogo);
 }
 console.log(`Applied SEO head metadata to ${Object.keys(config.pages ?? {}).length} configured pages.`);
