@@ -298,6 +298,14 @@ body:has(.admin-layout) .whatsapp-float { display: none; }
 .admin-workspace-empty { width: 100%; color: var(--muted); }
 .admin-workspace-search { display: grid; gap: 7px; width: min(460px, 100%); color: var(--muted); font-size: 12px; }
 .admin-workspace-pagination { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 16px 0 4px; color: var(--muted); font-size: 12px; }
+.admin-dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 22px; }
+.admin-dashboard-cards .admin-card { display: grid; gap: 10px; width: 100%; padding: 20px; }
+.admin-dashboard-cards span, .admin-dashboard-recent article span, .admin-dashboard-recent article time { color: var(--muted); font-size: 12px; }
+.admin-dashboard-cards strong { color: var(--fg); font: 500 34px var(--serif); }
+.admin-dashboard-recent { width: 100%; margin-top: 20px; padding: 22px; }
+.admin-dashboard-recent h2 { margin: 0 0 12px; color: var(--fg); font: 400 25px var(--serif); }
+.admin-dashboard-recent article { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(150px, 1fr) auto; gap: 12px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .admin-dashboard-recent article { grid-template-columns: 1fr; gap: 5px; } }
 .admin-message-preview { margin: 0 0 20px; padding: 16px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); white-space: pre-wrap; }
 @media (max-width: 640px) { .admin-main { padding: 22px 16px; } .admin-workspace-row { display: grid; } .admin-workspace-list { padding-inline: 16px; } }
 .admin-tabs { margin-top: 24px; }
