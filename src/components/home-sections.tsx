@@ -188,6 +188,7 @@ export async function HomeContact() {
             <p><Clock3 size={16} aria-hidden="true" />{settings.hours || firmProfile.hours}</p>
             <p><Mail size={16} aria-hidden="true" /><a href={`mailto:${email}`}>{email}</a></p>
             <p><span aria-hidden="true">◉</span><a href={`https://wa.me/${whatsappHref}`}>WhatsApp: {whatsapp}</a></p>
+            {(["instagram", "linkedin", "facebook"] as const).some((key) => settings[key]) && <p className="contact-socials">{(["instagram", "linkedin", "facebook"] as const).map((key) => settings[key] ? <a key={key} href={settings[key]} target="_blank" rel="noreferrer">{key === "instagram" ? "Instagram" : key === "linkedin" ? "LinkedIn" : "Facebook"}</a> : null)}</p>}
           </aside>
         </div>
       </div>

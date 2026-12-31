@@ -35,6 +35,10 @@ function clean(kind: Kind, input: unknown) {
   if (kind === "webinar" && (!result.starts_at || !result.speaker || Number.isNaN(Date.parse(String(result.starts_at))))) return null;
   if (kind === "seo" && (!result.page_key || !result.title || !result.description)) return null;
   if (kind === "settings" && (!result.setting_key || !result.setting_value)) return null;
+  if (kind === "settings" && !["name", "tagline", "email", "whatsapp", "whatsapp_href", "address_primary", "address_secondary", "city", "hours", "instagram", "linkedin", "facebook"].includes(String(result.setting_key))) return null;
+  if (kind === "settings" && ["instagram", "linkedin", "facebook"].includes(String(result.setting_key)) && result.setting_value) {
+    try { if (new URL(String(result.setting_value)).protocol !== "https:") return null; } catch { return null; }
+  }
   for (const key of ["image_url", "poster_url", "registration_url", "og_image"]) {
     if (typeof result[key] === "string" && result[key]) {
       try {
