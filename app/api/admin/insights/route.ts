@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentAdmin } from "@/lib/supabase/server";
 import { insightSchema } from "@/lib/validation";
+import { revalidatePublicContent } from "@/lib/revalidate-public";
 
 export async function GET() {
   const { supabase, isAdmin } = await getCurrentAdmin();
@@ -19,5 +20,6 @@ export async function POST(request: NextRequest) {
   if (!input.success) return NextResponse.json({ message: "Periksa kembali judul, ringkasan, isi, dan metadata." }, { status: 400 });
   const { data, error } = await supabase.from("insights").insert({ ...input.data, author: input.data.author ?? null }).select().single();
   if (error) return NextResponse.json({ message: error.code === "23505" ? "Slug sudah digunakan." : "Insight belum dapat disimpan." }, { status: error.code === "23505" ? 409 : 400 });
+  revalidatePublicContent();
   return NextResponse.json(data, { status: 201, headers: { "Cache-Control": "private, no-store" } });
 }

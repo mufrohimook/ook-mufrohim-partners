@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getPublishedInsights } from "@/lib/insights";
 import { SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 180;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = ["/", "/tentang", "/bidang-praktik", "/bidang-praktik/litigasi", "/bidang-praktik/corporate", "/bidang-praktik/debt-recovery", "/bidang-praktik/employment", "/bidang-praktik/intellectual-property", "/bidang-praktik/corporate-retainer", "/bidang-praktik/kredit-macet", "/bidang-praktik/lelang", "/bidang-praktik/perceraian-hukum-keluarga", "/glosarium", "/faq", "/profesional/ook-mufrohim", "/insight", "/webinar", "/kontak", "/kebijakan-privasi"];

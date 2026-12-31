@@ -11,8 +11,9 @@ import {
   Scale,
   ShieldCheck,
 } from "lucide-react";
-import type { Insight } from "@/lib/types";
+import type { InsightPreview } from "@/lib/types";
 import { Reveal } from "@/components/reveal";
+import { HomeIcon } from "@/components/home-icon";
 import { ScalesOrnament } from "@/components/scales-ornament";
 import { consultationSteps, faqItems, firmProfile, homePractices, principles } from "@/content/site";
 import { getPublishedExperiences, getPublishedProfessionals, getPublicSettings } from "@/lib/public-workspace";
@@ -58,7 +59,7 @@ export function HomeAbout() {
           </Reveal>
         </div>
         <div className="principle-grid">
-          {principles.map(({ title, description, icon: Icon }) => <Reveal className="principle-card" key={title}><Icon aria-hidden="true" /><h3>{title}</h3><p>{description}</p></Reveal>)}
+        {principles.map(({ title, description, icon }) => <Reveal className="principle-card" key={title}><HomeIcon icon={icon} /><h3>{title}</h3><p>{description}</p></Reveal>)}
         </div>
         <blockquote className="quote-panel">Klien berhak memahami pilihan, risiko, dan batasan dari setiap langkah hukum.</blockquote>
       </div>
@@ -72,11 +73,11 @@ export function HomePractices() {
       <div className="container">
         <Reveal className="section-heading"><p className="eyebrow">02 · BIDANG PRAKTIK</p><h2 id="practice-heading">Pendampingan pada perkara dan kebutuhan usaha.</h2><p>Ruang lingkup awal akan disesuaikan setelah konteks, dokumen, dan tujuan Anda dipahami.</p></Reveal>
         <div className="service-grid">
-          {homePractices.map(({ title, description, icon: Icon, scope, documents }, index) => (
+          {homePractices.map(({ title, description, icon, scope, documents }, index) => (
             <Reveal className="service-card-wrap" delay={index * 0.04} key={title}>
               <details className="service-card practice-disclosure">
                 <summary className="practice-summary">
-                  <span className="service-icon"><Icon size={22} strokeWidth={1.5} aria-hidden="true" /></span>
+                  <span className="service-icon"><HomeIcon icon={icon} size={22} strokeWidth={1.5} /></span>
                   <span className="eyebrow">0{index + 1}</span>
                   <span className="practice-card-title">{title}</span>
                   <span className="practice-card-description">{description}</span>
@@ -140,7 +141,7 @@ export async function HomeProfessionals() {
   );
 }
 
-export function HomeInsights({ insights }: { insights: Insight[] }) {
+export function HomeInsights({ insights }: { insights: InsightPreview[] }) {
   return (
     <section className="section section--cream" id="insight" aria-labelledby="insight-heading">
       <div className="container">

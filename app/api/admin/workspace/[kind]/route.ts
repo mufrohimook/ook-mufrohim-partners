@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentAdmin } from "@/lib/supabase/server";
+import { revalidatePublicContent } from "@/lib/revalidate-public";
 
 const fields = {
   team: ["slug", "full_name", "title", "bio", "education", "expertise", "image_url", "status", "sort_order"],
@@ -77,6 +78,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (!input) return NextResponse.json({ message: "Data tidak valid." }, { status: 400 });
   const { data, error } = await ctx.supabase.from(tables[ctx.kind]).insert(input as never).select().single();
   if (error) return NextResponse.json({ message: error.code === "23505" ? "Slug atau kunci sudah digunakan." : "Data belum dapat disimpan." }, { status: error.code === "23505" ? 409 : 400 });
+  revalidatePublicContent();
   return NextResponse.json(data, { status: 201, headers: { "Cache-Control": "private, no-store" } });
 }
 
@@ -94,6 +96,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   const { data, error } = await update.eq(key, id).select().maybeSingle();
   if (error) return NextResponse.json({ message: "Data belum dapat diperbarui." }, { status: 400 });
   if (!data) return NextResponse.json({ message: "Data tidak ditemukan." }, { status: 404 });
+  if (ctx.kind !== "messages") revalidatePublicContent();
   return NextResponse.json(data, { headers: { "Cache-Control": "private, no-store" } });
 }
 
@@ -106,5 +109,6 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
   if (!id) return NextResponse.json({ message: "ID wajib diisi." }, { status: 400 });
   const { error } = await ctx.supabase.from(tables[ctx.kind]).delete().eq("id", id);
   if (error) return NextResponse.json({ message: "Data belum dapat dihapus." }, { status: 400 });
+  if (ctx.kind !== "messages") revalidatePublicContent();
   return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "private, no-store" } });
 }

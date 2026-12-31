@@ -3,7 +3,6 @@ import { DM_Sans, Lora } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { OrganizationJsonLd } from "@/components/json-ld";
-import { PageTransition } from "@/components/page-transition";
 import { ScrollTopButton } from "@/components/scroll-top-button";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -38,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ScrollProgress />
         <OrganizationJsonLd />
         <SiteHeader />
-        <main id="main"><PageTransition>{children}</PageTransition></main>
+        <main id="main">{children}</main>
         <SiteFooter />
         <ScrollTopButton />
         {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && <WhatsAppButton number={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER} />}

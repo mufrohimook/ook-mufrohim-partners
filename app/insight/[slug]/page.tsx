@@ -6,10 +6,13 @@ import { BreadcrumbJsonLd, JsonLd } from "@/components/json-ld";
 import { MarkdownContent } from "@/components/markdown-content";
 import { CoverImage } from "@/components/cover-image";
 import { ReadingProgress } from "@/components/reading-progress";
-import { getPublishedInsightResult } from "@/lib/insights";
+import { getPublishedInsightResult, getPublishedInsights } from "@/lib/insights";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 180;
+export async function generateStaticParams() {
+  return (await getPublishedInsights(1000)).map((post) => ({ slug: post.slug }));
+}
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

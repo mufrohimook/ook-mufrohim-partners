@@ -3,7 +3,7 @@ import Image from "next/image";
 import { getPublishedWebinars } from "@/lib/public-workspace";
 import { SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 180;
 export const metadata: Metadata = {
   title: "Webinar Hukum | OOK MUFROHIM & PARTNERS",
   description: "Jadwal webinar hukum dan pendaftaran dari OOK MUFROHIM & PARTNERS.",

@@ -17,7 +17,7 @@ import {
 } from "@/components/home-sections";
 
 export const generateMetadata = () => getPageMetadata("home", metadata.home);
-export const dynamic = "force-dynamic";
+export const revalidate = 180;
 
 export default async function HomePage() {
   const recentInsights = await getPublishedInsights(3);

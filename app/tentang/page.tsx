@@ -8,7 +8,7 @@ import { firmProfile, principles } from "@/content/site";
 import { practiceAreas } from "@/lib/site";
 
 export const generateMetadata = () => getPageMetadata("about", metadata.about);
-export const dynamic = "force-dynamic";
+export const revalidate = 180;
 
 export default function AboutPage() {
   return (

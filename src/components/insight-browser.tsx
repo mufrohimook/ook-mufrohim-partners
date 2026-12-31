@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { Search, ArrowRight } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { Insight } from "@/lib/types";
+import type { InsightPreview } from "@/lib/types";
 import { CoverImage } from "@/components/cover-image";
 
 const PAGE_SIZE = 9;
 
-export function InsightBrowser({ posts, unavailable = false }: { posts: Insight[]; unavailable?: boolean }) {
+export function InsightBrowser({ posts, unavailable = false }: { posts: InsightPreview[]; unavailable?: boolean }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Semua kategori");
   const [page, setPage] = useState(1);

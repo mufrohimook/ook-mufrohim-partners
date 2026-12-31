@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { getPublishedProfessional } from "@/lib/public-workspace";
 
 const fallbackMetadata: Metadata = createMetadata({ title: "Ook Mufrohim, S.H., M.H. | OOK MUFROHIM", description: "Profil Ook Mufrohim, Managing Partner OOK MUFROHIM & PARTNERS, termasuk pendidikan hukum, bidang yang dibahas, dan pendekatan pendampingannya." }, "/profesional/ook-mufrohim");
-export const dynamic = "force-dynamic";
+export const revalidate = 180;
 export async function generateMetadata(): Promise<Metadata> {
   const person = await getPublishedProfessional("ook-mufrohim");
   return person ? createMetadata({ title: `${person.full_name} | OOK MUFROHIM`, description: person.bio.slice(0, 155) }, "/profesional/ook-mufrohim") : fallbackMetadata;

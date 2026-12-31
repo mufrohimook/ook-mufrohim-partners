@@ -1,15 +1,17 @@
 import { createPublicSupabaseClient } from "@/lib/supabase/server";
-import type { Insight, SiteStat } from "@/lib/types";
+import { unstable_cache } from "next/cache";
+import { cache } from "react";
+import type { Insight, InsightPreview, SiteStat } from "@/lib/types";
 
-export type PublishedInsightsResult = { posts: Insight[]; unavailable: boolean };
+export type PublishedInsightsResult = { posts: InsightPreview[]; unavailable: boolean };
 
-export async function getPublishedInsightsResult(limit = 50): Promise<PublishedInsightsResult> {
+async function loadPublishedInsights(limit = 50): Promise<PublishedInsightsResult> {
   try {
     const supabase = createPublicSupabaseClient();
     if (!supabase) return { posts: [], unavailable: true };
     const { data, error } = await supabase
       .from("insights")
-      .select("*")
+      .select("id,slug,title,summary,category,cover_image,published_at,updated_at")
       .eq("status", "published")
       .lte("published_at", new Date().toISOString())
       .order("published_at", { ascending: false })
@@ -26,7 +28,7 @@ export type PublishedInsightResult =
   | { status: "not-found" }
   | { status: "unavailable" };
 
-export async function getPublishedInsightResult(slug: string): Promise<PublishedInsightResult> {
+async function loadPublishedInsight(slug: string): Promise<PublishedInsightResult> {
   try {
     const supabase = createPublicSupabaseClient();
     if (!supabase) return { status: "unavailable" };
@@ -44,7 +46,27 @@ export async function getPublishedInsightResult(slug: string): Promise<Published
   }
 }
 
-export async function getPublishedInsights(limit = 50): Promise<Insight[]> {
+const cachedList = unstable_cache(async (limit: number) => {
+  const result = await loadPublishedInsights(limit);
+  if (result.unavailable) throw new Error("Published insights unavailable");
+  return result;
+}, ["published-insight-list"], { revalidate: 180, tags: ["public-content"] });
+
+const cachedDetail = unstable_cache(async (slug: string) => {
+  const result = await loadPublishedInsight(slug);
+  if (result.status === "unavailable") throw new Error("Published insight unavailable");
+  return result;
+}, ["published-insight-detail"], { revalidate: 180, tags: ["public-content"] });
+
+export async function getPublishedInsightsResult(limit = 50): Promise<PublishedInsightsResult> {
+  try { return await cachedList(limit); } catch { return { posts: [], unavailable: true }; }
+}
+
+export const getPublishedInsightResult = cache(async (slug: string): Promise<PublishedInsightResult> => {
+  try { return await cachedDetail(slug); } catch { return { status: "unavailable" }; }
+});
+
+export async function getPublishedInsights(limit = 50): Promise<InsightPreview[]> {
   return (await getPublishedInsightsResult(limit)).posts;
 }
 

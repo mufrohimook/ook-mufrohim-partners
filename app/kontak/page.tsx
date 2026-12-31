@@ -9,7 +9,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { runtimeEnv } from "@/lib/env";
 
 export const generateMetadata = () => getPageMetadata("contact", metadata.contact);
-export const dynamic = "force-dynamic";
+export const revalidate = 180;
 
 export default async function ContactPage() {
   const settings = await getPublicSettings();

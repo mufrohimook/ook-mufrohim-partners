@@ -18,3 +18,4 @@ export type Insight = {
 };
 
 export type SiteStat = { id: string; label: string; value: string; sort_order: number; is_public: boolean };
+export type InsightPreview = Pick<Insight, "id" | "slug" | "title" | "summary" | "category" | "cover_image" | "published_at" | "updated_at">;

@@ -7,9 +7,8 @@ import { getPageMetadata } from "@/lib/public-workspace";
 import { getPublishedInsightsResult } from "@/lib/insights";
 import { pageSeo } from "@/lib/site";
 
-export const revalidate = 60;
 export const generateMetadata = (): Promise<Metadata> => getPageMetadata("insight", metadata.insight);
-export const dynamic = "force-dynamic";
+export const revalidate = 180;
 
 async function InsightContent() {
   const { posts, unavailable } = await getPublishedInsightsResult(1000);
