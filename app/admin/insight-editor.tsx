@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
@@ -61,6 +61,9 @@ export function InsightEditor({ email }: { email: string }) {
   const [activeMenu, setActiveMenu] = useState<AdminMenuId>("insights");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [insightStatus, setInsightStatus] = useState<InsightStatus>("draft");
+  const [dataLoading, setDataLoading] = useState(true);
+  const [dataError, setDataError] = useState("");
+  const [newMessageCount, setNewMessageCount] = useState<number | null>(null);
   const activeMenuLabel = adminMenuGroups.flatMap((group) => group.items).find((item) => item.id === activeMenu)?.label || "Insights";
 
   useEffect(() => {
@@ -77,23 +80,44 @@ export function InsightEditor({ email }: { email: string }) {
     };
   }, [sidebarOpen]);
 
-  async function refresh() {
-    const [insightResponse, statResponse] = await Promise.all([fetch("/api/admin/insights", { cache: "no-store" }), fetch("/api/admin/stats", { cache: "no-store" })]);
-    if (insightResponse.ok && statResponse.ok) setData({ insights: await insightResponse.json() as Insight[], stats: await statResponse.json() as SiteStat[] });
-  }
-
+  const refresh = useCallback(async () => {
+    try {
+      const [insightResponse, statResponse] = await Promise.all([fetch("/api/admin/insights", { cache: "no-store" }), fetch("/api/admin/stats", { cache: "no-store" })]);
+      if (!insightResponse.ok || !statResponse.ok) throw new Error("Data Insights belum dapat dimuat.");
+      const [insights, stats] = await Promise.all([insightResponse.json(), statResponse.json()]) as [Insight[], SiteStat[]];
+      setData({ insights, stats });
+    } catch (error) {
+      setDataError(error instanceof Error ? error.message : "Koneksi data Insights gagal.");
+    } finally { setDataLoading(false); }
+  }, []);
   useEffect(() => {
     let active = true;
-    Promise.all([
-      fetch("/api/admin/insights", { cache: "no-store" }),
-      fetch("/api/admin/stats", { cache: "no-store" }),
-    ]).then(async ([insightResponse, statResponse]) => {
-      if (!active || !insightResponse.ok || !statResponse.ok) return;
-      const [insights, stats] = await Promise.all([insightResponse.json(), statResponse.json()]) as [Insight[], SiteStat[]];
-      if (active) setData({ insights, stats });
-    }).catch(() => undefined);
+    Promise.all([fetch("/api/admin/insights", { cache: "no-store" }), fetch("/api/admin/stats", { cache: "no-store" })])
+      .then(async ([insightResponse, statResponse]) => {
+        if (!insightResponse.ok || !statResponse.ok) throw new Error("Data Insights belum dapat dimuat.");
+        const [insights, stats] = await Promise.all([insightResponse.json(), statResponse.json()]) as [Insight[], SiteStat[]];
+        if (active) setData({ insights, stats });
+      }).catch((error: unknown) => { if (active) setDataError(error instanceof Error ? error.message : "Koneksi data Insights gagal."); })
+      .finally(() => { if (active) setDataLoading(false); });
     return () => { active = false; };
   }, []);
+  const refreshNewMessageCount = useCallback(async () => {
+    try {
+      const response = await fetch("/api/admin/dashboard", { cache: "no-store" });
+      if (!response.ok) return;
+      const result = await response.json() as { counts?: { newMessages?: number } };
+      if (typeof result.counts?.newMessages === "number") setNewMessageCount(result.counts.newMessages);
+    } catch { /* Keep the badge hidden when its count is unavailable. */ }
+  }, []);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/dashboard", { cache: "no-store" }).then(async (response) => {
+      if (!response.ok) return;
+      const result = await response.json() as { counts?: { newMessages?: number } };
+      if (active && typeof result.counts?.newMessages === "number") setNewMessageCount(result.counts.newMessages);
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [activeMenu]);
 
   async function saveInsight(form: HTMLFormElement) {
     setBusy(true); setMessage("");
@@ -101,9 +125,7 @@ export function InsightEditor({ email }: { email: string }) {
       const payload = Object.fromEntries(new FormData(form).entries());
       const status = payload.status === "published" ? "published" : "draft";
       const enteredDate = payload.published_at ? new Date(String(payload.published_at)) : null;
-      const publishedAt = enteredDate && !Number.isNaN(enteredDate.getTime())
-        ? enteredDate.toISOString()
-        : status === "published" ? new Date().toISOString() : null;
+      const publishedAt = status === "draft" ? null : enteredDate && !Number.isNaN(enteredDate.getTime()) ? enteredDate.toISOString() : new Date().toISOString();
       const input = { ...payload, published_at: publishedAt, status, cover_image: payload.cover_image ? String(payload.cover_image) : null, meta_title: payload.meta_title ? String(payload.meta_title) : null, meta_description: payload.meta_description ? String(payload.meta_description) : null };
       const response = await fetch(selected ? `/api/admin/insights/${selected.id}` : "/api/admin/insights", { method: selected ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });
       const result = await response.json().catch(() => ({})) as { message?: string };
@@ -176,7 +198,7 @@ export function InsightEditor({ email }: { email: string }) {
                   onClick={() => { setActiveMenu(item.id); setSidebarOpen(false); }}
                   aria-current={activeMenu === item.id ? "page" : undefined}
                 >
-                  {item.label}
+                  <span>{item.label}</span>{item.id === "messages" && newMessageCount !== null && newMessageCount > 0 && <span className="admin-nav-badge" aria-label={`${newMessageCount} pesan baru`}>{newMessageCount > 99 ? "99+" : newMessageCount}</span>}
                 </button>
               ))}
             </div>
@@ -193,9 +215,9 @@ export function InsightEditor({ email }: { email: string }) {
       </div>
       {activeMenu === "insights" ? <>
       <div className="admin-main-heading"><div><p className="eyebrow">PENGELOLAAN KONTEN</p><h2>{tab === "insights" ? "Insights" : "Pengaturan situs"}</h2></div><button className="button" onClick={() => { if (tab === "insights") { setSelected(null); setInsightStatus("draft"); } else { document.getElementById("new-stat-form")?.scrollIntoView({ behavior: "smooth", block: "center" }); } }}>{tab === "insights" ? "Insight baru" : "Tambah statistik"}</button></div>
-      <div className="filter-bar admin-tabs" aria-label="Panel admin"><button type="button" aria-pressed={tab === "insights"} className={`button button--small${tab === "insights" ? "" : " button--outline"}`} onClick={() => setTab("insights")}>Insight ({data.insights.length})</button><button type="button" aria-pressed={tab === "stats"} className={`button button--small${tab === "stats" ? "" : " button--outline"}`} onClick={() => setTab("stats")}>Statistik ({data.stats.length})</button></div>
+      <div className="filter-bar admin-tabs" aria-label="Panel admin"><button type="button" aria-pressed={tab === "insights"} className={`button button--small${tab === "insights" ? "" : " button--outline"}`} onClick={() => setTab("insights")}>Insight ({dataLoading ? "…" : data.insights.length})</button><button type="button" aria-pressed={tab === "stats"} className={`button button--small${tab === "stats" ? "" : " button--outline"}`} onClick={() => setTab("stats")}>Statistik ({dataLoading ? "…" : data.stats.length})</button></div>
       {message && <p className="status-message" role="status">{message}</p>}
-      {tab === "insights" ? <div className="detail-grid admin-content-grid admin-content-grid--insights">
+      {dataLoading ? <p className="admin-loading" role="status" aria-live="polite">Memuat Insights…</p> : dataError ? <div className="admin-load-error" role="alert"><p>{dataError}</p><button className="button button--outline button--small" type="button" onClick={() => { setDataLoading(true); setDataError(""); void refresh(); }}>Coba lagi</button></div> : tab === "insights" ? <div className="detail-grid admin-content-grid admin-content-grid--insights">
         <div style={{ overflowX: "auto" }}><table className="admin-table"><thead><tr><th>Judul</th><th>Status</th><th>Tindakan</th></tr></thead><tbody>{data.insights.map((post) => <tr key={post.id}><td>{post.title}<br /><small>{post.slug}</small></td><td>{post.status}</td><td><button className="text-link" onClick={() => { setSelected(post); setInsightStatus(post.status); document.getElementById("insight-form")?.scrollIntoView({ behavior: "smooth" }); }}>Edit</button> {post.status === "published" && <a className="text-link" href={`/insight/${post.slug}`} target="_blank" rel="noreferrer">Lihat</a>} <button className="text-link" onClick={() => void deleteInsight(post.id)}>Hapus</button></td></tr>)}</tbody></table></div>
       <form key={selected?.id || "new"} id="insight-form" className="admin-card" style={{ width: "100%", padding: 22 }} noValidate onSubmit={(event) => {
         event.preventDefault();
@@ -240,11 +262,11 @@ export function InsightEditor({ email }: { email: string }) {
             <label className="form-field form-field--full">Meta title<input className="input" name="meta_title" maxLength={70} defaultValue={selected?.meta_title || ""} /></label>
             <label className="form-field form-field--full">Meta description<textarea className="textarea" name="meta_description" maxLength={160} defaultValue={selected?.meta_description || ""} /></label>
             <div className="form-field form-field--full"><MarkdownEditor key={selected?.id || "new"} initialValue={selected?.content_markdown || ""} /></div>
-            <button className="button form-field--full" disabled={busy || uploading}>{uploading ? "Mengunggah gambar…" : busy ? "Menyimpan…" : insightStatus === "published" ? "Terbitkan ke situs publik" : "Simpan sebagai draf"}</button>
+            <button className="button form-field--full" disabled={busy || uploading}>{uploading ? "Mengunggah gambar…" : busy ? "Menyimpan…" : insightStatus === "published" ? "Simpan dan Terbitkan" : "Simpan Draf"}</button>
           </div>
         </form>
       </div> : <section className="admin-settings"><p>Angka hanya tampil di website setelah ditinjau dan ditandai publik.</p><div className="detail-grid admin-content-grid admin-content-grid--stats"><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Label</th><th>Nilai</th><th>Publik</th><th /></tr></thead><tbody>{data.stats.map((stat) => <tr key={stat.id}><td><input className="input" defaultValue={stat.label} id={`stat-label-${stat.id}`} /></td><td><input className="input" defaultValue={stat.value} id={`stat-value-${stat.id}`} /></td><td><input type="checkbox" defaultChecked={stat.is_public} id={`stat-public-${stat.id}`} /></td><td><button className="text-link" onClick={() => void updateStat(stat)}>Simpan</button> <button className="text-link" onClick={async () => { if (!window.confirm("Hapus data statistik ini?")) return; await fetch(`/api/admin/stats/${stat.id}`, { method: "DELETE" }); await refresh(); }}>Hapus</button></td></tr>)}</tbody></table></div><form id="new-stat-form" className="admin-card" style={{ width: "100%", padding: 22 }} onSubmit={(event) => { event.preventDefault(); void saveStat(event.currentTarget); }}><h2 style={{ marginTop: 0, font: "400 25px var(--serif)" }}>Tambah statistik</h2><label className="form-field">Label<input className="input" name="label" required maxLength={80} /></label><label className="form-field">Nilai<input className="input" name="value" required maxLength={30} /></label><label className="form-field">Urutan<input className="input" type="number" name="sort_order" min="0" defaultValue="0" /></label><label className="form-field" style={{ display: "flex", alignItems: "center" }}><input type="checkbox" name="is_public" /> Tampilkan di website</label><button className="button" disabled={busy}>Simpan statistik</button></form></div></section>}
-      </> : activeMenu === "dashboard" ? <DashboardPanel /> : activeMenu === "media" ? <MediaPanel /> : activeMenu === "team" || activeMenu === "experience" || activeMenu === "webinar" || activeMenu === "messages" || activeMenu === "seo" || activeMenu === "settings" ? <WorkspacePanel kind={activeMenu} /> : <section className="admin-coming-soon"><p className="eyebrow">PANEL ADMIN</p><h1>{activeMenuLabel}</h1><p>Segera hadir</p></section>}
+      </> : activeMenu === "dashboard" ? <DashboardPanel onOpenMessages={() => setActiveMenu("messages")} /> : activeMenu === "media" ? <MediaPanel /> : activeMenu === "team" || activeMenu === "experience" || activeMenu === "webinar" || activeMenu === "messages" || activeMenu === "seo" || activeMenu === "settings" ? <WorkspacePanel key={activeMenu} kind={activeMenu} onMessagesChanged={refreshNewMessageCount} /> : <section className="admin-coming-soon"><p className="eyebrow">PANEL ADMIN</p><h1>{activeMenuLabel}</h1><p>Segera hadir</p></section>}
     </main>
   </div>;
 }

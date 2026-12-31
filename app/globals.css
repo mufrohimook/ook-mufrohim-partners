@@ -326,6 +326,20 @@ body:has(.admin-layout) .whatsapp-float { display: none; }
 @media (max-width: 640px) { .admin-invite-form { display: grid; } }
 @media (max-width: 640px) { .admin-dashboard-recent article { grid-template-columns: 1fr; gap: 5px; } }
 .admin-message-preview { margin: 0 0 20px; padding: 16px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); white-space: pre-wrap; }
+.admin-nav-group button { justify-content: space-between; gap: 12px; }
+.admin-nav-badge { min-width: 22px; height: 22px; display: inline-grid; place-items: center; padding: 0 6px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 11px; font-weight: 800; line-height: 1; }
+.admin-loading, .admin-load-error { padding: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.admin-load-error p { margin: 0 0 12px; color: var(--fg); }
+.admin-workspace-filter { display: grid; gap: 7px; width: min(260px, 100%); margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+.admin-message-contact { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0; font-size: 13px; }
+.admin-status-badge { display: inline-flex; width: fit-content; margin-top: 8px; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 750; }
+.admin-status-badge--new { background: #fff0d8; color: #865500; }
+.admin-status-badge--in_progress { background: #e4f2ff; color: #075a91; }
+.admin-status-badge--closed { background: #e7f4eb; color: #22623a; }
+.admin-role-select { min-width: 110px; }
+.admin-dashboard-recent .admin-main-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-dashboard-recent .admin-main-heading h2 { margin: 0; color: var(--fg); font: 400 25px/1.25 var(--serif); }
+@media (max-width: 640px) { .admin-dashboard-recent .admin-main-heading { align-items: flex-start; flex-direction: column; } }
 @media (max-width: 640px) { .admin-main { padding: 22px 16px; } .admin-workspace-row { display: grid; } .admin-workspace-list { padding-inline: 16px; } }
 .admin-tabs { margin-top: 24px; }
 .admin-tabs .button { min-height: 42px; }
