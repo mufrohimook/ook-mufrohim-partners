@@ -156,7 +156,7 @@ export function InsightEditor({ email }: { email: string }) {
     {sidebarOpen && <button type="button" className="admin-sidebar-backdrop" aria-label="Tutup menu admin" onClick={() => setSidebarOpen(false)} />}
     <aside id="admin-sidebar" className="admin-sidebar" data-open={sidebarOpen} aria-label="Sidebar admin">
       <div className="admin-brand">
-        <Image src="/logo-om-mark-light.png" alt="Logo OOK MUFROHIM & PARTNERS" width={72} height={72} priority />
+        <span className="admin-brand-mark"><Image className="admin-brand-logo" src="/omp-logo-transparent.png" alt="Logo OM&P" width={2172} height={724} sizes="76px" priority /></span>
         <div><strong>OOK MUFROHIM</strong><span>WEBSITE ADMIN</span></div>
         <button type="button" className="admin-sidebar-close" aria-label="Tutup menu" onClick={() => setSidebarOpen(false)}><X size={20} /></button>
       </div>
