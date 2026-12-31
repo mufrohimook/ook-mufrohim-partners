@@ -36,7 +36,7 @@ export type Database = {
         Relationships: [];
       };
       experience_items: {
-        Row: { id: string; slug: string; title: string; situation: string; approach: string; status: "draft" | "published"; sort_order: number; updated_at: string; created_at: string };
+        Row: { id: string; slug: string; title: string; situation: string; approach: string; legal_area: string; year: number | null; description: string; status: "draft" | "published"; sort_order: number; updated_at: string; created_at: string };
         Insert: Partial<Database["public"]["Tables"]["experience_items"]["Row"]> & Pick<Database["public"]["Tables"]["experience_items"]["Row"], "slug" | "title">;
         Update: Partial<Database["public"]["Tables"]["experience_items"]["Row"]>;
         Relationships: [];

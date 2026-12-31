@@ -3,7 +3,7 @@ import { getCurrentAdmin } from "@/lib/supabase/server";
 
 const fields = {
   team: ["slug", "full_name", "title", "bio", "education", "expertise", "image_url", "status", "sort_order"],
-  experience: ["slug", "title", "situation", "approach", "status", "sort_order"],
+  experience: ["slug", "title", "legal_area", "year", "description", "situation", "approach", "status", "sort_order"],
   messages: ["status", "internal_note"],
   seo: ["page_key", "title", "description", "canonical_path", "og_image"],
   settings: ["setting_key", "setting_value"],
@@ -19,12 +19,13 @@ function clean(kind: Kind, input: unknown) {
   for (const key of fields[kind]) {
     const value = source[key];
     if (value === undefined) continue;
-    if (key === "sort_order") {
+    if (key === "year" && value === "") result[key] = null;
+    else if (key === "sort_order" || key === "year") {
       const number = Number(value);
-      if (!Number.isInteger(number) || number < 0 || number > 999) return null;
+      if (!Number.isInteger(number) || number < (key === "year" ? 1900 : 0) || number > (key === "year" ? 2200 : 999)) return null;
       result[key] = number;
     } else if (value === null && key === "image_url" || value === null && key === "og_image") result[key] = null;
-    else if (typeof value === "string" && value.length <= (key === "bio" || key === "situation" || key === "approach" || key === "internal_note" ? 12000 : 2000)) result[key] = value.trim();
+    else if (typeof value === "string" && value.length <= (key === "bio" || key === "description" || key === "situation" || key === "approach" || key === "internal_note" ? 12000 : 2000)) result[key] = value.trim();
     else return null;
   }
   if ("status" in result && !validStatus(kind, result.status)) return null;

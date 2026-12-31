@@ -5,14 +5,15 @@ import { createPublicSupabaseClient } from "@/lib/supabase/server";
 import { matterExamples } from "@/content/site";
 import { pageSeo, SITE_URL } from "@/lib/site";
 
-export type ExperienceItem = { id: string; title: string; situation: string; approach: string };
+export type ExperienceItem = { id: string; title: string; legal_area: string; year: number | null; description: string };
 export type ProfessionalItem = { id: string; full_name: string; title: string; bio: string; education: string; expertise: string; image_url: string | null };
 
 export async function getPublishedExperiences(): Promise<ExperienceItem[]> {
   const client = createPublicSupabaseClient();
-  if (!client) return matterExamples.map((row, index) => ({ id: `fallback-${index}`, ...row }));
-  const { data, error } = await client.from("experience_items").select("id,title,situation,approach").eq("status", "published").order("sort_order", { ascending: true });
-  return !error && data?.length ? data : matterExamples.map((row, index) => ({ id: `fallback-${index}`, ...row }));
+  const fallback = matterExamples.map((row, index) => ({ id: `fallback-${index}`, title: row.title, legal_area: "Hukum", year: null, description: `${row.situation}\n\n${row.approach}` }));
+  if (!client) return fallback;
+  const { data, error } = await client.from("experience_items").select("id,title,legal_area,year,description").eq("status", "published").order("sort_order", { ascending: true });
+  return !error && data?.length ? data : fallback;
 }
 
 export async function getPublishedProfessionals(): Promise<ProfessionalItem[]> {

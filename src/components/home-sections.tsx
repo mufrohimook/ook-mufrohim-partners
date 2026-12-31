@@ -105,7 +105,7 @@ export async function HomeExperience() {
       <div className="container">
         <Reveal className="section-heading"><p className="eyebrow">03 · RUANG LINGKUP PERKARA</p><h2 id="experience-heading">Persoalan hukum membutuhkan pembacaan konteks.</h2><p>Berikut contoh situasi yang dapat menjadi ruang lingkup pembahasan dalam konsultasi awal.</p></Reveal>
         <p className="confidential-note">Nama klien dan identitas para pihak tidak dicantumkan. Contoh ini bukan janji hasil atau penilaian atas perkara tertentu.</p>
-        <div className="experience-grid">{published.map((matter, index) => <Reveal className="experience-card" key={matter.id} delay={(index % 2) * 0.05}><p className="eyebrow">{String(index + 1).padStart(2, "0")}</p><h3>{matter.title}</h3><h4>Konteks</h4><p>{matter.situation}</p><h4>Hal yang ditelaah</h4><p>{matter.approach}</p></Reveal>)}</div>
+        <div className="experience-grid">{published.map((matter, index) => <Reveal className="experience-card" key={matter.id} delay={(index % 2) * 0.05}><p className="eyebrow">{String(index + 1).padStart(2, "0")} · {matter.legal_area}{matter.year ? ` · ${matter.year}` : ""}</p><h3>{matter.title}</h3><p>{matter.description}</p></Reveal>)}</div>
       </div>
     </section>
   );
