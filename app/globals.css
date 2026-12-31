@@ -305,6 +305,14 @@ body:has(.admin-layout) .whatsapp-float { display: none; }
 .admin-dashboard-recent { width: 100%; margin-top: 20px; padding: 22px; }
 .admin-dashboard-recent h2 { margin: 0 0 12px; color: var(--fg); font: 400 25px var(--serif); }
 .admin-dashboard-recent article { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(150px, 1fr) auto; gap: 12px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); }
+.webinar-heading { margin: 0; color: var(--fg); font: 400 clamp(38px, 5vw, 56px)/1.15 var(--serif); }
+.webinar-intro { max-width: 620px; color: var(--muted); }
+.webinar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 20px; margin-top: 30px; }
+.webinar-card { padding: 22px; border: 1px solid var(--line); background: var(--surface); }
+.webinar-card h2 { margin: 8px 0; color: var(--fg); font: 400 26px/1.25 var(--serif); }
+.webinar-card > p:not(.eyebrow) { color: var(--muted); }
+.webinar-poster { position: relative; aspect-ratio: 16 / 9; margin: -22px -22px 20px; overflow: hidden; background: var(--surface-2); }
+.webinar-empty { max-width: 650px; margin-top: 24px; }
 @media (max-width: 640px) { .admin-dashboard-recent article { grid-template-columns: 1fr; gap: 5px; } }
 .admin-message-preview { margin: 0 0 20px; padding: 16px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); white-space: pre-wrap; }
 @media (max-width: 640px) { .admin-main { padding: 22px 16px; } .admin-workspace-row { display: grid; } .admin-workspace-list { padding-inline: 16px; } }

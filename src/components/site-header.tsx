@@ -12,6 +12,7 @@ const links = [
   ["Pengalaman", "/#pengalaman"],
   ["Profesional", "/#profesional"],
   ["Insight", "/insight"],
+  ["Webinar", "/webinar"],
   ["Kontak", "/kontak"],
 ] as const;
 

@@ -7,6 +7,14 @@ import { pageSeo, SITE_URL } from "@/lib/site";
 
 export type ExperienceItem = { id: string; title: string; legal_area: string; year: number | null; description: string };
 export type ProfessionalItem = { id: string; full_name: string; title: string; bio: string; education: string; expertise: string; image_url: string | null };
+export type WebinarItem = { id: string; slug: string; title: string; starts_at: string; speaker: string; poster_url: string | null; registration_url: string | null };
+
+export async function getPublishedWebinars(): Promise<WebinarItem[]> {
+  const client = createPublicSupabaseClient();
+  if (!client) return [];
+  const { data, error } = await client.from("webinars").select("id,slug,title,starts_at,speaker,poster_url,registration_url").eq("status", "published").gte("starts_at", new Date().toISOString()).order("starts_at", { ascending: true });
+  return error ? [] : data ?? [];
+}
 
 export async function getPublishedExperiences(): Promise<ExperienceItem[]> {
   const client = createPublicSupabaseClient();

@@ -53,6 +53,12 @@ export type Database = {
         Update: Partial<{ setting_key: string; setting_value: string }>;
         Relationships: [];
       };
+      webinars: {
+        Row: { id: string; slug: string; title: string; starts_at: string; speaker: string; poster_url: string | null; registration_url: string | null; status: "draft" | "published"; sort_order: number; created_at: string; updated_at: string };
+        Insert: Partial<Database["public"]["Tables"]["webinars"]["Row"]> & Pick<Database["public"]["Tables"]["webinars"]["Row"], "slug" | "title" | "starts_at" | "speaker">;
+        Update: Partial<Database["public"]["Tables"]["webinars"]["Row"]>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: { is_admin: { Args: Record<string, never>; Returns: boolean } };

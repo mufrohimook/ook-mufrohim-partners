@@ -4,13 +4,14 @@ import { getCurrentAdmin } from "@/lib/supabase/server";
 const fields = {
   team: ["slug", "full_name", "title", "bio", "education", "expertise", "image_url", "status", "sort_order"],
   experience: ["slug", "title", "legal_area", "year", "description", "situation", "approach", "status", "sort_order"],
+  webinar: ["slug", "title", "starts_at", "speaker", "poster_url", "registration_url", "status", "sort_order"],
   messages: ["status", "internal_note"],
   seo: ["page_key", "title", "description", "canonical_path", "og_image"],
   settings: ["setting_key", "setting_value"],
 } as const;
-const tables = { team: "professionals", experience: "experience_items", messages: "consultation_requests", seo: "seo_settings", settings: "site_settings" } as const;
+const tables = { team: "professionals", experience: "experience_items", webinar: "webinars", messages: "consultation_requests", seo: "seo_settings", settings: "site_settings" } as const;
 type Kind = keyof typeof tables;
-const validStatus = (kind: Kind, value: unknown) => kind === "messages" ? ["new", "in_progress", "closed"].includes(String(value)) : kind === "team" || kind === "experience" ? ["draft", "published"].includes(String(value)) : true;
+const validStatus = (kind: Kind, value: unknown) => kind === "messages" ? ["new", "in_progress", "closed"].includes(String(value)) : kind === "team" || kind === "experience" || kind === "webinar" ? ["draft", "published"].includes(String(value)) : true;
 
 function clean(kind: Kind, input: unknown) {
   if (!input || typeof input !== "object" || Array.isArray(input)) return null;
@@ -30,9 +31,18 @@ function clean(kind: Kind, input: unknown) {
   }
   if ("status" in result && !validStatus(kind, result.status)) return null;
   if (kind === "team" && (!result.full_name || !result.slug)) return null;
-  if (kind === "experience" && (!result.title || !result.slug)) return null;
+  if ((kind === "experience" || kind === "webinar") && (!result.title || !result.slug)) return null;
+  if (kind === "webinar" && (!result.starts_at || !result.speaker || Number.isNaN(Date.parse(String(result.starts_at))))) return null;
   if (kind === "seo" && (!result.page_key || !result.title || !result.description)) return null;
   if (kind === "settings" && (!result.setting_key || !result.setting_value)) return null;
+  for (const key of ["image_url", "poster_url", "registration_url", "og_image"]) {
+    if (typeof result[key] === "string" && result[key]) {
+      try {
+        const parsed = new URL(String(result[key]), "https://local.invalid");
+        if (!/^https?:$/.test(parsed.protocol) || String(result[key]).startsWith("//")) return null;
+      } catch { return null; }
+    }
+  }
   return result;
 }
 
