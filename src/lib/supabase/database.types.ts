@@ -24,9 +24,33 @@ export type Database = {
         Relationships: [];
       };
       consultation_requests: {
-        Row: { id: string; full_name: string; email: string; phone: string | null; practice_area: string; message: string; created_at: string };
+        Row: { id: string; full_name: string; email: string; phone: string | null; practice_area: string; message: string; created_at: string; status: "new" | "in_progress" | "closed"; internal_note: string; updated_at: string };
         Insert: { full_name: string; email: string; phone?: string | null; practice_area: string; message: string };
-        Update: never;
+        Update: Partial<{ status: "new" | "in_progress" | "closed"; internal_note: string }>;
+        Relationships: [];
+      };
+      professionals: {
+        Row: { id: string; slug: string; full_name: string; title: string; bio: string; education: string; expertise: string; image_url: string | null; status: "draft" | "published"; sort_order: number; updated_at: string; created_at: string };
+        Insert: Partial<Database["public"]["Tables"]["professionals"]["Row"]> & Pick<Database["public"]["Tables"]["professionals"]["Row"], "slug" | "full_name">;
+        Update: Partial<Database["public"]["Tables"]["professionals"]["Row"]>;
+        Relationships: [];
+      };
+      experience_items: {
+        Row: { id: string; slug: string; title: string; situation: string; approach: string; status: "draft" | "published"; sort_order: number; updated_at: string; created_at: string };
+        Insert: Partial<Database["public"]["Tables"]["experience_items"]["Row"]> & Pick<Database["public"]["Tables"]["experience_items"]["Row"], "slug" | "title">;
+        Update: Partial<Database["public"]["Tables"]["experience_items"]["Row"]>;
+        Relationships: [];
+      };
+      seo_settings: {
+        Row: { page_key: "home" | "about" | "practices" | "insight" | "contact"; title: string; description: string; canonical_path: string; og_image: string | null; updated_at: string };
+        Insert: Partial<Database["public"]["Tables"]["seo_settings"]["Row"]> & Pick<Database["public"]["Tables"]["seo_settings"]["Row"], "page_key" | "title" | "description">;
+        Update: Partial<Database["public"]["Tables"]["seo_settings"]["Row"]>;
+        Relationships: [];
+      };
+      site_settings: {
+        Row: { setting_key: string; setting_value: string; updated_at: string };
+        Insert: { setting_key: string; setting_value: string };
+        Update: Partial<{ setting_key: string; setting_value: string }>;
         Relationships: [];
       };
     };

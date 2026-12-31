@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { metadata } from "@/lib/seo";
+import { getPageMetadata } from "@/lib/public-workspace";
 import { BreadcrumbJsonLd, WebPageJsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { firmProfile, principles } from "@/content/site";
 import { practiceAreas } from "@/lib/site";
 
-export const generateMetadata = () => metadata.about;
+export const generateMetadata = () => getPageMetadata("about", metadata.about);
+export const dynamic = "force-dynamic";
 
 export default function AboutPage() {
   return (

@@ -14,7 +14,8 @@ import {
 import type { Insight } from "@/lib/types";
 import { Reveal } from "@/components/reveal";
 import { ScalesOrnament } from "@/components/scales-ornament";
-import { consultationSteps, faqItems, firmProfile, homePractices, matterExamples, principles } from "@/content/site";
+import { consultationSteps, faqItems, firmProfile, homePractices, principles } from "@/content/site";
+import { getPublishedExperiences, getPublishedProfessionals, getPublicSettings } from "@/lib/public-workspace";
 
 const photoBlur = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3C/svg%3E";
 
@@ -97,13 +98,14 @@ export function HomePractices() {
   );
 }
 
-export function HomeExperience() {
+export async function HomeExperience() {
+  const published = await getPublishedExperiences();
   return (
     <section className="section section--cream" id="pengalaman" aria-labelledby="experience-heading">
       <div className="container">
         <Reveal className="section-heading"><p className="eyebrow">03 · RUANG LINGKUP PERKARA</p><h2 id="experience-heading">Persoalan hukum membutuhkan pembacaan konteks.</h2><p>Berikut contoh situasi yang dapat menjadi ruang lingkup pembahasan dalam konsultasi awal.</p></Reveal>
         <p className="confidential-note">Nama klien dan identitas para pihak tidak dicantumkan. Contoh ini bukan janji hasil atau penilaian atas perkara tertentu.</p>
-        <div className="experience-grid">{matterExamples.map((matter, index) => <Reveal className="experience-card" key={matter.title} delay={(index % 2) * 0.05}><p className="eyebrow">0{index + 1}</p><h3>{matter.title}</h3><h4>Konteks</h4><p>{matter.situation}</p><h4>Hal yang ditelaah</h4><p>{matter.approach}</p></Reveal>)}</div>
+        <div className="experience-grid">{published.map((matter, index) => <Reveal className="experience-card" key={matter.id} delay={(index % 2) * 0.05}><p className="eyebrow">{String(index + 1).padStart(2, "0")}</p><h3>{matter.title}</h3><h4>Konteks</h4><p>{matter.situation}</p><h4>Hal yang ditelaah</h4><p>{matter.approach}</p></Reveal>)}</div>
       </div>
     </section>
   );
@@ -120,15 +122,19 @@ export function HomeProcess() {
   );
 }
 
-export function HomeProfessionals() {
+export async function HomeProfessionals() {
+  const professionals = await getPublishedProfessionals();
   return (
     <section className="section" id="profesional" aria-labelledby="professional-heading">
       <div className="container">
         <Reveal className="section-heading"><p className="eyebrow">05 · PROFESIONAL</p><h2 id="professional-heading">Pendampingan oleh tim hukum.</h2><p>Mengenal profesional yang mendampingi kebutuhan hukum firma.</p></Reveal>
-        <Reveal className="professional-card">
+        {professionals.length ? professionals.map((person) => <Reveal className="professional-card" key={person.id}>
+          <div className="professional-avatar">{person.image_url?.startsWith("/") ? <Image src={person.image_url} alt={person.full_name} fill sizes="(max-width: 760px) 140px, 200px" /> : <span aria-hidden="true">{person.full_name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</span>}</div>
+          <div className="professional-bio"><p className="eyebrow">{person.title || "PROFESIONAL"}</p><h3>{person.full_name}</h3><p>{person.bio}</p>{person.expertise && <><h4>Keahlian</h4><p>{person.expertise}</p></>}{person.education && <><h4>Pendidikan</h4><p>{person.education}</p></>}</div>
+        </Reveal>) : <Reveal className="professional-card">
           <div className="professional-avatar"><Image src="/images/ook-mufrohim.png" alt="Ook Mufrohim, S.H., M.H., Managing Partner OOK MUFROHIM & PARTNERS" fill sizes="(max-width: 760px) 140px, 200px" /></div>
           <div className="professional-bio"><p className="eyebrow">MANAGING PARTNER</p><h3>Ook Mufrohim, <span className="profile-credentials">S.H., M.H.</span></h3><p>Ook Mufrohim, S.H., M.H. adalah Managing Partner OOK MUFROHIM &amp; PARTNERS, kantor hukum di Jakarta yang mendampingi individu, pelaku usaha, dan lembaga keuangan dalam sengketa perdata, pidana, sengketa perbankan dan lelang, kepailitan dan PKPU, serta hukum korporasi maupun hukum keluarga.</p><p>Selama total enam tahun di dunia hukum, ia bekerja dalam dua peran: sebagai legal corporate yang menangani kebutuhan hukum perusahaan, dan sebagai lawyer yang mendampingi klien dalam penanganan sengketa maupun penyelesaian perkara. Dua peran itu membentuk cara kerjanya, yaitu melihat setiap persoalan hukum dari sisi bisnis maupun dari sisi perkara.</p><p>Ia menempuh pendidikan hukum di Universitas Negeri Semarang untuk jenjang Sarjana Hukum, dan di Universitas Diponegoro untuk jenjang Magister Hukum.</p><p>Ia bekerja dengan prinsip bahwa klien berhak memahami posisi hukumnya, serta tujuan dalam penanganan perkara.</p><h4>Pendidikan</h4><ul><li>Magister Hukum (M.H.), Universitas Diponegoro</li><li>Sarjana Hukum (S.H.), Universitas Negeri Semarang</li></ul></div>
-        </Reveal>
+        </Reveal>}
       </div>
     </section>
   );
@@ -157,7 +163,11 @@ export function HomeFaq() {
   );
 }
 
-export function HomeContact() {
+export async function HomeContact() {
+  const settings = await getPublicSettings();
+  const email = settings.email || firmProfile.email;
+  const whatsapp = settings.whatsapp || firmProfile.whatsapp;
+  const whatsappHref = settings.whatsapp_href || firmProfile.whatsappHref;
   return (
     <section className="section section--cream" id="konsultasi" aria-labelledby="consultation-heading">
       <div className="container">
@@ -173,11 +183,11 @@ export function HomeContact() {
           <aside className="contact-card" id="kontak" aria-label="Informasi kontak firma">
             <span className="contact-card-icon"><ShieldCheck size={23} aria-hidden="true" /></span>
             <h3>Informasi firma</h3>
-            <p><MapPin size={16} aria-hidden="true" />{firmProfile.addressPrimary}</p>
-            <p><MapPin size={16} aria-hidden="true" />{firmProfile.addressSecondary}</p>
-            <p><Clock3 size={16} aria-hidden="true" />{firmProfile.hours}</p>
-            <p><Mail size={16} aria-hidden="true" /><a href={`mailto:${firmProfile.email}`}>{firmProfile.email}</a></p>
-            <p><span aria-hidden="true">◉</span><a href={`https://wa.me/${firmProfile.whatsappHref}`}>WhatsApp: {firmProfile.whatsapp}</a></p>
+            <p><MapPin size={16} aria-hidden="true" />{settings.address_primary || firmProfile.addressPrimary}</p>
+            <p><MapPin size={16} aria-hidden="true" />{settings.address_secondary || firmProfile.addressSecondary}</p>
+            <p><Clock3 size={16} aria-hidden="true" />{settings.hours || firmProfile.hours}</p>
+            <p><Mail size={16} aria-hidden="true" /><a href={`mailto:${email}`}>{email}</a></p>
+            <p><span aria-hidden="true">◉</span><a href={`https://wa.me/${whatsappHref}`}>WhatsApp: {whatsapp}</a></p>
           </aside>
         </div>
       </div>

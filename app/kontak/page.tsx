@@ -2,11 +2,13 @@ import { MapPin } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { BreadcrumbJsonLd, WebPageJsonLd } from "@/components/json-ld";
 import { metadata } from "@/lib/seo";
+import { getPageMetadata } from "@/lib/public-workspace";
 import { firmProfile } from "@/content/site";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { runtimeEnv } from "@/lib/env";
 
-export const generateMetadata = () => metadata.contact;
+export const generateMetadata = () => getPageMetadata("contact", metadata.contact);
+export const dynamic = "force-dynamic";
 
 export default function ContactPage() {
   const siteKey = runtimeEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
