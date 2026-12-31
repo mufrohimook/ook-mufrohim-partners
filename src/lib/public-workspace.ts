@@ -31,6 +31,13 @@ export async function getPublishedProfessionals(): Promise<ProfessionalItem[]> {
   return error ? [] : data ?? [];
 }
 
+export async function getPublishedProfessional(slug: string): Promise<ProfessionalItem | null> {
+  const client = createPublicSupabaseClient();
+  if (!client) return null;
+  const { data, error } = await client.from("professionals").select("id,full_name,title,bio,education,expertise,image_url").eq("slug", slug).eq("status", "published").maybeSingle();
+  return error ? null : data;
+}
+
 export async function getPublicSettings() {
   const client = createPublicSupabaseClient();
   if (!client) return {} as Record<string, string>;

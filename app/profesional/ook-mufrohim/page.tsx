@@ -4,10 +4,24 @@ import type { Metadata } from "next";
 import { BreadcrumbJsonLd, JsonLd, WebPageJsonLd } from "@/components/json-ld";
 import { createMetadata } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { getPublishedProfessional } from "@/lib/public-workspace";
 
-export const metadata: Metadata = createMetadata({ title: "Ook Mufrohim, S.H., M.H. | OOK MUFROHIM", description: "Profil Ook Mufrohim, Managing Partner OOK MUFROHIM & PARTNERS, termasuk pendidikan hukum, bidang yang dibahas, dan pendekatan pendampingannya." }, "/profesional/ook-mufrohim");
+const fallbackMetadata: Metadata = createMetadata({ title: "Ook Mufrohim, S.H., M.H. | OOK MUFROHIM", description: "Profil Ook Mufrohim, Managing Partner OOK MUFROHIM & PARTNERS, termasuk pendidikan hukum, bidang yang dibahas, dan pendekatan pendampingannya." }, "/profesional/ook-mufrohim");
+export const dynamic = "force-dynamic";
+export async function generateMetadata(): Promise<Metadata> {
+  const person = await getPublishedProfessional("ook-mufrohim");
+  return person ? createMetadata({ title: `${person.full_name} | OOK MUFROHIM`, description: person.bio.slice(0, 155) }, "/profesional/ook-mufrohim") : fallbackMetadata;
+}
 
-export default function ProfessionalProfilePage() {
+export default async function ProfessionalProfilePage() {
+  const person = await getPublishedProfessional("ook-mufrohim");
+  if (person) return <>
+    <BreadcrumbJsonLd items={[{ name: "Beranda", href: "/" }, { name: "Tentang", href: "/tentang" }, { name: person.full_name, href: "/profesional/ook-mufrohim" }]} />
+    <WebPageJsonLd type="ProfilePage" path="/profesional/ook-mufrohim" name={`${person.full_name} | ${SITE_NAME}`} description={person.bio.slice(0, 155)} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Person", "@id": `${SITE_URL}/profesional/ook-mufrohim#person`, name: person.full_name, jobTitle: person.title, description: person.bio, image: person.image_url || `${SITE_URL}/images/ook-mufrohim.png`, worksFor: { "@id": `${SITE_URL}/#organization` }, url: `${SITE_URL}/profesional/ook-mufrohim` }} />
+    <section className="page-hero"><div className="container"><p className="eyebrow">PROFIL PROFESIONAL</p><h1>{person.full_name}</h1><p>{person.title}</p></div></section>
+    <section className="section"><div className="container detail-grid"><article className="prose"><h2>Profil</h2><p>{person.bio}</p>{person.expertise && <><h2>Keahlian</h2><p>{person.expertise}</p></>}{person.education && <><h2>Pendidikan</h2><p>{person.education}</p></>}<p>Untuk pertanyaan atau kebutuhan konsultasi, gunakan <Link href="/kontak">halaman kontak</Link>. Interaksi awal merupakan informasi umum, bukan nasihat hukum dan tidak membentuk hubungan advokat-klien.</p></article><aside className="detail-aside profile-aside"><Image className="profile-photo" src={person.image_url || "/images/ook-mufrohim.png"} alt={person.full_name} width={420} height={420} unoptimized /><h2>{person.full_name}</h2><p>{person.title}</p><Link className="button" href="/kontak">Hubungi firma</Link></aside></div></section>
+  </>;
   return <>
     <BreadcrumbJsonLd items={[{ name: "Beranda", href: "/" }, { name: "Tentang", href: "/tentang" }, { name: "Ook Mufrohim", href: "/profesional/ook-mufrohim" }]} />
     <WebPageJsonLd type="ProfilePage" path="/profesional/ook-mufrohim" name={`Ook Mufrohim, S.H., M.H. | ${SITE_NAME}`} description="Profil Managing Partner OOK MUFROHIM & PARTNERS, pendidikan hukum, dan bidang yang dibahas." />
