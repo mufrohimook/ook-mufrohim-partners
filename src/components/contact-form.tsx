@@ -36,7 +36,8 @@ export function ContactForm({ enabled, siteKey }: Props) {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
-    const data = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const data = new FormData(formElement);
     const parsed = contactSchema.safeParse({
       full_name: data.get("full_name"), email: data.get("email"), phone: data.get("phone"),
       practice_area: data.get("practice_area"), message: data.get("message"), website: data.get("website"),
@@ -48,7 +49,7 @@ export function ContactForm({ enabled, siteKey }: Props) {
       const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
       const result = await response.json() as { message?: string };
       setMessage(result.message || (response.ok ? "Permintaan konsultasi diterima." : "Permintaan belum dapat dikirim."));
-      if (response.ok) { event.currentTarget.reset(); setToken(""); if (widgetRef.current) window.turnstile?.reset(widgetRef.current); }
+      if (response.ok) { formElement.reset(); setToken(""); if (widgetRef.current) window.turnstile?.reset(widgetRef.current); }
     } catch { setMessage("Koneksi bermasalah. Coba lagi nanti."); }
     finally { setSending(false); }
   }
