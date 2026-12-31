@@ -66,6 +66,9 @@ async function testNoSupabaseConfiguration() {
     assert.equal(setup.status, 307);
     const adminApi = await fetch(`${base}/api/admin/insights`);
     assert.equal(adminApi.status, 503);
+    assert.equal((await fetch(`${base}/api/admin/dashboard`)).status, 503);
+    assert.equal((await fetch(`${base}/api/admin/workspace/team`)).status, 503);
+    assert.equal((await fetch(`${base}/api/admin/media`)).status, 503);
     const passwordApi = await fetch(`${base}/api/auth/setup`, {
       method: "POST",
       headers: { Origin: base, "Content-Type": "application/json" },

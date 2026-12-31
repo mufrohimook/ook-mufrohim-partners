@@ -313,6 +313,10 @@ body:has(.admin-layout) .whatsapp-float { display: none; }
 .webinar-card > p:not(.eyebrow) { color: var(--muted); }
 .webinar-poster { position: relative; aspect-ratio: 16 / 9; margin: -22px -22px 20px; overflow: hidden; background: var(--surface-2); }
 .webinar-empty { max-width: 650px; margin-top: 24px; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: 16px; }
+.media-card { display: grid; gap: 12px; width: 100%; padding: 14px; }
+.media-preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
+.media-preview img { object-fit: cover; }
 @media (max-width: 640px) { .admin-dashboard-recent article { grid-template-columns: 1fr; gap: 5px; } }
 .admin-message-preview { margin: 0 0 20px; padding: 16px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); white-space: pre-wrap; }
 @media (max-width: 640px) { .admin-main { padding: 22px 16px; } .admin-workspace-row { display: grid; } .admin-workspace-list { padding-inline: 16px; } }

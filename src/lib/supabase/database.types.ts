@@ -59,6 +59,12 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["webinars"]["Row"]>;
         Relationships: [];
       };
+      media_assets: {
+        Row: { path: string; display_name: string; alt_text: string; created_at: string; updated_at: string };
+        Insert: { path: string; display_name: string; alt_text?: string };
+        Update: Partial<{ display_name: string; alt_text: string }>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: { is_admin: { Args: Record<string, never>; Returns: boolean } };

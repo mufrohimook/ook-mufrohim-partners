@@ -22,5 +22,10 @@ export async function POST(request: NextRequest) {
   const { error } = await supabase.storage.from("insight-covers").upload(path, bytes, { contentType: file.type, upsert: false });
   if (error) return NextResponse.json({ message: "Gambar belum dapat diunggah." }, { status: 400 });
   const { data } = supabase.storage.from("insight-covers").getPublicUrl(path);
+  const { error: metadataError } = await supabase.from("media_assets").upsert({ path, display_name: file.name.slice(0, 180), alt_text: "" });
+  if (metadataError) {
+    await supabase.storage.from("insight-covers").remove([path]);
+    return NextResponse.json({ message: "Metadata media belum dapat disimpan; unggahan dibatalkan." }, { status: 503 });
+  }
   return NextResponse.json({ url: data.publicUrl }, { headers: { "Cache-Control": "private, no-store" } });
 }
