@@ -15,7 +15,8 @@ async function loadPublishedInsights(limit = 50): Promise<PublishedInsightsResul
       .eq("status", "published")
       .lte("published_at", new Date().toISOString())
       .order("published_at", { ascending: false })
-      .limit(limit);
+      .limit(limit)
+      .abortSignal(AbortSignal.timeout(8000));
     if (error) return { posts: [], unavailable: true };
     return { posts: data ?? [], unavailable: false };
   } catch {
@@ -60,6 +61,10 @@ const cachedDetail = unstable_cache(async (slug: string) => {
 
 export async function getPublishedInsightsResult(limit = 50): Promise<PublishedInsightsResult> {
   try { return await cachedList(limit); } catch { return { posts: [], unavailable: true }; }
+}
+
+export async function getFreshPublishedInsights(): Promise<PublishedInsightsResult> {
+  return loadPublishedInsights(1000);
 }
 
 export const getPublishedInsightResult = cache(async (slug: string): Promise<PublishedInsightResult> => {
